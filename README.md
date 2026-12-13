@@ -2,7 +2,7 @@
 
 **Turn a script or a story idea into a 50–70 second vertical Short made with Google Flow, with narrator and character voices from ElevenLabs, lip-timed dialogue and captions that line up with the picture exactly.**
 
-Flow Story Shorts is a [Claude](https://claude.ai) skill plus a small set of Python tools. You give it a script (or just an idea); it gives you reference images for consistent characters and sets, copy-paste-ready Flow prompts, one ElevenLabs paste per voice, an editor timeline and captions. After you generate the clips, it reviews them for physics and continuity mistakes and assembles the final video.
+Flow Story Shorts is a [Claude](https://claude.ai) skill plus a small set of Python tools. You give it a script (or just an idea); it gives you image + clip prompts in order (Nano Banana Pro then Flow), ready to copy, one ElevenLabs paste per voice, an editor timeline and captions. After you generate the clips, it reviews them for physics and continuity mistakes and assembles the final video.
 
 ---
 
@@ -12,7 +12,7 @@ Flow Story Shorts is a [Claude](https://claude.ai) skill plus a small set of Pyt
 |---|---|
 | **Keyframe mode (default)** | Nano Banana Pro start and end frames for every 8 s clip, then Flow Frames to Video: seams are the same image on both sides, faces and props are fixed before any video is made |
 | **Extend mode** | Four 8 s clips per Flow video (0–8, 8–16, 16–24, 24–32 s), then a new video for the next 32 s |
-| **Consistent from first clip to last** | A reference pack (character turnaround sheets, empty location plates) attached to every Flow video, plus character locks copied word for word into every prompt |
+| **Consistent from first clip to last** | Full character, prop and place descriptions copied word for word into every prompt, and each keyframe built from the previous one (optional turnaround sheets) |
 | **Exact voice sync** | Every line has an exact second; one ElevenLabs paste per voice is cut back into lines and placed automatically; every clip is cut to exactly 8.00 s |
 | **Narrator and character voices** | `NAME: line` in the script becomes dialogue in that character's own voice, on a shot of that character with the mouth moving at the same seconds |
 | **Synced captions** | Captions timed from the real audio, three words at a time, coloured per speaker |
@@ -29,11 +29,10 @@ script or idea
    │  split_script.py      narrator and dialogue lines packed into 8 s clips, grouped into Flow videos
    ▼
 story.json                 look, voices, characters, scenes, light plans, shots per clip
-   │  build_prompts.py     → refs.md · prompts.md · voice.md · lines.json · timeline.csv · subs.srt
+   │  build_prompts.py     → shotlist.md · keyframes.md · prompts.md · voice.md · lines.json · timeline.csv · subs.srt
    │  lint_prompts.py      structure, camera, light, strict rules, physics, logic
    ▼
-image tool   ──►  character sheets, lineup, props, location plates (refs.md)
-Nano Banana Pro ──►  K00, K01 … keyframes (keyframes.md)
+Nano Banana Pro ──►  K00, K01 … keyframes, each made from the previous one
 Google Flow  ──►  clip01.mp4 … clipNN.mp4 (Frames to Video: K(n-1) → K(n))
 ElevenLabs   ──►  narrator.mp3, one file per character … (one paste per voice)
    │  fit_voice.py         every line at its exact second → voice_synced.wav · subs_synced.srt
@@ -84,7 +83,7 @@ python3 scripts/fx.py final.mp4 -o final_fx.mp4 --punch 19:0.2:1.2 --whip 32:rig
 | File | Use |
 |---|---|
 | `shotlist.md` | Everything to paste, in order: references, then image + clip, image + clip …, then voices |
-| `refs.md` | Image prompts for a turnaround sheet per character, a cast lineup, a sheet per prop and an empty plate per location |
+| `refs.md` | Only with `"reference_sheets": true`: image prompts for a turnaround sheet per character, a cast lineup, a sheet per prop and an empty plate per location |
 | `keyframes.md` | Keyframe mode: one Nano Banana Pro prompt per start/end frame (K00, K01 …) with the images to attach |
 | `prompts.md` | One Flow prompt per clip, grouped by Flow video, with the references to attach and the lines spoken in it |
 | `voice.md` | One ElevenLabs paste per voice (narrator and characters), plus a line-by-line list |

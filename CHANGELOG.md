@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.0 (2026-12-14)
+
+- **No reference sheets by default.** The shotlist is just image + clip, image + clip, then voices. Every keyframe and clip prompt carries the full description of each person, prop and place; each keyframe after the first attaches only the previous keyframe. Sheets remain available with `"reference_sheets": true`.
+- selftest: 27 cases.
+
 ## 1.6.0 (2026-12-14)
 
 - **v5 painted cinematic look (default)**: clean thin ink lines, rounded characters with soft painted volume and expressive eyes, richly painted deep environments, feature-film light. Built from measurements of a strong reference Short (low ink density, high-key colour, camera moving in about 96% of frames, about 3 s shots).

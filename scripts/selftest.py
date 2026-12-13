@@ -180,6 +180,16 @@ def _(d):
     del clips(d)[0]["opens_on"]
 
 
+@case("without reference sheets every clip carries the full character description", "small green eyes", "text", base=KF)
+def _(d):
+    pass
+
+
+@case("reference sheets mode keeps the short locks in clips", "NEW VIDEO. Match the attached reference images", "text")
+def _(d):
+    d["reference_sheets"] = True
+
+
 @case("people changing between start and end frame are warned", "people differ between start frame", "warnings", base=KF)
 def _(d):
     clips(d)[2]["ends_on"] = "close-up of DRIVER's face, looking down at the brass key in his open right palm"

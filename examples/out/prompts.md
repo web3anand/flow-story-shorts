@@ -5,7 +5,6 @@ Flow: generate clip 1 of each video as a NEW video with the reference images fro
 # FLOW VIDEO 1  (0-32 s of the film)
 
 ## V1 C1 | clip 01 | 0-8 s | NEW VIDEO
-Attach: KEEPER sheet, tower_storm plate, stairs plate, logbook prop sheet
 Voice at 0.15 s  NARRATOR: "Every lighthouse keeper keeps a log. Tomas Hale kept his for nineteen winters."
 STATE: time=night; weather=thunderstorm; key_light=amber practicals camera-left, cold blue rim; lamp=lit; keeper_holds=none; log=not yet seen; supernatural=yes
 CHANGE: none
@@ -13,7 +12,7 @@ Ends on: KEEPER's wet boot on the first iron step
 
 ```
 Vertical 9:16, 24 fps, 8 seconds, multi-shot cinematic sequence, hard cuts between shots.
-NEW VIDEO. Match the attached reference images exactly: faces, costumes, proportions, set and colours.
+NEW VIDEO. Draw every person, prop and place exactly as described below.
 
 STYLE: hand-drawn 2D animated film with a rough hand-made finish: scratchy black ink outlines of uneven weight with dry-brush ends, cross-hatching and short ink strokes on skin, hair, cloth folds and shadows, flat colour with gouache brush texture and paper grain on every surface, angular caricature faces with huge noses and small eyes, salmon-pink skin with a hatched red blush, bright saturated colour, shadows blue or purple never black, loosely painted backgrounds, animated on twos; not 3D, not clean vector, not photoreal
 CHARACTERS: KEEPER: lean stooped old man of 58, the lighthouse keeper, very long hollow face, huge crooked broken nose, heavy brow with two deep frown lines, salmon-pink skin with a hatched red blush on cheeks and nose tip, grey stubble drawn as short ink strokes, damp swept-back grey hair, small tired eyes; navy wool peacoat missing one button, salt-stained hem, cream roll-neck sweater, black rubber boots, white bandage on his left thumb; tired, wary
@@ -123,7 +122,6 @@ NEGATIVE: no text, letters, numbers, subtitles, watermarks or film borders; not 
 # FLOW VIDEO 2  (32-64 s of the film)
 
 ## V2 C1 | clip 05 | 0-8 s | NEW VIDEO
-Attach: KEEPER sheet, sea_night plate, lamp_room plate, lantern prop sheet
 Voice at 0.15 s  NARRATOR: "For one white second he saw the sea below, and a small boat with no one aboard. Its lantern was lit."
 STATE: time=night; weather=thunderstorm; key_light=amber practicals camera-left, cold blue rim; lamp=lit; keeper_holds=none; log=open on the desk, ink wet; supernatural=yes
 CHANGE: none

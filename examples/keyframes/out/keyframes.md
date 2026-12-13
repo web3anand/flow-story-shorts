@@ -3,11 +3,11 @@
 Make these after the reference images in refs.md. For each keyframe attach the listed images, paste the prompt, and save the result as K00.png, K01.png ... Check every keyframe before making any video: same faces, sexes, ages, clothes and props as the sheets. A keyframe is the end of one clip and the start of the next, so each one is made once.
 
 ## K00  (start of clip 01)
-Attach: DRIVER sheet, ATTENDANT sheet, cast lineup, station plate
+Attach: nothing
 ```
-Vertical 9:16 single still frame from an animated film. Keep every face, body, costume and prop exactly as in the attached reference sheets.
+Vertical 9:16 single still frame from an animated film, the first frame of the film.
 STYLE: hand-drawn 2D animated feature film, cinematic and polished: clean thin confident ink outlines; characters with rounded appealing forms and real volume, painted in two to three soft tones with warm light and cool shadow on skin and cloth, rosy cheeks, expressive eyes with bright catchlights; richly painted, highly detailed environments with real depth, atmospheric perspective and soft haze in the distance; cinematic lighting with a strong warm key, cool coloured shadows, glowing rim light and gentle bloom on bright areas; shallow depth of field with soft foreground and background blur; high-key and saturated, never murky; not 3D render, not photoreal, not anime, not flat vector
-CHARACTERS: DRIVER: young man in his late twenties, tall and lanky, long narrow freckled face, big ears, messy short red hair, thin red stubble, small green eyes; faded blue denim jacket with a torn left pocket, white T-shirt, black jeans, worn brown boots; nervous, quick glances | ATTENDANT: old woman of about seventy, short and stocky, wide square face, deep soft wrinkles, white hair in a tight bun, thick square black glasses, sun-browned skin; faded red work shirt with rolled sleeves, grey apron, black rubber boots; still, unhurried, eyes narrowed
+CHARACTERS (draw each exactly like this in every image): DRIVER: young man in his late twenties, tall and lanky, long narrow freckled face, big ears, messy short red hair, thin red stubble, small green eyes; faded blue denim jacket with a torn left pocket, white T-shirt, black jeans, worn brown boots; nervous, quick glances | ATTENDANT: old woman of about seventy, short and stocky, wide square face, deep soft wrinkles, white hair in a tight bun, thick square black glasses, sun-browned skin; faded red work shirt with rolled sleeves, grey apron, black rubber boots; still, unhurried, eyes narrowed
 CAST: exactly 2 different people: DRIVER (young man), ATTENDANT (old woman). Nobody else.
 PROPORTIONS: DRIVER is tall, his head just below the top of the shop door; ATTENDANT is short, her head at the driver's chest; the shop door a little taller than a man; the pumps at chest height.
 SCENE: lonely gas station on a straight desert highway in the afternoon: two old turquoise fuel pumps, a small white shop with a screen door and a wooden counter inside, a dusty blue car parked at the pumps, flat desert and red mesas behind. Palette: warm sand gold, sun-bleached white, turquoise pumps, red mesas, deep blue sky, violet shadows.
@@ -18,11 +18,11 @@ Show only what is named. No text, letters, numbers, logos, watermarks or borders
 ```
 
 ## K01  (end of clip 01, start of clip 02)
-Attach: DRIVER sheet, ATTENDANT sheet, cast lineup, station plate, key prop sheet, K00.png (continuity)
+Attach: K00.png
 ```
-Vertical 9:16 single still frame from an animated film. Keep every face, body, costume and prop exactly as in the attached reference sheets.
+Vertical 9:16 single still frame from an animated film, the next moment after the attached image K00. Same art style, same light and the same design for every person and object that appears in both.
 STYLE: hand-drawn 2D animated feature film, cinematic and polished: clean thin confident ink outlines; characters with rounded appealing forms and real volume, painted in two to three soft tones with warm light and cool shadow on skin and cloth, rosy cheeks, expressive eyes with bright catchlights; richly painted, highly detailed environments with real depth, atmospheric perspective and soft haze in the distance; cinematic lighting with a strong warm key, cool coloured shadows, glowing rim light and gentle bloom on bright areas; shallow depth of field with soft foreground and background blur; high-key and saturated, never murky; not 3D render, not photoreal, not anime, not flat vector
-CHARACTERS: DRIVER: young man in his late twenties, tall and lanky, long narrow freckled face, big ears, messy short red hair, thin red stubble, small green eyes; faded blue denim jacket with a torn left pocket, white T-shirt, black jeans, worn brown boots; nervous, quick glances | ATTENDANT: old woman of about seventy, short and stocky, wide square face, deep soft wrinkles, white hair in a tight bun, thick square black glasses, sun-browned skin; faded red work shirt with rolled sleeves, grey apron, black rubber boots; still, unhurried, eyes narrowed
+CHARACTERS (draw each exactly like this in every image): DRIVER: young man in his late twenties, tall and lanky, long narrow freckled face, big ears, messy short red hair, thin red stubble, small green eyes; faded blue denim jacket with a torn left pocket, white T-shirt, black jeans, worn brown boots; nervous, quick glances | ATTENDANT: old woman of about seventy, short and stocky, wide square face, deep soft wrinkles, white hair in a tight bun, thick square black glasses, sun-browned skin; faded red work shirt with rolled sleeves, grey apron, black rubber boots; still, unhurried, eyes narrowed
 CAST: exactly 2 different people: DRIVER (young man), ATTENDANT (old woman). Nobody else.
 PROPORTIONS: DRIVER is tall, his head just below the top of the shop door; ATTENDANT is short, her head at the driver's chest; the shop door a little taller than a man; the pumps at chest height.
 PROPS: key: single brass key on a wooden tag the size of a hand, the tag painted green, no writing.
@@ -34,11 +34,11 @@ Show only what is named. No text, letters, numbers, logos, watermarks or borders
 ```
 
 ## K02  (end of clip 02, start of clip 03)
-Attach: DRIVER sheet, ATTENDANT sheet, cast lineup, station plate, key prop sheet, K01.png (continuity)
+Attach: K01.png
 ```
-Vertical 9:16 single still frame from an animated film. Keep every face, body, costume and prop exactly as in the attached reference sheets.
+Vertical 9:16 single still frame from an animated film, the next moment after the attached image K01. Same art style, same light and the same design for every person and object that appears in both.
 STYLE: hand-drawn 2D animated feature film, cinematic and polished: clean thin confident ink outlines; characters with rounded appealing forms and real volume, painted in two to three soft tones with warm light and cool shadow on skin and cloth, rosy cheeks, expressive eyes with bright catchlights; richly painted, highly detailed environments with real depth, atmospheric perspective and soft haze in the distance; cinematic lighting with a strong warm key, cool coloured shadows, glowing rim light and gentle bloom on bright areas; shallow depth of field with soft foreground and background blur; high-key and saturated, never murky; not 3D render, not photoreal, not anime, not flat vector
-CHARACTERS: DRIVER: young man in his late twenties, tall and lanky, long narrow freckled face, big ears, messy short red hair, thin red stubble, small green eyes; faded blue denim jacket with a torn left pocket, white T-shirt, black jeans, worn brown boots; nervous, quick glances | ATTENDANT: old woman of about seventy, short and stocky, wide square face, deep soft wrinkles, white hair in a tight bun, thick square black glasses, sun-browned skin; faded red work shirt with rolled sleeves, grey apron, black rubber boots; still, unhurried, eyes narrowed
+CHARACTERS (draw each exactly like this in every image): DRIVER: young man in his late twenties, tall and lanky, long narrow freckled face, big ears, messy short red hair, thin red stubble, small green eyes; faded blue denim jacket with a torn left pocket, white T-shirt, black jeans, worn brown boots; nervous, quick glances | ATTENDANT: old woman of about seventy, short and stocky, wide square face, deep soft wrinkles, white hair in a tight bun, thick square black glasses, sun-browned skin; faded red work shirt with rolled sleeves, grey apron, black rubber boots; still, unhurried, eyes narrowed
 CAST: exactly 2 different people: DRIVER (young man), ATTENDANT (old woman). Nobody else.
 PROPORTIONS: DRIVER is tall, his head just below the top of the shop door; ATTENDANT is short, her head at the driver's chest; the shop door a little taller than a man; the pumps at chest height.
 PROPS: key: single brass key on a wooden tag the size of a hand, the tag painted green, no writing.
@@ -50,11 +50,11 @@ Show only what is named. No text, letters, numbers, logos, watermarks or borders
 ```
 
 ## K03  (end of clip 03 (last frame of the film))
-Attach: DRIVER sheet, ATTENDANT sheet, cast lineup, station plate, key prop sheet, K02.png (continuity)
+Attach: K02.png
 ```
-Vertical 9:16 single still frame from an animated film. Keep every face, body, costume and prop exactly as in the attached reference sheets.
+Vertical 9:16 single still frame from an animated film, the next moment after the attached image K02. Same art style, same light and the same design for every person and object that appears in both.
 STYLE: hand-drawn 2D animated feature film, cinematic and polished: clean thin confident ink outlines; characters with rounded appealing forms and real volume, painted in two to three soft tones with warm light and cool shadow on skin and cloth, rosy cheeks, expressive eyes with bright catchlights; richly painted, highly detailed environments with real depth, atmospheric perspective and soft haze in the distance; cinematic lighting with a strong warm key, cool coloured shadows, glowing rim light and gentle bloom on bright areas; shallow depth of field with soft foreground and background blur; high-key and saturated, never murky; not 3D render, not photoreal, not anime, not flat vector
-CHARACTERS: DRIVER: young man in his late twenties, tall and lanky, long narrow freckled face, big ears, messy short red hair, thin red stubble, small green eyes; faded blue denim jacket with a torn left pocket, white T-shirt, black jeans, worn brown boots; nervous, quick glances | ATTENDANT: old woman of about seventy, short and stocky, wide square face, deep soft wrinkles, white hair in a tight bun, thick square black glasses, sun-browned skin; faded red work shirt with rolled sleeves, grey apron, black rubber boots; still, unhurried, eyes narrowed
+CHARACTERS (draw each exactly like this in every image): DRIVER: young man in his late twenties, tall and lanky, long narrow freckled face, big ears, messy short red hair, thin red stubble, small green eyes; faded blue denim jacket with a torn left pocket, white T-shirt, black jeans, worn brown boots; nervous, quick glances | ATTENDANT: old woman of about seventy, short and stocky, wide square face, deep soft wrinkles, white hair in a tight bun, thick square black glasses, sun-browned skin; faded red work shirt with rolled sleeves, grey apron, black rubber boots; still, unhurried, eyes narrowed
 CAST: exactly 2 different people: DRIVER (young man), ATTENDANT (old woman). Nobody else.
 PROPORTIONS: DRIVER is tall, his head just below the top of the shop door; ATTENDANT is short, her head at the driver's chest; the shop door a little taller than a man; the pumps at chest height.
 PROPS: key: single brass key on a wooden tag the size of a hand, the tag painted green, no writing.

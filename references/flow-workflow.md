@@ -2,9 +2,8 @@
 
 ## Keyframe mode (default)
 Every clip is one Flow **Frames to Video** generation between two still images made in **Nano Banana Pro**.
-1. Make the reference pack (refs.md): character sheets, cast lineup, prop sheets, location plates.
-2. Make the keyframes (keyframes.md): K00 is the film's first frame; K01 is the end of clip 1 and the start of clip 2; and so on. Each keyframe prompt lists the images to attach: the sheets of the people in frame, the lineup, the location plate, the prop sheets and the previous keyframe for continuity. Nano Banana Pro takes up to 14 reference images and keeps up to 5 people consistent.
-3. Check every keyframe against the sheets (faces, sexes, ages, clothes, props, light direction) and redo any that drift. This costs image credits, not video credits.
+1. Make the keyframes (keyframes.md): K00 is the film's first frame; K01 is the end of clip 1 and the start of clip 2; and so on. Each keyframe prompt carries the full description of every person, prop and place in it; each keyframe after K00 attaches only the previous keyframe, which carries the faces forward.
+2. Check every keyframe against the previous ones (faces, sexes, ages, clothes, props, light direction) and redo any that drift. This costs image credits, not video credits.
 4. In Flow, Frames to Video: for clip N attach K(N-1) as the start frame and K(N) as the end frame, paste the prompt, generate 8 s.
 5. Run `review_clips.py --keyframes`: it compares each clip's first and last frames with its keyframes and flags clips that drifted.
 
@@ -59,8 +58,8 @@ The last frame of a clip is what the next extension starts from; if it is unclea
 - The builder writes into every extension who is on screen in the cut frame, with their sex and age.
 - Prefer ending on one person or on an object, not on a crowd or a two-shot in motion.
 
-## Reference pack (do this before clip 1)
-Text alone drifts: faces, costumes, props and sets change between Flow videos. `build_prompts.py` writes `refs.md` with one image prompt per character (turnaround sheet: front, three-quarter, side, back, three expressions), a cast lineup (everyone side by side at true heights), one sheet per prop (front, side, three-quarter) and one empty plate per location, all in the film's look.
+## Reference sheets (optional, `"reference_sheets": true`)
+Off by default: the full descriptions plus the previous keyframe usually hold faces, and sheets add steps. Turn them on for a series or when faces still drift. Text alone can drift: faces, costumes, props and sets change between Flow videos. `build_prompts.py` writes `refs.md` with one image prompt per character (turnaround sheet: front, three-quarter, side, back, three expressions), a cast lineup (everyone side by side at true heights), one sheet per prop (front, side, three-quarter) and one empty plate per location, all in the film's look.
 1. Generate them in your image tool (or Flow's image mode). Regenerate until each matches the look and the character sheet exactly: the video is never more consistent than its references.
 2. For clip 1 of every Flow video, attach the sheets of the characters in that clip and the plate of its location (as ingredients/reference images, or use the plate as the start frame). prompts.md lists them on the `Attach:` line.
 3. Extensions (clips 2 to 4) continue from the previous clip and carry the references on.

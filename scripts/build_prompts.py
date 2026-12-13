@@ -175,6 +175,7 @@ def build(spec, wps):
     neg = spec.get("negative", DEFAULT_NEGATIVE)
     props = spec.get("props", {})
     gen = spec.get("mode", "keyframes")
+    sheets = spec.get("reference_sheets", False)  # default: no sheets, every prompt carries the full description
     if gen not in ("keyframes", "extend"):
         sys.exit("mode must be 'keyframes' or 'extend'")
     warnings, keyframes = [], []
@@ -293,7 +294,7 @@ def build(spec, wps):
                 if nm not in chars:
                     errors.append(f"{label}: unknown character {nm}")
                     continue
-                form = "short" if gen == "keyframes" else ("full" if (first or nm not in seen) else "short")
+                form = ("short" if sheets else "full") if gen == "keyframes" else ("full" if (first or nm not in seen) else "short")
                 seen.add(nm)
                 char_lines.append(f"{nm}: {chars[nm][form]}")
 
@@ -339,7 +340,8 @@ def build(spec, wps):
                     errors.append(f"{label}: new video needs a 'seed' (the opening frame)")
                 head += f"\nNEW VIDEO. Start frame: {clip.get('seed', '')}. Same story world, characters and look as the reference images."
             elif first:
-                head += "\nNEW VIDEO. Match the attached reference images exactly: faces, costumes, proportions, set and colours."
+                head += ("\nNEW VIDEO. Match the attached reference images exactly: faces, costumes, proportions, set and colours." if sheets
+                         else "\nNEW VIDEO. Draw every person, prop and place exactly as described below.")
             else:
                 if not clip.get("continue"):
                     errors.append(f"{label}: extend clip needs 'continue'")
@@ -388,7 +390,7 @@ def build(spec, wps):
                 out.append(f"Attach: start frame K{n - 1:02d}.png, end frame K{n:02d}.png")
             else:
                 out.append(f"## {label} | clip {n:02d} | {t0:g}-{t0 + clip_len:g} s | {'NEW VIDEO' if first else 'EXTEND'}")
-            if first and gen == "extend":
+            if first and gen == "extend" and sheets:
                 att = [f"{nm} sheet" for nm in names] + (["cast lineup"] if len(names) > 1 else []) \
                     + [f"{x} plate" for x in names_sc] + [f"{k} prop sheet" for k in used_props]
                 out.append("Attach: " + ", ".join(att))
@@ -406,6 +408,7 @@ def build(spec, wps):
 
 def write_keyframes(spec, out, keyframes):
     look, chars, scenes, props = spec["look"], spec.get("characters", {}), spec["scenes"], spec.get("props", {})
+    sheets = spec.get("reference_sheets", False)
     last = keyframes[-1]["id"] if keyframes else ""
     k = [f"# Keyframes for Nano Banana Pro: {spec.get('title', '')}", "",
          "Make these after the reference images in refs.md. For each keyframe attach the listed images, paste the prompt, "
@@ -417,13 +420,23 @@ def write_keyframes(spec, out, keyframes):
         who = [nm for nm in on_screen(f["desc"], list(chars))]
         sc = scenes.get(f["scene"], {})
         used = [p for p in props if re.search(rf"\b{re.escape(p.lower())}s?\b", f["desc"].lower())]
-        attach = [f"{nm} sheet" for nm in who] + (["cast lineup"] if len(who) > 1 else []) + [f"{f['scene']} plate"] \
-            + [f"{p} prop sheet" for p in used] + ([f"{prev['id']}.png (continuity)"] if prev and prev["scene"] == f["scene"] else [])
+        if sheets:
+            attach = [f"{nm} sheet" for nm in who] + (["cast lineup"] if len(who) > 1 else []) + [f"{f['scene']} plate"] \
+                + [f"{p} prop sheet" for p in used] + ([f"{prev['id']}.png (continuity)"] if prev and prev["scene"] == f["scene"] else [])
+        else:
+            attach = [f"{prev['id']}.png"] if prev else []
         light = re.sub(r"\s*LIGHTNING:[^.]*\.", "", sc.get("light", "")) if "lightning" not in f["desc"].lower() else sc.get("light", "")
-        parts = ["Vertical 9:16 single still frame from an animated film. Keep every face, body, costume and prop exactly as in the "
-                 "attached reference sheets.", f"STYLE: {look['full']}"]
+        if sheets:
+            first_line = ("Vertical 9:16 single still frame from an animated film. Keep every face, body, costume and prop exactly as in the "
+                          "attached reference sheets.")
+        elif prev:
+            first_line = (f"Vertical 9:16 single still frame from an animated film, the next moment after the attached image {prev['id']}. "
+                          "Same art style, same light and the same design for every person and object that appears in both.")
+        else:
+            first_line = "Vertical 9:16 single still frame from an animated film, the first frame of the film."
+        parts = [first_line, f"STYLE: {look['full']}"]
         if who:
-            parts.append("CHARACTERS: " + " | ".join(f"{nm}: {chars[nm]['full']}" for nm in who))
+            parts.append("CHARACTERS (draw each exactly like this in every image): " + " | ".join(f"{nm}: {chars[nm]['full']}" for nm in who))
             parts.append(f"CAST: exactly {len(who)} {'person' if len(who) == 1 else 'different people'}: "
                          + ", ".join(f"{nm} ({mini(chars[nm])})" for nm in who) + ". Nobody else.")
             hb = [f"{nm} is {chars[nm]['height']}" for nm in who if chars[nm].get("height")]
@@ -444,7 +457,7 @@ def write_keyframes(spec, out, keyframes):
         parts.append(f"FRAME: {desc}.")
         parts.append("Show only what is named. No text, letters, numbers, logos, watermarks or borders; nobody changes face, sex, age or clothes; "
                      "every object keeps its exact shape and parts.")
-        k += [f"## {f['id']}  ({role})", "Attach: " + ", ".join(attach), "```", "\n".join(parts), "```", ""]
+        k += [f"## {f['id']}  ({role})", "Attach: " + (", ".join(attach) or "nothing"), "```", "\n".join(parts), "```", ""]
         prev = f
     open(os.path.join(out, "keyframes.md"), "w").write("\n".join(k))
 
@@ -471,9 +484,10 @@ def write_shotlist(spec, out, gen):
     clips = md_blocks(os.path.join(out, "prompts.md"))
     voices = md_blocks(os.path.join(out, "voice.md"))
     o = [f"# {title}", ""]
-    o += ["## References (make once, in your image tool)", ""]
-    for i, (h, _, c) in enumerate(refs, 1):
-        o += [f"**R{i} · {h}**", "```", c, "```", ""]
+    if spec.get("reference_sheets", False):
+        o += ["## References (make once, in your image tool)", ""]
+        for i, (h, _, c) in enumerate(refs, 1):
+            o += [f"**R{i} · {h}**", "```", c, "```", ""]
     for i, (h, notes, c) in enumerate(clips, 1):
         m = re.search(r"\| clip (\d+) \| ([\d.]+-[\d.]+ s)", h)
         num, span = (m.group(1), m.group(2)) if m else (f"{i:02d}", "")
@@ -484,7 +498,8 @@ def write_shotlist(spec, out, gen):
                 if k in keys:
                     kh, kn, kc = keys[k]
                     att = next((x[len("Attach: "):] for x in kn if x.startswith("Attach: ")), "")
-                    o += [f"**Image {k}** · Nano Banana Pro · attach: {att}", "```", kc, "```", ""]
+                    o += [f"**Image {k}** · Nano Banana Pro" + (f" · attach {att.replace('.png', '')}" if att and att != "nothing" else ""),
+                          "```", kc, "```", ""]
             o += [f"**Clip {num}** · Flow, Frames to Video · start {ks} · end {ke}", "```", c, "```", ""]
         else:
             att = next((x for x in notes if x.startswith("Attach: ")), "")
@@ -609,7 +624,10 @@ def main():
     text, errors, lines, warnings, keyframes = build(spec, a.wps)
     os.makedirs(a.out, exist_ok=True)
     open(os.path.join(a.out, "prompts.md"), "w").write(text)
-    write_refs(spec, a.out)
+    if spec.get("reference_sheets", False):
+        write_refs(spec, a.out)
+    elif os.path.exists(os.path.join(a.out, "refs.md")):
+        os.remove(os.path.join(a.out, "refs.md"))
     if keyframes:
         write_keyframes(spec, a.out, keyframes)
     write_voice(spec, a.out, lines)
@@ -631,7 +649,7 @@ def main():
         print("ERROR:", e)
     for w in warnings:
         print("WARN: ", w)
-    print(f"Wrote {a.out}/: shotlist.md (everything to paste, in order), refs.md, {'keyframes.md, ' if keyframes else ''}prompts.md, voice.md, lines.json, timeline.csv, subs.srt"
+    print(f"Wrote {a.out}/: shotlist.md (everything to paste, in order), {'refs.md, ' if spec.get('reference_sheets') else ''}{'keyframes.md, ' if keyframes else ''}prompts.md, voice.md, lines.json, timeline.csv, subs.srt"
           + (f"  ({len(errors)} error(s))" if errors else ""))
     return 1 if errors else 0
 

@@ -1,11 +1,11 @@
 ---
 name: flow-story-shorts
-description: Turn a script or a story idea into a 50 to 70 second vertical Short made with Google Flow. Outputs reference images for consistent characters, props and sets, Nano Banana Pro keyframes (a start and end frame for every 8 second clip) with Flow Frames to Video prompts (or an extend mode of four 8 second clips per Flow video), ElevenLabs voice text with one paste per voice for the narrator and any speaking characters, lip-timed dialogue and speaker-coloured captions, all in exact sync. Rough hand-inked look, cinematic light, varied camera, strict anti-invention rules, physics and logic checks, assembly and post camera effects. Use when the user gives a script, a story idea or a topic for a Short, or asks for Flow prompts, voice lines, dialogue, captions, a clip review or final assembly.
+description: Turn a script or a story idea into a 50 to 70 second vertical Short made with Google Flow. Outputs Nano Banana Pro keyframes (a start and end frame for every 8 second clip) with Flow Frames to Video prompts (or an extend mode of four 8 second clips per Flow video), ElevenLabs voice text with one paste per voice for the narrator and any speaking characters, lip-timed dialogue and speaker-coloured captions, all in exact sync. Rough hand-inked look, cinematic light, varied camera, strict anti-invention rules, physics and logic checks, assembly and post camera effects. Use when the user gives a script, a story idea or a topic for a Short, or asks for Flow prompts, voice lines, dialogue, captions, a clip review or final assembly.
 ---
 
 # Flow Story Shorts
 
-Script or idea in -> reference images -> keyframes -> Flow prompts, ElevenLabs voices and captions, all in sync -> clip review -> final video.
+Script or idea in -> keyframes -> Flow prompts, ElevenLabs voices and captions, all in sync -> clip review -> final video.
 
 Chat stays short. Show deliverables, not reasoning or tool output.
 
@@ -16,7 +16,7 @@ Ask for every approval with the AskUserQuestion popup when the tool is available
 |---|---|---|
 | Intake, only for an idea with no settings given | Look, length, dialogue, setting | look: v5 painted cinematic (Recommended) / another preset; length: about 60 s (Recommended) / about 50 s / about 70 s; dialogue: ElevenLabs voices (Recommended) / Flow speaks the lines / narrator only; setting: best fit for the story (Recommended) / the user types a place and era |
 | After the script and split are shown | Approve the script? | Approve and build (Recommended) / Change the script / Shorter / More dialogue |
-| After the keyframes are made (keyframe mode) | Keyframes match the sheets? | Yes, make the clips (Recommended) / Redo some keyframes |
+| After the keyframes are made (keyframe mode) | Keyframes keep the same faces and clothes? | Yes, make the clips (Recommended) / Redo some keyframes |
 | After a clip review with REGENERATE verdicts | Regenerate these clips? | Use the fix prompts (Recommended) / Keep them as they are |
 | Before assembly when fit_voice.py reports sped-up or too-long lines | How to fix the voice? | Shorten those lines and rebuild (Recommended) / Accept the speed-up |
 Never ask for approval of things the rules already decide (shot counts, lint fixes, file names).
@@ -40,7 +40,7 @@ Read the references when you start a job, not before.
 | `references/voice-and-dialogue.md` | Narrator and character voices, one-paste ElevenLabs, lip sync modes, captions |
 | `references/lighting.md` | Light plans, bright cinematic light, lightning and thunder |
 | `references/camera.md` | Size, angle, lens, moves, motion bursts, orbit, speaking shots |
-| `references/flow-workflow.md` | Keyframe mode, extend mode (4 x 8 s), seams, reference pack, lessons from tests |
+| `references/flow-workflow.md` | Keyframe mode, extend mode (4 x 8 s), seams, optional reference sheets, lessons from tests |
 | `references/physics-logic.md` | State ledger, failure catalogue, fix wording, story logic pass |
 | `examples/` | `keyframes/`: keyframe-mode sample (start here); `story.json` + `out/`: full extend-mode sample with script and voices; `tests/`: test scenes |
 
@@ -48,7 +48,7 @@ Scripts (Python 3, ffmpeg with libass, opencv, numpy; all have `--help`):
 | Script | Does |
 |---|---|
 | `split_script.py` | script (narration + `NAME:` dialogue) -> lines packed into 8 s clips, grouped into Flow videos |
-| `build_prompts.py` | story.json -> `refs.md`, `keyframes.md` (keyframe mode), `prompts.md`, `voice.md`, `lines.json`, `timeline.csv`, `subs.srt` |
+| `build_prompts.py` | story.json -> `shotlist.md`, `keyframes.md` (keyframe mode), `prompts.md`, `voice.md`, `lines.json`, `timeline.csv`, `subs.srt` |
 | `lint_prompts.py` | checks prompts: structure, camera, light, strict rules, physics, logic, numbers |
 | `fit_voice.py` | ElevenLabs files -> `voice_synced.wav` on the exact seconds + `subs_synced.srt` |
 | `review_clips.py` | generated clips -> contact sheets, keyframe match (`--keyframes`), seam jumps, frozen frames, flashes, checklist |
@@ -104,7 +104,7 @@ python3 scripts/lint_prompts.py out/prompts.md --locks story.json
 The builder errors on timing, speaker and lock problems; the linter on prompt problems. Fix every ERROR, read every WARN, repeat until clean. Never hand over a prompt with an error.
 
 ### 5. Deliver (copy-paste ready, one message)
-`build_prompts.py` writes `out/shotlist.md`: references (once), then for each clip its new keyframe image prompt(s) followed by its clip prompt, then one ElevenLabs block per voice.
+`build_prompts.py` writes `out/shotlist.md`: for each clip its new keyframe image prompt(s) followed by its clip prompt, then one ElevenLabs block per voice. No reference sheets by default: every image and clip prompt carries the full description of each person, prop and place, and each image after the first attaches only the previous image. Add `"reference_sheets": true` to story.json only when the user asks for turnaround sheets.
 - Reply with the contents of `shotlist.md` exactly, in one message: every prompt in its own code block under its one-line header (what it is, where to paste it, what to attach). No intro, no explanations, no summary, no follow-up messages.
 - Attach `shotlist.md` as a file in the same reply. The other files stay in `out/` for the tools.
 - If the shotlist is very long (more than about 12 clips), still send it in one message; split only if the interface refuses, and then continue immediately without commentary.
