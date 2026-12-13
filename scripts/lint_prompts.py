@@ -4,7 +4,7 @@
   lint_prompts.py prompts.md [--locks story.json] [--clip-len 8]
 
 Reads the format that build_prompts.py writes:
-  ## V1 C2 | clip 02 | 8-16 s | EXTEND
+  ## V1 C2 | clip 02 | 8-16 s | EXTEND      (or ... | FRAMES K01 -> K02 in keyframe mode)
   STATE: key=value; ...
   CHANGE: ...
   ```  prompt  ```
@@ -18,7 +18,7 @@ import json
 import re
 import sys
 
-HEAD = re.compile(r"^## V(\d+) C(\d+) \|(?: clip \d+ \|)? ([\d.]+)-([\d.]+) ?s \| (NEW VIDEO|EXTEND)", re.M)
+HEAD = re.compile(r"^## V(\d+) C(\d+) \|(?: clip \d+ \|)? ([\d.]+)-([\d.]+) ?s \| (NEW VIDEO|EXTEND|FRAMES)", re.M)
 SHOT = re.compile(r"^SHOT (\d+) \(([\d.]+) to ([\d.]+)s\)\s*(?:\[(.*?)\])?:(.*)$", re.M)
 
 ANGLES = ["low angle", "high angle", "eye level", "dutch", "over the shoulder", "pov", "worm's eye",
@@ -107,6 +107,8 @@ def lint_clip(c, clip_len, locks, findings):
         add("ERROR", "AUDIO must forbid music and any speech except dialogue written in the shots (voice-over and music are added later)")
     if c["mode"] == "EXTEND" and "continue directly" not in low:
         add("ERROR", "extend clip must begin with a CONTINUE line")
+    if c["mode"] == "FRAMES" and not ("start frame" in low and "end frame" in low):
+        add("ERROR", "keyframe clip must name its START FRAME and END FRAME")
     if c["mode"] == "NEW VIDEO" and c["video"] > 1 and "start frame" not in low:
         add("WARN", "new video without a start frame description: add one so the seam feels intended")
 
@@ -177,8 +179,9 @@ def lint_clip(c, clip_len, locks, findings):
             add("WARN", f"shot {n} has no LIGHT cue (what the light does in this shot)")
     if abs(prev_end - clip_len) > 0.011:
         add("ERROR", f"shots end at {prev_end}s, clip is {clip_len:g}s")
-    if not 4 <= len(shots) <= 6:
-        add("WARN", f"{len(shots)} shots in one clip (4 to 6 is the rule; fewer only for a held orbit or reveal)")
+    lo, hi = (1, 4) if c["mode"] == "FRAMES" else (4, 6)
+    if not lo <= len(shots) <= hi:
+        add("WARN", f"{len(shots)} shots in one clip (4 to 6 per extend clip, 1 to 4 between two keyframes)")
 
     # camera variety
     valid = [f for f in framings if f]
@@ -199,7 +202,7 @@ def lint_clip(c, clip_len, locks, findings):
                 present_full, present_short = full in p, short in p
                 if not (present_full or present_short):
                     add("ERROR", f"{name} appears but its character lock is missing or was altered")
-                elif c["clip"] == 1 and not present_full:
+                elif c["clip"] == 1 and c["mode"] != "FRAMES" and not present_full:
                     add("ERROR", f"{name}: first clip of a video needs the FULL lock, word for word")
 
     # physics and logic heuristics

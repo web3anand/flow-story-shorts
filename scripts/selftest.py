@@ -22,6 +22,7 @@ sys.path.insert(0, HERE)
 from build_prompts import build  # noqa: E402
 
 BASE = json.load(open(os.path.join(ROOT, "examples", "story.json")))
+KF = json.load(open(os.path.join(ROOT, "examples", "keyframes", "story.json")))
 
 
 def clips(d):
@@ -29,7 +30,7 @@ def clips(d):
 
 
 def run_build(d):
-    text, errors, lines, warnings = build(d, 3.0)
+    text, errors, lines, warnings, _ = build(d, 3.0)
     return text, errors, warnings
 
 
@@ -40,8 +41,8 @@ def run_lint(text):
     return r.stdout
 
 
-def mutate(fn):
-    d = copy.deepcopy(BASE)
+def mutate(fn, base=None):
+    d = copy.deepcopy(base or BASE)
     fn(d)
     return d
 
@@ -49,9 +50,9 @@ def mutate(fn):
 CASES = []
 
 
-def case(name, expect, where="errors"):
+def case(name, expect, where="errors", base=None):
     def deco(fn):
-        CASES.append((name, expect, where, fn))
+        CASES.append((name, expect, where, fn, base))
         return fn
     return deco
 
@@ -149,10 +150,40 @@ def _(d):
     d["characters"]["KEEPER"]["age"] = 25
 
 
+@case("keyframe sample builds with no errors", None, base=KF)
+def _(d):
+    pass
+
+
+@case("keyframe clips name their start and end frames", "START FRAME = K01, END FRAME = K02", "text", base=KF)
+def _(d):
+    pass
+
+
+@case("keyframe mode refuses a clip without an end frame", "'ends_on' is required in keyframe mode", base=KF)
+def _(d):
+    del clips(d)[1]["ends_on"]
+
+
+@case("keyframe mode refuses a film without a first frame", "needs 'opens_on'", base=KF)
+def _(d):
+    del clips(d)[0]["opens_on"]
+
+
+@case("people changing between start and end frame are warned", "people differ between start frame", "warnings", base=KF)
+def _(d):
+    clips(d)[2]["ends_on"] = "close-up of DRIVER's face, looking down at the brass key in his open right palm"
+
+
+@case("a clip opening on a different framing than its start frame is warned", "Open on the same framing", "warnings", base=KF)
+def _(d):
+    clips(d)[1]["shots"][0]["size"] = "EWS"
+
+
 def main():
     failed = 0
-    for name, expect, where, fn in CASES:
-        d = mutate(fn)
+    for name, expect, where, fn, base in CASES:
+        d = mutate(fn, base)
         text, errors, warnings = run_build(d)
         if where == "errors":
             ok = (not errors) if expect is None else any(expect in e for e in errors)

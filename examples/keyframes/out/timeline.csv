@@ -1,0 +1,7 @@
+kind,clip,flow_video,file,speaker,start,end,text
+video,1,1,clip01.mp4,,0,8,
+video,2,1,clip02.mp4,,8,16,
+video,3,1,clip03.mp4,,16,24,
+voice,1,1,L001_narrator.mp3,NARRATOR,0.15,4.45,"The last gas station before the desert. He only stopped for water."
+voice,2,1,L002_attendant.mp3,ATTENDANT,11.00,13.00,"Nobody comes back for that key."
+voice,3,1,L003_narrator.mp3,NARRATOR,16.15,20.12,"He took it anyway. He never asked which door it opened."

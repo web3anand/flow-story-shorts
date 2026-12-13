@@ -1,0 +1,40 @@
+{
+  "clip_len": 8.0,
+  "clips": 3,
+  "captions": {
+    "NARRATOR": "#FFD400",
+    "ATTENDANT": "#FFFFFF"
+  },
+  "lines": [
+    {
+      "clip": 1,
+      "video": 1,
+      "speaker": "NARRATOR",
+      "text": "The last gas station before the desert. He only stopped for water.",
+      "start": 0.15,
+      "est": 4.3,
+      "clip_start": 0.0,
+      "id": "L001"
+    },
+    {
+      "clip": 2,
+      "video": 1,
+      "speaker": "ATTENDANT",
+      "text": "Nobody comes back for that key.",
+      "start": 11.0,
+      "est": 2.0,
+      "clip_start": 8.0,
+      "id": "L002"
+    },
+    {
+      "clip": 3,
+      "video": 1,
+      "speaker": "NARRATOR",
+      "text": "He took it anyway. He never asked which door it opened.",
+      "start": 16.15,
+      "est": 3.97,
+      "clip_start": 16.0,
+      "id": "L003"
+    }
+  ]
+}

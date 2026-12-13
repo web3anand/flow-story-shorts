@@ -1,6 +1,24 @@
-# Working inside Google Flow's 32 second limit
+# Working with Google Flow: keyframe mode and extend mode
 
-## The rule
+## Keyframe mode (default)
+Every clip is one Flow **Frames to Video** generation between two still images made in **Nano Banana Pro**.
+1. Make the reference pack (refs.md): character sheets, cast lineup, prop sheets, location plates.
+2. Make the keyframes (keyframes.md): K00 is the film's first frame; K01 is the end of clip 1 and the start of clip 2; and so on. Each keyframe prompt lists the images to attach: the sheets of the people in frame, the lineup, the location plate, the prop sheets and the previous keyframe for continuity. Nano Banana Pro takes up to 14 reference images and keeps up to 5 people consistent.
+3. Check every keyframe against the sheets (faces, sexes, ages, clothes, props, light direction) and redo any that drift. This costs image credits, not video credits.
+4. In Flow, Frames to Video: for clip N attach K(N-1) as the start frame and K(N) as the end frame, paste the prompt, generate 8 s.
+5. Run `review_clips.py --keyframes`: it compares each clip's first and last frames with its keyframes and flags clips that drifted.
+
+Why it is the default: a seam is the same image on both sides, so nobody can be swapped at a cut, and there is no 32 s extension chain to drift (Veo 3.1 Fast also supports first-and-last frames but not Extend).
+Rules that make the bridge work:
+- Keep the same people, place and light in both frames of a clip. Bridging an entrance or exit often fails; change people at clip boundaries. The builder warns.
+- 1 to 4 shots per clip. The first shot has the start frame's framing and the last shot the end frame's framing; the builder warns when they differ.
+- Write `ends_on` like a still photo: who, where, pose, which hand holds what, framing. It becomes a keyframe prompt.
+- Fast energy goes into the cuts between clips and into `fx.py`, not into many cuts inside one clip.
+
+## Extend mode
+Used when story.json has `"mode": "extend"`.
+
+### The rule
 One Flow video is built from 8 second clips and can be extended up to 32 seconds:
 
 | Clip | Range in that video | How it is made |
@@ -18,7 +36,7 @@ tells you if one trim saves a whole generation.
 Verify in your own Flow version that the 8 s clip length and the 32 s extension cap still hold; both are
 product limits that can change. The tools take `--clip-len` and `--clips-per-video` if they do.
 
-## Extending (clips 2 to 4)
+### Extending (clips 2 to 4)
 The generator sees the previous clip, so continuity of faces, costume and place comes mostly for free.
 Do not lean on that. Each extension prompt still:
 - starts with `CONTINUE directly from the last frame of the previous clip:` and one sentence saying what carries over (pose, place, light, props)
@@ -26,7 +44,7 @@ Do not lean on that. Each extension prompt still:
 - repeats the full light plan (light drifts first)
 - states the STATE changes in CHANGE (lamp died, match struck) so they are intended, not accidents
 
-## New video (the seam, clip 5 onwards)
+### New video (the seam, clip 5 onwards)
 A new video has no memory. Treat it as a fresh generation:
 - the prompt uses the FULL style lock and the FULL character locks, word for word
 - give it a **start frame**: save the last frame of the previous video (`review_clips.py` writes `clipNN_last.jpg`) and use it as the starting image if your Flow version allows an image start; otherwise describe it in the `seed` field ("start frame: ...")
@@ -34,7 +52,7 @@ A new video has no memory. Treat it as a fresh generation:
 - keep the STATE ledger: weather, time, lamp, held props and key light must be the same in the first frame of the new video unless CHANGE says otherwise
 - aim the seam at a clause or sentence boundary. The planner tells you where the nearest sentence end falls
 
-## Clip ends (where people swap)
+### Clip ends (where people swap)
 The last frame of a clip is what the next extension starts from; if it is unclear, the generator guesses and swaps people.
 - End every clip on a steady shot of at least 1.2 s. The builder warns otherwise.
 - Never let a character first appear in a clip's last shot unless that shot is held at least 2.5 s. The builder warns otherwise.

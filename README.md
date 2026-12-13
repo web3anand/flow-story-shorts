@@ -10,7 +10,8 @@ Flow Story Shorts is a [Claude](https://claude.ai) skill plus a small set of Pyt
 
 | | |
 |---|---|
-| **Built for Flow's limits** | Four 8 s clips per Flow video (0–8, 8–16, 16–24, 24–32 s), then a new video for the next 32 s |
+| **Keyframe mode (default)** | Nano Banana Pro start and end frames for every 8 s clip, then Flow Frames to Video: seams are the same image on both sides, faces and props are fixed before any video is made |
+| **Extend mode** | Four 8 s clips per Flow video (0–8, 8–16, 16–24, 24–32 s), then a new video for the next 32 s |
 | **Consistent from first clip to last** | A reference pack (character turnaround sheets, empty location plates) attached to every Flow video, plus character locks copied word for word into every prompt |
 | **Exact voice sync** | Every line has an exact second; one ElevenLabs paste per voice is cut back into lines and placed automatically; every clip is cut to exactly 8.00 s |
 | **Narrator and character voices** | `NAME: line` in the script becomes dialogue in that character's own voice, on a shot of that character with the mouth moving at the same seconds |
@@ -31,8 +32,9 @@ story.json                 look, voices, characters, scenes, light plans, shots 
    │  build_prompts.py     → refs.md · prompts.md · voice.md · lines.json · timeline.csv · subs.srt
    │  lint_prompts.py      structure, camera, light, strict rules, physics, logic
    ▼
-image tool   ──►  character sheets and location plates (refs.md)
-Google Flow  ──►  clip01.mp4 … clipNN.mp4
+image tool   ──►  character sheets, lineup, props, location plates (refs.md)
+Nano Banana Pro ──►  K00, K01 … keyframes (keyframes.md)
+Google Flow  ──►  clip01.mp4 … clipNN.mp4 (Frames to Video: K(n-1) → K(n))
 ElevenLabs   ──►  narrator.mp3, one file per character … (one paste per voice)
    │  fit_voice.py         every line at its exact second → voice_synced.wav · subs_synced.srt
    │  review_clips.py      contact sheets, seam jumps, frozen frames, checklist
@@ -66,6 +68,7 @@ python3 scripts/split_script.py examples/script.txt -o clips.json
 # 2. Build reference prompts, Flow prompts, voice text, timeline and captions from the story file
 python3 scripts/build_prompts.py examples/story.json -o out
 python3 scripts/lint_prompts.py out/prompts.md --locks examples/story.json
+# keyframe mode (default): build examples/keyframes/story.json the same way to get keyframes.md too
 
 # 3. Make the references, generate the clips in Flow and the voices in ElevenLabs, then
 python3 scripts/fit_voice.py voice/ --lines out/lines.json -o voice_synced.wav
@@ -80,7 +83,8 @@ python3 scripts/fx.py final.mp4 -o final_fx.mp4 --punch 19:0.2:1.2 --whip 32:rig
 
 | File | Use |
 |---|---|
-| `refs.md` | Image prompts for a turnaround sheet per character and an empty plate per location |
+| `refs.md` | Image prompts for a turnaround sheet per character, a cast lineup, a sheet per prop and an empty plate per location |
+| `keyframes.md` | Keyframe mode: one Nano Banana Pro prompt per start/end frame (K00, K01 …) with the images to attach |
 | `prompts.md` | One Flow prompt per clip, grouped by Flow video, with the references to attach and the lines spoken in it |
 | `voice.md` | One ElevenLabs paste per voice (narrator and characters), plus a line-by-line list |
 | `lines.json` | Who says what, at which second; used by `fit_voice.py` |
@@ -94,7 +98,7 @@ SKILL.md              workflow Claude follows
 references/           craft guides: looks, script, characters, voice and dialogue, lighting, camera, Flow workflow, physics and logic
 scripts/              split_script, build_prompts, lint_prompts, fit_voice, review_clips, assemble, fx, compare_style, selftest
 presets/looks.json    every tested look with notes (rough ink is the default)
-examples/             complete sample "The Keeper's Log" (original fiction) and two test scenes
+examples/             keyframes/ (keyframe-mode sample "The Key"), the extend-mode sample "The Keeper's Log" with script and voices, and test scenes
 ```
 
 ## Tested

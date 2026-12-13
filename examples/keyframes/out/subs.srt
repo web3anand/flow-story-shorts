@@ -1,0 +1,39 @@
+1
+00:00:00,150 --> 00:00:01,010
+<font color="#FFD400">THE LAST GAS</font>
+
+2
+00:00:01,010 --> 00:00:02,267
+<font color="#FFD400">STATION BEFORE THE</font>
+
+3
+00:00:02,267 --> 00:00:03,259
+<font color="#FFD400">DESERT. HE ONLY</font>
+
+4
+00:00:03,259 --> 00:00:04,450
+<font color="#FFD400">STOPPED FOR WATER.</font>
+
+5
+00:00:11,000 --> 00:00:12,161
+<font color="#FFFFFF">NOBODY COMES BACK</font>
+
+6
+00:00:12,161 --> 00:00:13,000
+<font color="#FFFFFF">FOR THAT KEY.</font>
+
+7
+00:00:16,150 --> 00:00:16,959
+<font color="#FFD400">HE TOOK IT</font>
+
+8
+00:00:16,959 --> 00:00:18,135
+<font color="#FFD400">ANYWAY. HE NEVER</font>
+
+9
+00:00:18,135 --> 00:00:19,385
+<font color="#FFD400">ASKED WHICH DOOR</font>
+
+10
+00:00:19,385 --> 00:00:20,120
+<font color="#FFD400">IT OPENED.</font>

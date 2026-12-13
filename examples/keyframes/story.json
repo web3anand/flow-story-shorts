@@ -1,0 +1,218 @@
+{
+  "title": "The Key (keyframe-mode sample, original fiction)",
+  "clip_len": 8,
+  "clips_per_video": 4,
+  "dialogue_mode": "elevenlabs",
+  "look": {
+    "full": "hand-drawn 2D animated film with a rough hand-made finish: scratchy black ink outlines of uneven weight with dry-brush ends, cross-hatching and short ink strokes on skin, hair, cloth folds and shadows, flat colour with gouache brush texture and paper grain on every surface, angular caricature faces with huge noses and small eyes, salmon-pink skin with a hatched red blush, bright saturated colour, shadows blue or purple never black, loosely painted backgrounds, animated on twos; not 3D, not clean vector, not photoreal",
+    "short": "rough hand-inked 2D: scratchy uneven outlines, cross-hatching on skin and cloth, gouache brush texture and paper grain, angular caricature faces, bright saturated colour, coloured shadows; not clean vector, not 3D"
+  },
+  "voices": {
+    "NARRATOR": {
+      "description": "calm, low male storyteller",
+      "settings": "stability about 50, similarity about 75, style low, speed 1.0",
+      "caption": "#FFD400"
+    },
+    "ATTENDANT": {
+      "description": "dry, slow old woman",
+      "settings": "stability about 60, similarity about 75, style low, speed 0.95",
+      "caption": "#FFFFFF"
+    }
+  },
+  "characters": {
+    "DRIVER": {
+      "sex": "male",
+      "age": 27,
+      "build": "tall and lanky",
+      "hair": "messy red hair, freckles",
+      "colour": "blue",
+      "tag": "tall lanky young man with messy red hair, freckles and a blue denim jacket",
+      "height": "tall, his head just below the top of the shop door",
+      "full": "young man in his late twenties, tall and lanky, long narrow freckled face, big ears, messy short red hair, thin red stubble, small green eyes; faded blue denim jacket with a torn left pocket, white T-shirt, black jeans, worn brown boots; nervous, quick glances",
+      "short": "tall lanky young man, freckled narrow face, big ears, messy red hair, faded blue denim jacket, black jeans"
+    },
+    "ATTENDANT": {
+      "sex": "female",
+      "age": 70,
+      "build": "short and stocky",
+      "hair": "white hair in a tight bun",
+      "colour": "red",
+      "tag": "short stocky old woman with a white bun, square glasses and a red work shirt",
+      "height": "short, her head at the driver's chest",
+      "full": "old woman of about seventy, short and stocky, wide square face, deep wrinkles drawn as hatched lines, white hair in a tight bun, thick square black glasses, sun-browned skin; faded red work shirt with rolled sleeves, grey apron, black rubber boots; still, unhurried, eyes narrowed",
+      "short": "short stocky old woman, wide square face, white bun, thick square glasses, faded red work shirt, grey apron"
+    }
+  },
+  "props": {
+    "key": "single brass key on a wooden tag the size of a hand, the tag painted green, no writing"
+  },
+  "scenes": {
+    "station": {
+      "place": "lonely gas station on a straight desert highway in the afternoon: two old turquoise fuel pumps, a small white shop with a screen door and a wooden counter inside, a dusty blue car parked at the pumps, flat desert and red mesas behind",
+      "short": "the desert gas station: two pumps, the white shop with its counter, the dusty blue car",
+      "palette": "sun-bleached white, turquoise pumps, red mesas, deep blue sky, ochre sand",
+      "light": "KEY: hard white-yellow afternoon sun, high from camera-left, short sharp shadows falling to camera-right. FILL: warm bounce from the sand, shadows stay blue. RIM: glowing sun edge on hair and shoulders. ATMOS: heat shimmer over the road.",
+      "scale": "the shop door a little taller than a man; the pumps at chest height"
+    }
+  },
+  "videos": [
+    {
+      "clips": [
+        {
+          "lines": [
+            {
+              "speaker": "NARRATOR",
+              "text": "The last gas station before the desert. He only stopped for water."
+            }
+          ],
+          "scene": "station",
+          "characters": [
+            "DRIVER",
+            "ATTENDANT"
+          ],
+          "state": {
+            "time": "afternoon",
+            "weather": "hot, clear",
+            "key_light": "sun high camera-left",
+            "attendant_holds": "key (right hand)",
+            "driver_holds": "none",
+            "supernatural": "no"
+          },
+          "opens_on": "wide view of the gas station: DRIVER stands beside the dusty blue car at the pumps, looking toward the shop; ATTENDANT is small behind the shop window, standing at the counter",
+          "ends_on": "over DRIVER's shoulder in the open screen doorway: ATTENDANT behind the wooden counter, holding the brass key up in her right hand, her left hand flat on the counter",
+          "shots": [
+            {
+              "dur": 3.0,
+              "size": "WS",
+              "angle": "high angle",
+              "lens": "24mm",
+              "action": "DRIVER stands beside the dusty blue car at the pumps, then walks left to right toward the shop, his left hand in his jacket pocket; ATTENDANT is small behind the shop window",
+              "move": "slow crane down",
+              "light": "hard sun from camera-left, short sharp shadows to camera-right",
+              "sfx": "hot wind, boots on gravel"
+            },
+            {
+              "dur": 2.2,
+              "size": "MS",
+              "angle": "eye level",
+              "lens": "35mm",
+              "action": "DRIVER pushes the screen door open with his right hand, his left hand still in his pocket",
+              "move": "slow push in",
+              "light": "sun on his red hair",
+              "sfx": "the screen door squeaks"
+            },
+            {
+              "dur": 2.8,
+              "size": "OTS",
+              "angle": "over the shoulder",
+              "lens": "50mm",
+              "action": "over DRIVER's shoulder in the doorway, ATTENDANT stands behind the wooden counter and holds the brass key up in her right hand, her left hand flat on the counter",
+              "move": "slow push in, then hold",
+              "light": "window light from camera-left on her glasses",
+              "sfx": "a fan humming"
+            }
+          ]
+        },
+        {
+          "lines": [
+            {
+              "speaker": "ATTENDANT",
+              "text": "Nobody comes back for that key.",
+              "at": 3.0
+            }
+          ],
+          "scene": "station",
+          "characters": [
+            "DRIVER",
+            "ATTENDANT"
+          ],
+          "ends_on": "side view across the wooden counter: ATTENDANT holds the brass key out over the counter in her right hand, DRIVER's open right hand waits just beneath it, not touching",
+          "shots": [
+            {
+              "dur": 2.6,
+              "size": "OTS",
+              "angle": "over the shoulder",
+              "lens": "50mm",
+              "action": "over DRIVER's shoulder, ATTENDANT stands behind the counter with the brass key raised in her right hand, her left hand flat on the counter",
+              "move": "static",
+              "light": "window light from camera-left on her glasses",
+              "sfx": "the fan hums"
+            },
+            {
+              "dur": 2.8,
+              "size": "CU",
+              "angle": "low angle",
+              "lens": "50mm",
+              "action": "ATTENDANT looks up at DRIVER without blinking, the key still raised in her right hand",
+              "move": "slow push in",
+              "light": "warm window light, glowing rim on her white bun",
+              "sfx": "the fan hums"
+            },
+            {
+              "dur": 2.6,
+              "size": "MS",
+              "angle": "profile",
+              "lens": "35mm",
+              "action": "side view across the counter: ATTENDANT lowers the key and holds it out over the counter in her right hand, her left hand flat on the counter; DRIVER raises his open right hand beneath it, his left hand on the counter edge",
+              "move": "slow lateral track left to right",
+              "light": "sun from camera-left across the counter",
+              "sfx": "a fly buzzing"
+            }
+          ]
+        },
+        {
+          "state": {
+            "attendant_holds": "none",
+            "driver_holds": "key (right palm)"
+          },
+          "change": "attendant_holds: key -> none; driver_holds: none -> key, dropped into his right palm",
+          "lines": [
+            {
+              "speaker": "NARRATOR",
+              "text": "He took it anyway. He never asked which door it opened."
+            }
+          ],
+          "scene": "station",
+          "characters": [
+            "DRIVER",
+            "ATTENDANT"
+          ],
+          "ends_on": "close-up of DRIVER's face, looking down at the brass key lying in his open right palm; ATTENDANT stands blurred behind the counter in the background, watching him",
+          "shots": [
+            {
+              "dur": 2.4,
+              "size": "MS",
+              "angle": "profile",
+              "lens": "35mm",
+              "action": "side view across the counter: ATTENDANT lets the brass key drop from her right hand into DRIVER's open right palm, his left hand on the counter edge",
+              "move": "static",
+              "light": "sun glint on the falling brass",
+              "sfx": "the key lands with a soft clink"
+            },
+            {
+              "dur": 2.4,
+              "size": "ECU",
+              "angle": "top down",
+              "lens": "100mm",
+              "action": "the brass key on its green wooden tag lying in DRIVER's open right palm",
+              "move": "slow push in",
+              "light": "sun glint on the brass",
+              "sfx": "a slow breath"
+            },
+            {
+              "dur": 3.2,
+              "size": "CU",
+              "angle": "eye level",
+              "lens": "85mm",
+              "action": "DRIVER looks down at the key in his palm, his eyes narrowing; ATTENDANT stands blurred behind the counter in the background, watching him",
+              "move": "slow push in, then hold",
+              "light": "sun from camera-left on half his face",
+              "sfx": "the fan stops, then silence"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "mode": "keyframes"
+}

@@ -6,6 +6,7 @@
 Writes into the output folder:
   refs.md        reference images to make first: a turnaround sheet per character, a cast lineup,
                  a sheet per prop and an empty plate per location, in the film's look
+  keyframes.md   (keyframe mode) one Nano Banana Pro prompt per start/end frame: K00, K01 ...
   prompts.md     one Flow prompt per 8 s clip, grouped into Flow videos (paste into Flow)
   voice.md       ElevenLabs text: one single-paste block per voice, plus every line on its own
   lines.json     line manifest (who speaks what, when) used by fit_voice.py
@@ -15,6 +16,7 @@ Writes into the output folder:
 Spec shape (see examples/story.json):
 {
   "title": "...", "clip_len": 8, "clips_per_video": 4,
+  "mode": "keyframes",                    # default: start/end frames per clip (Frames to Video); or "extend"
   "dialogue_mode": "elevenlabs",          # or "flow": Flow speaks the dialogue itself
   "look": {"full": "...", "short": "..."},
   "voices": {"NARRATOR": {"description": "...", "settings": "...", "caption": "#FFD400"},
@@ -29,7 +31,9 @@ Spec shape (see examples/story.json):
       "lines": [ {"speaker": "NARRATOR", "text": "..."},
                  {"speaker": "HERO", "text": "Who's there?", "at": 5.8} ],   # "at" optional
       "scene": "hall", "characters": ["HERO"],
-      "state": {...}, "change": "...", "continue": "...", "seed": "...", "ends_on": "...",
+      "state": {...}, "change": "...", "ends_on": "...",       # ends_on = the clip's end keyframe
+      "opens_on": "...",                                         # first clip only: the film's first keyframe (K00)
+      "continue": "...", "seed": "...",                          # extend mode only
       "shots": [ {"dur": 1.5, "size": "WS", "angle": "low angle", "lens": "24mm",
                   "action": "...", "move": "...", "light": "...", "sfx": "..."} ]
   } ]} ]
@@ -169,22 +173,31 @@ def build(spec, wps):
     voices = spec.get("voices", {})
     neg = spec.get("negative", DEFAULT_NEGATIVE)
     props = spec.get("props", {})
-    warnings = []
+    gen = spec.get("mode", "keyframes")
+    if gen not in ("keyframes", "extend"):
+        sys.exit("mode must be 'keyframes' or 'extend'")
+    warnings, keyframes = [], []
 
-    out = [f"# {spec.get('title', 'Prompts')}", "",
-           "Flow: generate clip 1 of each video as a NEW video with the reference images from refs.md attached "
-           "(as ingredients, or the plate as the start frame), then EXTEND clips 2 to 4 in order. "
-           "Save the clips as clip01.mp4, clip02.mp4 ... in story order.", ""]
+    if gen == "keyframes":
+        intro = ("Flow, Frames to Video: for every clip attach its start frame and end frame (images from keyframes.md, "
+                 "made in Nano Banana Pro) and paste the prompt. Every clip is its own generation. "
+                 "Save the clips as clip01.mp4, clip02.mp4 ... in story order.")
+    else:
+        intro = ("Flow: generate clip 1 of each video as a NEW video with the reference images from refs.md attached "
+                 "(as ingredients, or the plate as the start frame), then EXTEND clips 2 to 4 in order. "
+                 "Save the clips as clip01.mp4, clip02.mp4 ... in story order.")
+    out = [f"# {spec.get('title', 'Prompts')}", "", intro, ""]
     errors, state, n, all_lines = check_cast(chars), {}, 0, []
     prev_last = []
     for vi, video in enumerate(spec["videos"], 1):
         seen = set()
         prev_last = []
-        if len(video["clips"]) > per_video:
+        if gen == "extend" and len(video["clips"]) > per_video:
             errors.append(f"V{vi}: {len(video['clips'])} clips, Flow allows {per_video} per video")
         if vi > 1:
             out += ["---", ""]
-        out += [f"# FLOW VIDEO {vi}  ({(vi - 1) * per_video * clip_len:g}-{vi * per_video * clip_len:g} s of the film)", ""]
+        if gen == "extend":
+            out += [f"# FLOW VIDEO {vi}  ({(vi - 1) * per_video * clip_len:g}-{vi * per_video * clip_len:g} s of the film)", ""]
         for ci, clip in enumerate(video["clips"], 1):
             n += 1
             first = ci == 1
@@ -267,11 +280,11 @@ def build(spec, wps):
             # seams: who is in the last frame, and nobody new arriving at the very end
             last_who = shot_cast[-1] if shot_cast else []
             earlier = {nm for w in shot_cast[:-1] for nm in w}
-            for nm in last_who:
+            for nm in (last_who if gen == "extend" else []):
                 if nm not in earlier and len(clip["shots"]) > 1 and clip["shots"][-1]["dur"] < 2.5:
                     warnings.append(f"{label}: {nm} first appears in the last shot. A character entering at the cut is where extensions swap "
                                     "people; show them earlier in the clip, or hold the last shot at least 2.5 s")
-            if clip["shots"] and clip["shots"][-1]["dur"] < 1.2:
+            if gen == "extend" and clip["shots"] and clip["shots"][-1]["dur"] < 1.2:
                 warnings.append(f"{label}: last shot is {clip['shots'][-1]['dur']:.1f} s. End each clip on a steady shot of at least 1.2 s "
                                 "so the next extension starts from a clear frame")
             char_lines = []
@@ -279,7 +292,7 @@ def build(spec, wps):
                 if nm not in chars:
                     errors.append(f"{label}: unknown character {nm}")
                     continue
-                form = "full" if (first or nm not in seen) else "short"
+                form = "short" if gen == "keyframes" else ("full" if (first or nm not in seen) else "short")
                 seen.add(nm)
                 char_lines.append(f"{nm}: {chars[nm][form]}")
 
@@ -295,7 +308,32 @@ def build(spec, wps):
                     x["light"] = re.sub(r"\s*LIGHTNING:[^.]*\.", "", x["light"])
 
             head = f"Vertical 9:16, 24 fps, {clip_len:g} seconds, multi-shot cinematic sequence, hard cuts between shots."
-            if first and vi > 1:
+            if gen == "keyframes":
+                ks, ke = f"K{n - 1:02d}", f"K{n:02d}"
+                if n == 1:
+                    if not (clip.get("opens_on") or clip.get("seed")):
+                        errors.append(f"{label}: the first clip needs 'opens_on' (the film's first frame, K00)")
+                    keyframes.append({"id": ks, "desc": clip.get("opens_on") or clip.get("seed", ""), "scene": names_sc[0],
+                                      "shot": clip["shots"][0], "clip": n, "role": "start of clip 01"})
+                if not clip.get("ends_on"):
+                    errors.append(f"{label}: 'ends_on' is required in keyframe mode (it becomes keyframe {ke})")
+                keyframes.append({"id": ke, "desc": clip.get("ends_on", ""), "scene": names_sc[-1], "shot": clip["shots"][-1],
+                                  "clip": n, "role": f"end of clip {n:02d}, start of clip {n + 1:02d}"})
+                k0, k1 = keyframes[-2], keyframes[-1]
+                if n > 1 and (k0["shot"]["size"], k0["shot"]["angle"]) != (clip["shots"][0]["size"], clip["shots"][0]["angle"]):
+                    warnings.append(f"{label}: the first shot is {clip['shots'][0]['size']}/{clip['shots'][0]['angle']} but the start frame {ks} "
+                                    f"was framed {k0['shot']['size']}/{k0['shot']['angle']} (last shot of the previous clip). Open on the same framing")
+                w0, w1 = set(on_screen(k0["desc"], list(chars))), set(on_screen(k1["desc"], list(chars)))
+                if w0 != w1:
+                    warnings.append(f"{label}: people differ between start frame {ks} ({', '.join(sorted(w0)) or 'nobody'}) and end frame {ke} "
+                                    f"({', '.join(sorted(w1)) or 'nobody'}). Frames to Video often fails to bridge entrances and exits; "
+                                    "keep the same people in both frames and change people at clip boundaries")
+                if not 1 <= len(clip["shots"]) <= 4:
+                    warnings.append(f"{label}: {len(clip['shots'])} shots between two fixed frames; keyframe clips work best with 1 to 4")
+                head = (f"Vertical 9:16, 24 fps, {clip_len:g} seconds, FRAMES TO VIDEO. START FRAME = {ks}, END FRAME = {ke} (both attached). "
+                        "The video opens exactly on the start frame and ends exactly on the end frame; people, faces, clothes, props and "
+                        "light match both frames. " + ("Hard cuts between shots." if len(clip["shots"]) > 1 else "One continuous shot."))
+            elif first and vi > 1:
                 if not clip.get("seed"):
                     errors.append(f"{label}: new video needs a 'seed' (the opening frame)")
                 head += f"\nNEW VIDEO. Start frame: {clip.get('seed', '')}. Same story world, characters and look as the reference images."
@@ -309,7 +347,8 @@ def build(spec, wps):
                 head += (f"\nCONTINUE directly from the last frame of the previous clip: {clip.get('continue', '').rstrip('.')}. "
                          + who_txt + "Same people with the same faces, same look, same light direction.")
 
-            block = [head, "", f"STYLE: {look['full'] if first else look['short']}"]
+            full_ctx = first and gen == "extend"
+            block = [head, "", f"STYLE: {look['full'] if full_ctx else look['short']}"]
             if char_lines:
                 block.append("CHARACTERS: " + " | ".join(char_lines))
                 cast = [nm for nm in names if nm in chars]
@@ -323,8 +362,8 @@ def build(spec, wps):
             if scale_bits or anchors:
                 block.append("PROPORTIONS (never drawn as text): " + "; ".join(scale_bits + [x.rstrip(".") for x in anchors])
                              + ". Sizes never change.")
-            block.append("SCENE: " + " / ".join((x["place"] if first else x.get("short", x["place"])).rstrip(".") for x in sc_list) + "."
-                         + (" Palette: " + " / ".join(x["palette"].rstrip(".") for x in sc_list) + "." if first else ""))
+            block.append("SCENE: " + " / ".join((x["place"] if full_ctx else x.get("short", x["place"])).rstrip(".") for x in sc_list) + "."
+                         + (" Palette: " + " / ".join(x["palette"].rstrip(".") for x in sc_list) + "." if first or gen == "keyframes" else ""))
             if len({x["light"] for x in sc_list}) == 1:
                 block.append(f"LIGHT PLAN: {sc_list[0]['light']}")
             else:
@@ -343,8 +382,12 @@ def build(spec, wps):
             block.append(f"NEGATIVE: {neg}{'' if uses_lightning else '; no lightning bolts or lightning flashes in this clip'}.")
 
             t0 = (ci - 1) * clip_len
-            out.append(f"## {label} | clip {n:02d} | {t0:g}-{t0 + clip_len:g} s | {'NEW VIDEO' if first else 'EXTEND'}")
-            if first:
+            if gen == "keyframes":
+                out.append(f"## {label} | clip {n:02d} | {(n - 1) * clip_len:g}-{n * clip_len:g} s | FRAMES K{n - 1:02d} -> K{n:02d}")
+                out.append(f"Attach: start frame K{n - 1:02d}.png, end frame K{n:02d}.png")
+            else:
+                out.append(f"## {label} | clip {n:02d} | {t0:g}-{t0 + clip_len:g} s | {'NEW VIDEO' if first else 'EXTEND'}")
+            if first and gen == "extend":
                 att = [f"{nm} sheet" for nm in names] + (["cast lineup"] if len(names) > 1 else []) \
                     + [f"{x} plate" for x in names_sc] + [f"{k} prop sheet" for k in used_props]
                 out.append("Attach: " + ", ".join(att))
@@ -357,7 +400,52 @@ def build(spec, wps):
             prev_last = last_who
     for i, l in enumerate(all_lines, 1):
         l["id"] = f"L{i:03d}"
-    return "\n".join(out), errors, all_lines, warnings
+    return "\n".join(out), errors, all_lines, warnings, keyframes
+
+
+def write_keyframes(spec, out, keyframes):
+    look, chars, scenes, props = spec["look"], spec.get("characters", {}), spec["scenes"], spec.get("props", {})
+    last = keyframes[-1]["id"] if keyframes else ""
+    k = [f"# Keyframes for Nano Banana Pro: {spec.get('title', '')}", "",
+         "Make these after the reference images in refs.md. For each keyframe attach the listed images, paste the prompt, "
+         "and save the result as K00.png, K01.png ... Check every keyframe before making any video: same faces, sexes, ages, "
+         "clothes and props as the sheets. A keyframe is the end of one clip and the start of the next, so each one is made once.", ""]
+    prev = None
+    for f in keyframes:
+        role = f["role"] if f["id"] != last else f"end of clip {f['clip']:02d} (last frame of the film)"
+        who = [nm for nm in on_screen(f["desc"], list(chars))]
+        sc = scenes.get(f["scene"], {})
+        used = [p for p in props if re.search(rf"\b{re.escape(p.lower())}s?\b", f["desc"].lower())]
+        attach = [f"{nm} sheet" for nm in who] + (["cast lineup"] if len(who) > 1 else []) + [f"{f['scene']} plate"] \
+            + [f"{p} prop sheet" for p in used] + ([f"{prev['id']}.png (continuity)"] if prev and prev["scene"] == f["scene"] else [])
+        light = re.sub(r"\s*LIGHTNING:[^.]*\.", "", sc.get("light", "")) if "lightning" not in f["desc"].lower() else sc.get("light", "")
+        parts = ["Vertical 9:16 single still frame from an animated film. Keep every face, body, costume and prop exactly as in the "
+                 "attached reference sheets.", f"STYLE: {look['full']}"]
+        if who:
+            parts.append("CHARACTERS: " + " | ".join(f"{nm}: {chars[nm]['full']}" for nm in who))
+            parts.append(f"CAST: exactly {len(who)} {'person' if len(who) == 1 else 'different people'}: "
+                         + ", ".join(f"{nm} ({mini(chars[nm])})" for nm in who) + ". Nobody else.")
+            hb = [f"{nm} is {chars[nm]['height']}" for nm in who if chars[nm].get("height")]
+            if hb or sc.get("scale"):
+                parts.append("PROPORTIONS: " + "; ".join(hb + ([sc["scale"]] if sc.get("scale") else [])) + ".")
+        else:
+            parts.append("CAST: no people in this frame.")
+        if used:
+            parts.append("PROPS: " + "; ".join(f"{p}: {props[p].rstrip('.')}" for p in used) + ".")
+        parts.append(f"SCENE: {sc.get('place', '').rstrip('.')}. Palette: {sc.get('palette', '').rstrip('.')}.")
+        parts.append(f"LIGHT: {light}")
+        sh = f["shot"]
+        desc = f["desc"].rstrip(".")
+        for nm in who:
+            desc = re.sub(rf"\b{re.escape(nm)}\b('s)?", lambda m, nm=nm: f"the {mini(chars[nm])} {nm}'s" if m.group(1) else f"{nm} ({mini(chars[nm])})",
+                          desc, count=1)
+        parts.append(f"FRAMING: {sh['size']}, {sh['angle']}, {sh['lens']} lens.")
+        parts.append(f"FRAME: {desc}.")
+        parts.append("Show only what is named. No text, letters, numbers, logos, watermarks or borders; nobody changes face, sex, age or clothes; "
+                     "every object keeps its exact shape and parts.")
+        k += [f"## {f['id']}  ({role})", "Attach: " + ", ".join(attach), "```", "\n".join(parts), "```", ""]
+        prev = f
+    open(os.path.join(out, "keyframes.md"), "w").write("\n".join(k))
 
 
 def write_refs(spec, out):
@@ -465,10 +553,12 @@ def main():
     ap.add_argument("--wps", type=float, default=3.0, help="speaking pace in words per second, before punctuation pauses")
     a = ap.parse_args()
     spec = json.load(open(a.spec))
-    text, errors, lines, warnings = build(spec, a.wps)
+    text, errors, lines, warnings, keyframes = build(spec, a.wps)
     os.makedirs(a.out, exist_ok=True)
     open(os.path.join(a.out, "prompts.md"), "w").write(text)
     write_refs(spec, a.out)
+    if keyframes:
+        write_keyframes(spec, a.out, keyframes)
     write_voice(spec, a.out, lines)
     clip_len = float(spec.get("clip_len", 8))
     per_video = int(spec.get("clips_per_video", 4))
@@ -487,7 +577,7 @@ def main():
         print("ERROR:", e)
     for w in warnings:
         print("WARN: ", w)
-    print(f"Wrote {a.out}/: refs.md, prompts.md, voice.md, lines.json, timeline.csv, subs.srt"
+    print(f"Wrote {a.out}/: refs.md, {'keyframes.md, ' if keyframes else ''}prompts.md, voice.md, lines.json, timeline.csv, subs.srt"
           + (f"  ({len(errors)} error(s))" if errors else ""))
     return 1 if errors else 0
 

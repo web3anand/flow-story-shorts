@@ -1,6 +1,6 @@
 # Voice for ElevenLabs: The Keeper's Log (sample, original fiction)
 
-ONE PASTE PER VOICE. For each voice below: choose the voice, set the settings, paste the whole block, and download one file named as shown (narrator.mp3, keeper.mp3 ...). The pauses between lines let fit_voice.py cut the file back into lines and place every line at its exact second.
+ONE PASTE PER VOICE. For each voice below: choose the voice, set the settings, paste the whole block, and download one file named as shown (narrator.mp3, hero.mp3 ...). The pauses between lines let fit_voice.py cut the file back into lines and place every line at its exact second.
 Use an ElevenLabs model that supports break tags. If a model reads them aloud or ignores them, use the line-by-line files at the end instead.
 
 ## NARRATOR  ->  narrator.mp3   (9 lines)

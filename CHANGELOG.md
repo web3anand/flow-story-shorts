@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.0 (2026-12-14)
+
+- **Keyframe mode, now the default**: every clip is a Flow Frames to Video generation between two Nano Banana Pro keyframes. `keyframes.md` has one prompt per keyframe with the reference images to attach (sheets, lineup, plate, props, previous keyframe). Seams are the same image on both sides.
+- Builder checks for keyframe mode: required `opens_on`/`ends_on`, people changing between a clip's two frames, first shot framed differently from the start frame, 1 to 4 shots per clip. Shorter prompts (identity comes from the frames).
+- `review_clips.py --keyframes`: compares each clip's first and last frames with its keyframes.
+- Extend mode kept (`"mode": "extend"`). New sample `examples/keyframes/`. selftest: 23 cases.
+
 ## 1.4.0 (2026-12-13)
 
 - Skill text is story-neutral: guides, messages and help use placeholders (HERO, GUARD) instead of sample characters.

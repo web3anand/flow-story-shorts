@@ -153,6 +153,7 @@ def main():
     ap.add_argument("clips")
     ap.add_argument("-o", "--out", default="review")
     ap.add_argument("--per-video", type=int, default=4, help="clips per Flow video (default 4)")
+    ap.add_argument("--keyframes", help="folder with K00.png, K01.png ... (keyframe mode): compare each clip's first and last frame")
     a = ap.parse_args()
 
     files = sorted(f for f in glob.glob(os.path.join(a.clips, "*")) if f.lower().endswith(EXT))
@@ -183,6 +184,22 @@ def main():
         if flicker > 6.0:
             problems.append(f"clip {n}: brightness flicker {flicker:.1f}, likely visible shimmer")
 
+    if a.keyframes:
+        lines += ["", "## Keyframe match", "", "| clip | start vs | picture | colour | end vs | picture | colour | verdict |",
+                  "|---|---|---|---|---|---|---|---|"]
+        for k in range(len(files)):
+            ks = os.path.join(a.keyframes, f"K{k:02d}.png")
+            ke = os.path.join(a.keyframes, f"K{k + 1:02d}.png")
+            if not (os.path.exists(ks) and os.path.exists(ke)):
+                lines.append(f"| {k + 1} | K{k:02d} | - | - | K{k + 1:02d} | - | - | keyframe image missing |")
+                continue
+            sj, sc = frame_diff(firsts[k], cv2.imread(ks))
+            ej, ec = frame_diff(lasts[k], cv2.imread(ke))
+            bad = [w for w, j, c in (("start", sj, sc), ("end", ej, ec)) if j > 30 or c > 50]
+            verdict = ("does not land on its " + " and ".join(bad) + " frame") if bad else "matches"
+            if bad:
+                problems.append(f"clip {k + 1}: {verdict} (Frames to Video drifted; regenerate or check the keyframe)")
+            lines.append(f"| {k + 1} | K{k:02d} | {sj:.0f} | {sc:.0f} | K{k + 1:02d} | {ej:.0f} | {ec:.0f} | {verdict} |")
     lines += ["", "## Seams", "", "| from | to | type | picture jump | colour jump | verdict |", "|---|---|---|---|---|---|"]
     for i in range(len(files) - 1):
         is_new = (i + 1) % a.per_video == 0

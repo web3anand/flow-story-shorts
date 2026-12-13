@@ -667,5 +667,6 @@
     "logbook": "thick leather-bound logbook, dark brown cover, cream pages of illegible dark scrawl",
     "lantern": "small brass lantern with a glass chimney and a wire handle",
     "matchbox": "small plain brown cardboard matchbox"
-  }
+  },
+  "mode": "extend"
 }
