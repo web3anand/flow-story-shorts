@@ -9,6 +9,17 @@ Script or idea in -> reference images, Flow prompts, ElevenLabs voices and capti
 
 Chat stays short. Show deliverables, not reasoning or tool output.
 
+## Approvals (popups)
+Ask for every approval with the AskUserQuestion popup when the tool is available, never as a plain question at the end of a message. Show what is being approved in the message first (the script, the split), then the popup. Each popup has a short header, the recommended option first, and lets the user type changes in "Other". If the tool is not available, ask the same question in one plain line. If the user is away (a scheduled run), take the recommended option and say so.
+
+| When | Question | Options |
+|---|---|---|
+| Intake, only for an idea with no settings given | Look, length, dialogue | look: v4 rough ink (Recommended) / another preset; length: about 60 s (Recommended) / about 50 s / about 70 s; dialogue: ElevenLabs voices (Recommended) / Flow speaks the lines / narrator only |
+| After the script and split are shown | Approve the script? | Approve and build (Recommended) / Change the script / Shorter / More dialogue |
+| After a clip review with REGENERATE verdicts | Regenerate these clips? | Use the fix prompts (Recommended) / Keep them as they are |
+| Before assembly when fit_voice.py reports sped-up or too-long lines | How to fix the voice? | Shorten those lines and rebuild (Recommended) / Accept the speed-up |
+Never ask for approval of things the rules already decide (shot counts, lint fixes, file names).
+
 ## How sync works
 - One Flow clip is 8 s. Flow makes videos of four clips (0-8, 8-16, 16-24, 24-32 s); a longer Short starts a new Flow video for the next 32 s.
 - Every voice line, narrator or character, belongs to one clip and has an exact start second. A clip holds at most about 7.6 s of speech.
@@ -46,12 +57,12 @@ Scripts (Python 3, ffmpeg with libass, opencv, numpy; all have `--help`):
 
 ### 1. Intake
 - **Finished script:** use it as written. Only fix lines that break the time budget or story logic, and say what changed.
-- **Idea, notice or topic:** write the script with `references/script-craft.md` (verify true stories; label fiction). Add character dialogue only where a character would really speak, at most two or three short lines. Show the script once in a code block; continue when approved.
+- **Idea, notice or topic:** write the script with `references/script-craft.md` (verify true stories; label fiction). Add character dialogue only where a character would really speak, at most two or three short lines. Show the script once in a code block with the split summary, then ask for approval with the popup.
 Defaults unless the user says otherwise: look v4, about 60 s, `dialogue_mode` elevenlabs.
 
 ### 2. Split
 `python3 scripts/split_script.py script.txt -o clips.json`
-Fix the script and split again if a clip is over budget, the last Flow video has a single clip, or the length is outside 50 to 70 s. Tell the user in one line: clips, Flow videos, voices, length.
+Fix the script and split again if a clip is over budget, the last Flow video has a single clip, or the length is outside 50 to 70 s. Tell the user in one line: clips, Flow videos, voices, length. For a script the user wrote, ask for approval here with the popup if anything was changed.
 
 ### 3. Story bible (story.json)
 Shape: `examples/story.json`. For the whole film:
@@ -88,7 +99,7 @@ Send `refs.md`, `prompts.md` and `voice.md` (show the first Flow video's prompts
 4. Send the clips and voice files back, or run fit_voice.py and edit yourself (`voice_synced.wav` at 0:00 under the clips, `subs_synced.srt` for captions, `timeline.csv` for every line's time).
 
 ### 6. Review clips
-`python3 scripts/review_clips.py clips/ -o review`. Look at every contact sheet. List invented elements first, then the checklist, including whether each speaker's mouth moves on their line and stays still otherwise. At most six lines: per clip KEEP, TRIM or REGENERATE, with a fix prompt for each REGENERATE. With a reference video, run `compare_style.py` and name the two biggest gaps.
+`python3 scripts/review_clips.py clips/ -o review`. Look at every contact sheet. List invented elements first, then the checklist, including whether each speaker's mouth moves on their line and stays still otherwise. At most six lines: per clip KEEP, TRIM or REGENERATE, with a fix prompt for each REGENERATE, then the regenerate popup. With a reference video, run `compare_style.py` and name the two biggest gaps.
 
 ### 7. Assemble and deliver
 ```
@@ -96,7 +107,7 @@ python3 scripts/fit_voice.py voice/ --lines out/lines.json -o voice_synced.wav
 python3 scripts/assemble.py clips/ --voice voice_synced.wav --subs subs_synced.srt -o final.mp4
 python3 scripts/fx.py final.mp4 -o final_fx.mp4 --punch T:0.2:1.2 --whip T:right --shake T:0.3
 ```
-If fit_voice.py says a line is too long, shorten it in story.json, rebuild, and regenerate only that voice. Place post effects on emotion beats, cuts and impacts, one or two per clip. Look at three stills including a caption for each speaker. Send the file with a title, a short description and 3 to 5 tags.
+If fit_voice.py says a line is too long or had to speed a line up, ask with the voice popup; to fix, shorten it in story.json, rebuild, and regenerate only that voice. Place post effects on emotion beats, cuts and impacts, one or two per clip. Look at three stills including a caption for each speaker. Send the file with a title, a short description and 3 to 5 tags.
 
 ## Rules
 - At most 32 s per Flow video, 4 to 6 shots per clip, about 7.6 s of speech per clip.

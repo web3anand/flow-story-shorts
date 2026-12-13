@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0 (2026-12-13)
+
+- **Approval popups**: the skill asks for approvals (settings, script, regenerations, voice fixes) with a popup and a recommended option, with a plain-text fallback.
+
 ## 1.1.0 (2026-12-13)
 
 - **Character dialogue**: `NAME: line` in the script becomes a line in that character's own voice. The builder checks the speaker is on screen in a medium or close shot and writes the mouth movement into that shot at the same seconds. Two modes: ElevenLabs voices (default) or Flow-spoken lines.

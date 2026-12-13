@@ -49,7 +49,7 @@ Add this folder as a skill in Claude, then ask, for example:
 > Make a Short from this script: …
 > Make a 60 second mystery Short about a lighthouse keeper.
 
-Claude follows `SKILL.md`: writes or splits the script, builds and checks the prompts, and hands you `prompts.md` and `voice.md`.
+Claude follows `SKILL.md`: writes or splits the script, asks you to approve it in a popup, builds and checks everything, and hands you `refs.md`, `prompts.md` and `voice.md`.
 
 ### With the tools directly
 Requirements: Python 3.9+, [ffmpeg](https://ffmpeg.org) built with libass, and:
