@@ -211,6 +211,10 @@ def lint_clip(c, clip_len, locks, findings):
     # physics and logic heuristics
     supernatural = c["state"].get("supernatural", "no").lower() in ("yes", "true")
     shot_low = "\n".join(m.group(0) for m in shots).lower()
+    # things that really do float or hang in air: dust in sunbeams, pollen, ash, snow, feathers, mist
+    shot_low = re.sub(r"\b(dust|motes?|pollen|ash|snow\w*|feathers?|mist|seeds?|sparks?|embers?|bubbles?)\b(\s+\w+){0,2}?\s+(float\w*|hover\w*|drift\w*)"
+                      r"|\b(float\w*|hover\w*|drift\w*)\s+(\w+\s+){0,2}?(dust|motes?|pollen|ash|snow\w*|feathers?|mist|seeds?|bubbles?)\b",
+                      " ", shot_low)
     for pat, level, msg in RULES:
         if re.search(pat, shot_low):
             if level == "ERROR_UNLESS_SUPERNATURAL":

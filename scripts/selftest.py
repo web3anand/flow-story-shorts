@@ -145,6 +145,16 @@ def _(d):
     clips(d)[0]["shots"][0]["action"] = "the lighthouse, 40 m tall, on black rocks"
 
 
+@case("dust floating in a sunbeam is not anti-gravity", None, "lint_clean")
+def _(d):
+    clips(d)[0]["shots"][1]["light"] = "warm sunbeam with dust floating in it"
+
+
+@case("a floating person is still caught", "Anti-gravity wording", "lint")
+def _(d):
+    clips(d)[0]["shots"][0]["action"] = "the lighthouse keeper floats above the rocks"
+
+
 @case("an age that contradicts the lock is refused", "Make the age and the words agree")
 def _(d):
     d["characters"]["KEEPER"]["age"] = 25
@@ -192,6 +202,9 @@ def main():
             ok, got = any(expect in w for w in warnings), warnings
         elif where == "text":
             ok, got = expect in text, [m.group(0) for m in re.finditer(re.escape(expect.split(":")[0]) + r"[^\n]{0,80}", text)][:2]
+        elif where == "lint_clean":
+            out = run_lint(text)
+            ok, got = "Anti-gravity" not in out, [x for x in out.splitlines() if "Anti-gravity" in x][:3]
         else:
             out = run_lint(text)
             ok, got = expect in out, out.splitlines()[:3]
