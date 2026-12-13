@@ -2,6 +2,7 @@
 
 ## 1.2.0 (2026-12-13)
 
+- Identical light plans and scale notes are printed once when a clip uses two locations (shorter prompts).
 - **Approval popups**: the skill asks for approvals (settings, script, regenerations, voice fixes) with a popup and a recommended option, with a plain-text fallback.
 
 ## 1.1.0 (2026-12-13)

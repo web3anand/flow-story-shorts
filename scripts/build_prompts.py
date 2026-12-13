@@ -206,13 +206,13 @@ def build(spec, wps):
             if char_lines:
                 block.append("CHARACTERS: " + " | ".join(char_lines))
             scale_bits = [f"{nm} is {chars[nm]['height']}" for nm in names if nm in chars and chars[nm].get("height")]
-            anchors = [x["scale"] for x in sc_list if x.get("scale")]
+            anchors = list(dict.fromkeys(x["scale"] for x in sc_list if x.get("scale")))
             if scale_bits or anchors:
                 block.append("PROPORTIONS (never drawn as text or marks): " + "; ".join(scale_bits + [x.rstrip(".") for x in anchors])
                              + ". Every character keeps this size against the set in every shot.")
             block.append("SCENE: " + " / ".join(x["place"].rstrip(".") for x in sc_list) + ". Palette: "
                          + " / ".join(x["palette"].rstrip(".") for x in sc_list) + ".")
-            if len(sc_list) == 1:
+            if len({x["light"] for x in sc_list}) == 1:
                 block.append(f"LIGHT PLAN: {sc_list[0]['light']}")
             else:
                 block.append("LIGHT PLAN: " + " || ".join(f"({nm}) {x['light']}" for nm, x in zip(names_sc, sc_list)))

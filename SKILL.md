@@ -92,7 +92,7 @@ python3 scripts/lint_prompts.py out/prompts.md --locks story.json
 The builder errors on timing, speaker and lock problems; the linter on prompt problems. Fix every ERROR, read every WARN, repeat until clean. Never hand over a prompt with an error.
 
 ### 5. Deliver (copy-paste ready)
-Send `refs.md`, `prompts.md` and `voice.md` (show the first Flow video's prompts and the voice blocks in chat, each in its own code block). Then, in one short list:
+Send `refs.md`, `prompts.md` and `voice.md` as files. In chat show clip 1's prompt and every voice block, each in its own code block; the rest stays in the files. Then, in one short list:
 1. Make the reference images in refs.md first; keep only ones that match the look.
 2. In Flow: clip 1 of each video is a new video with the listed references attached; extend clips 2 to 4 in order. Save as clip01.mp4, clip02.mp4 ...
 3. In ElevenLabs: paste each voice block once and save as the file name shown (narrator.mp3, keeper.mp3 ...).
