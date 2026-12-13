@@ -1,0 +1,36 @@
+{
+  "videos": [
+    {
+      "clips": [
+        {
+          "narration": "Every lighthouse keeper keeps a log. Tomas Hale kept his for nineteen winters."
+        },
+        {
+          "narration": "On the night of the great storm, he climbed the stairs to light the lamp. The log was already open."
+        },
+        {
+          "narration": "His handwriting. His ink, still wet. Tonight's entry read: the light will fail at midnight. Do not go outside."
+        },
+        {
+          "narration": "He checked the clock. Eleven forty. He laughed. Then lightning struck the tower."
+        }
+      ]
+    },
+    {
+      "clips": [
+        {
+          "narration": "For one white second he saw the sea below, and a small boat with no one aboard. Its lantern was lit."
+        },
+        {
+          "narration": "Then the lamp died. In the dark, he heard knocking from the stairs below. Three slow knocks."
+        },
+        {
+          "narration": "He remembered the line he had skipped. If you hear knocking, it is not me."
+        },
+        {
+          "narration": "At dawn the crew found the room empty. One new line, in fresh wet ink: thank you for opening the door."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "title": "Station test: rough ink, bright light, whip, snap zoom, half orbit",
+  "clip_len": 8,
+  "clips_per_video": 4,
+  "look": {
+    "full": "hand-drawn 2D animated film with a rough hand-made finish: scratchy black ink outlines of uneven weight with dry-brush ends, cross-hatching and short ink strokes on skin, hair, cloth folds and shadows, flat colour with gouache brush texture and paper grain on every surface, angular caricature faces with huge noses and small eyes, salmon-pink skin with a hatched red blush, bright saturated colour, shadows blue or purple never black, loosely painted backgrounds, animated on twos; not 3D, not clean vector, not photoreal",
+    "short": "rough hand-inked 2D: scratchy uneven outlines, cross-hatching on skin and cloth, gouache brush texture and paper grain, angular caricature faces, bright saturated colour, coloured shadows; not clean vector, not 3D"
+  },
+  "characters": {
+    "STATIONMASTER": {
+      "height": "short and round, his cap reaching just below the top of the hut door",
+      "full": "short round-bellied man of 55, wide rectangular face, huge round red nose, thick grey walrus moustache hiding his mouth, frosted bushy eyebrows, tiny dot eyes; dark blue uniform coat, brass buttons with one hanging by a thread, peaked cap with a cracked visor, red scarf, a single brass bell on a strap at his left hip, never in his hands; anxious",
+      "short": "short round-bellied man of 55, bulbous red nose, grey walrus moustache, frosted eyebrows, dark blue uniform coat with brass buttons, peaked cap, red scarf, brass bell at left hip"
+    },
+    "TRAVELLER": {
+      "height": "very tall, a full head taller than the stationmaster, her hat brim level with the hut roof edge",
+      "full": "very tall thin woman of about 40, long downward-triangle face, hooked nose, hollow cheeks as two hard lines, flat white left eye with no pupil, small black right eye, long straight black hair, wide black hat dusted with snow; ankle-length black cape with a bone clasp, black gloves, small brown leather suitcase in her right hand; unblinking",
+      "short": "very tall thin woman of 40, hooked nose, milky-white left eye, long black hair, wide black hat with snow, ankle-length black cape, leather suitcase in her right hand"
+    }
+  },
+  "scenes": {
+    "station": {
+      "place": "small mountain railway platform at night in falling snow: a snowy bench and one lantern post in front, a plain wooden hut with no sign and a lit square window in the middle, one track curving into pine forest and peaks behind. The platform snow is smooth and unbroken",
+      "palette": "bright cobalt and sky blue night, white snow, glowing amber window and lantern, red scarf, black cape",
+      "light": "KEY: bright warm amber lantern, camera-left, soft bloom around the flame. FILL: bright blue moonlight off the snow, shadows mid-blue. RIM: glowing cold-white moon rim from behind camera-right on shoulders and hat brims. PRACTICAL: the hut window throws a long warm shape across the snow. ATMOS: soft light rays from window and lantern through the snowfall.",
+      "scale": "the bench seat at knee height"
+    }
+  },
+  "videos": [
+    {
+      "clips": [
+        {
+          "narration": "(detail test)",
+          "scene": "station",
+          "characters": [
+            "STATIONMASTER",
+            "TRAVELLER"
+          ],
+          "state": {
+            "time": "night",
+            "weather": "snowing",
+            "key_light": "lantern camera-left",
+            "traveller_holds": "suitcase (right hand)",
+            "stationmaster_holds": "none",
+            "supernatural": "no"
+          },
+          "shots": [
+            {
+              "dur": 1.6,
+              "size": "EWS",
+              "angle": "high angle",
+              "lens": "24mm",
+              "action": "the platform from above: bench and lantern in front, hut in the middle, track curving into the pines",
+              "move": "slow crane down toward the platform",
+              "light": "warm window and lantern light spill across the snow, light rays through the snowfall",
+              "sfx": "wind in the pines, soft snowfall"
+            },
+            {
+              "dur": 1.6,
+              "size": "MS",
+              "angle": "eye level",
+              "lens": "35mm",
+              "action": "STATIONMASTER steps out and pulls the hut door shut with his left hand, his right hand stays in his coat pocket, breath steaming",
+              "move": "fast whip pan with motion blur from the window onto him, then slow track left to right",
+              "light": "window rays behind him, lantern bloom on his face",
+              "sfx": "door creak, boots crunch snow"
+            },
+            {
+              "dur": 1.0,
+              "size": "CU",
+              "angle": "low angle",
+              "lens": "50mm",
+              "action": "STATIONMASTER's eyebrows shoot up, moustache twitching, staring down the platform, camera-right",
+              "move": "fast snap zoom in to his eyes, then hold",
+              "light": "warm lantern from camera-left, white moon rim on his cap",
+              "sfx": "a single far owl call"
+            },
+            {
+              "dur": 2.4,
+              "size": "MS",
+              "angle": "eye level",
+              "lens": "35mm",
+              "action": "TRAVELLER stands motionless mid-platform, suitcase in her right hand, left hand at her side, snow smooth and unbroken around her; as the camera circles, the lit hut slides out behind her and the curving track and pine forest slide in",
+              "move": "smooth cinematic half orbit: the camera travels 180 degrees around her at chest height like a camera on a curved track, always pointed at her",
+              "light": "white moon rim outlines her silhouette, the lantern glow sweeps across her as the camera passes",
+              "sfx": "a rising whoosh of wind that cuts to silence"
+            },
+            {
+              "dur": 1.4,
+              "size": "ECU",
+              "angle": "eye level",
+              "lens": "85mm",
+              "action": "TRAVELLER's face under the hat brim: flat white left eye, small black right eye, unblinking",
+              "move": "fast push in that stops hard on her eyes, then static",
+              "light": "lantern bloom on one cheek, white rim on the hat brim",
+              "sfx": "faint creak of the swinging lantern"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+clip,flow_video,flow_range,video_file,voice_file,start,end,narration
+1,1,0-8,clip01.mp4,v01.mp3,0,8,"Every lighthouse keeper keeps a log. Tomas Hale kept his for nineteen winters."
+2,1,8-16,clip02.mp4,v02.mp3,8,16,"On the night of the great storm, he climbed the stairs to light the lamp. The log was already open."
+3,1,16-24,clip03.mp4,v03.mp3,16,24,"His handwriting. His ink, still wet. Tonight's entry read: the light will fail at midnight. Do not go outside."
+4,1,24-32,clip04.mp4,v04.mp3,24,32,"He checked the clock. Eleven forty. He laughed. Then lightning struck the tower."
+5,2,0-8,clip05.mp4,v05.mp3,32,40,"For one white second he saw the sea below, and a small boat with no one aboard. Its lantern was lit."
+6,2,8-16,clip06.mp4,v06.mp3,40,48,"Then the lamp died. In the dark, he heard knocking from the stairs below. Three slow knocks."
+7,2,16-24,clip07.mp4,v07.mp3,48,56,"He remembered the line he had skipped. If you hear knocking, it is not me."
+8,2,24-32,clip08.mp4,v08.mp3,56,64,"At dawn the crew found the room empty. One new line, in fresh wet ink: thank you for opening the door."

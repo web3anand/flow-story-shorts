@@ -1,0 +1,569 @@
+{
+  "title": "The Keeper's Log (sample, original fiction)",
+  "clip_len": 8,
+  "clips_per_video": 4,
+  "voice": {
+    "description": "calm, slightly rough male storyteller, low and unhurried",
+    "settings": "stability about 50, similarity about 75, style low, speed 1.0"
+  },
+  "look": {
+    "full": "hand-drawn 2D animated film with a rough hand-made finish: scratchy black ink outlines of uneven weight with dry-brush ends, cross-hatching and short ink strokes on skin, hair, cloth folds and shadows, flat colour with gouache brush texture and paper grain on every surface, angular caricature faces with huge noses and small eyes, salmon-pink skin with a hatched red blush, bright saturated colour, shadows blue or purple never black, loosely painted backgrounds, animated on twos; not 3D, not clean vector, not photoreal",
+    "short": "rough hand-inked 2D: scratchy uneven outlines, cross-hatching on skin and cloth, gouache brush texture and paper grain, angular caricature faces, bright saturated colour, coloured shadows; not clean vector, not 3D"
+  },
+  "characters": {
+    "KEEPER": {
+      "height": "tall and stooped, his head just below the top of a door",
+      "full": "lean stooped lighthouse keeper of 58, very long hollow face, huge crooked broken nose, heavy brow with two deep frown lines, salmon-pink skin with a hatched red blush on cheeks and nose tip, grey stubble drawn as short ink strokes, damp swept-back grey hair, small tired eyes; navy wool peacoat missing one button, salt-stained hem, cream roll-neck sweater, black rubber boots, white bandage on his left thumb; tired, wary",
+      "short": "lean stooped man of 58, very long face, huge crooked nose, grey stubble, damp swept-back grey hair, navy peacoat missing one button, cream roll-neck, bandaged left thumb"
+    },
+    "CAPTAIN": {
+      "height": "a little shorter than a door, broad and square",
+      "full": "rescue boat captain, broad square woman in her 40s, wide square jaw, short black hair, a scar through the left eyebrow, brown skin with a hatched red flush on the cheeks, heavy brows, small steady eyes; yellow oilskin jacket with grey reflective stripes, hood always down, coiled rope over her right shoulder, grey waterproof trousers, black boots; calm, alert",
+      "short": "broad square woman in her 40s, wide square jaw, short black hair, scar through left eyebrow, yellow oilskin with grey stripes, hood down, coiled rope on right shoulder"
+    }
+  },
+  "scenes": {
+    "tower_storm": {
+      "place": "tall white lighthouse on black rocks in a violent night storm, surf exploding on the rocks",
+      "palette": "bright cobalt sky, teal sea, white foam, one glowing amber beam",
+      "light": "KEY: bright cold moonlight through torn cloud, high camera-right. RIM: glowing white edge on the tower and the foam. PRACTICAL: the amber lamp beam sweeping left to right with a soft bloom. LIGHTNING: one hard white flash from above, rain frozen into white streaks, long shadows.",
+      "scale": "the tower door a little taller than a man"
+    },
+    "stairs": {
+      "place": "narrow spiral iron staircase inside the stone tower, wet walls, peeling whitewash, one bare bulb on a cable",
+      "palette": "warm grey stone, rust brown, glowing yellow bulb, blue shadows",
+      "light": "KEY: warm yellow bare bulb high camera-left, swinging slightly, soft bloom around it. FILL: blue bounce from the wet walls, shadows stay blue. RIM: cold blue from the tower door far below.",
+      "scale": "each spiral step a boot's height"
+    },
+    "lamp_room": {
+      "place": "round glass lamp room at the top of the tower: a huge brass-framed lens, an iron desk with an open leather logbook and a brass pen, an iron door to the outside gallery, a round brass wall clock with a blank face, rain streaming down tall windows",
+      "palette": "glowing brass amber, cobalt blue windows, cream pages",
+      "light": "KEY: warm amber desk lamp camera-left with a soft bloom. RIM: glowing cold blue from the stormy windows behind. PRACTICAL: the great lens glowing gold, its beam turning slowly through the rain. LIGHTNING: hard white flash through the windows from camera-right, black silhouettes, long sharp shadows, then back to amber.",
+      "scale": "desk at hip height; the lens twice a man's height"
+    },
+    "lamp_room_dark": {
+      "place": "the same lamp room after a power cut: the great lens dead and dark, rain on the windows, a square floor hatch with an iron ring handle leading down to the stairs",
+      "palette": "deep cobalt blue, cold white, one tiny orange flame",
+      "light": "KEY: cold blue storm light through the windows camera-right, shadows deep blue not black. RIM: glowing blue window edge on shoulders and hair. PRACTICAL: when struck, a tiny warm orange match flame held low, lighting the face from below with a soft bloom. Match smoke rises straight up.",
+      "scale": "desk at hip height; the floor hatch as wide as a man's shoulders"
+    },
+    "sea_night": {
+      "place": "black storm sea at night, huge swells, a small wooden rowboat with a lit lantern on its bow post and two oars resting across empty seats",
+      "palette": "cobalt and teal sea, white foam, one glowing orange lantern",
+      "light": "KEY: bright cold moonlight through torn cloud, high camera-right. PRACTICAL: one warm orange lantern flame with a soft bloom, flickering. RIM: glowing white edges on the foam crests.",
+      "scale": "the rowboat as long as two men lying down"
+    },
+    "dawn": {
+      "place": "the lighthouse at dawn after the storm: calm grey-pink sea, a small white rescue boat approaching, then the lamp room inside with the dead lens, the iron desk with the open logbook, a tilted empty chair and the open floor hatch",
+      "palette": "pearl grey, salmon pink sky band, wet black rock, cream pages, yellow oilskin",
+      "light": "KEY: soft bright dawn light from low camera-left, pink and cold grey. RIM: glowing pink edge on wet surfaces and the yellow oilskin. ATMOS: sea mist lifting off the water. The open hatch stays the darkest shape in the room.",
+      "scale": "the rescue boat as long as three people lying down; desk at hip height"
+    }
+  },
+  "videos": [
+    {
+      "clips": [
+        {
+          "narration": "Every lighthouse keeper keeps a log. Tomas Hale kept his for nineteen winters.",
+          "scene": [
+            "tower_storm",
+            "stairs"
+          ],
+          "characters": [
+            "KEEPER"
+          ],
+          "state": {
+            "time": "night",
+            "weather": "thunderstorm",
+            "key_light": "amber practicals camera-left, cold blue rim",
+            "lamp": "lit",
+            "keeper_holds": "none",
+            "log": "not yet seen",
+            "supernatural": "yes"
+          },
+          "ends_on": "KEEPER's wet boot on the first iron step",
+          "shots": [
+            {
+              "dur": 2.0,
+              "size": "EWS",
+              "angle": "low angle",
+              "lens": "24mm",
+              "action": "the lighthouse on black rocks, waves bursting, rain driven sideways",
+              "move": "slow tilt up from the rocks to the lamp room",
+              "light": "the amber beam sweeps left to right through the rain, glowing moon rim on the tower",
+              "sfx": "wind roar, heavy surf"
+            },
+            {
+              "dur": 2.2,
+              "size": "CU",
+              "angle": "eye level",
+              "lens": "85mm",
+              "action": "identical dark leather logbooks standing side by side on a wooden shelf, smooth blank spines with no lettering, no hands in frame",
+              "move": "slow lateral track along the spines",
+              "light": "warm bulb light grazes the spines from camera-left",
+              "sfx": "clock ticking, muffled wind"
+            },
+            {
+              "dur": 2.6,
+              "size": "MS",
+              "angle": "low angle",
+              "lens": "35mm",
+              "action": "KEEPER pushes the iron tower door shut with his shoulder, both hands flat on the door, rain dripping from his hair; his head just below the top of the door",
+              "move": "starts with a fast whip pan with motion blur onto him, then slow push in",
+              "light": "glowing cold-blue rim on his back from the closing door, warm bulb light on his face",
+              "sfx": "door slams, the wind cuts off"
+            },
+            {
+              "dur": 1.2,
+              "size": "ECU",
+              "angle": "ground level",
+              "lens": "24mm",
+              "action": "his wet black boot lands on the first iron step",
+              "move": "tilt up following the spiral",
+              "light": "warm glint on the wet iron",
+              "sfx": "iron step rings"
+            }
+          ]
+        },
+        {
+          "narration": "On the night of the great storm, he climbed the stairs to light the lamp. The log was already open.",
+          "scene": [
+            "stairs",
+            "lamp_room"
+          ],
+          "characters": [
+            "KEEPER"
+          ],
+          "state": {
+            "log": "open on the desk, ink wet"
+          },
+          "change": "log: first seen, open on the desk with wet ink",
+          "continue": "KEEPER's wet boot on the first iron step, the bulb swinging above",
+          "ends_on": "KEEPER's bandaged left hand stopped just above the open logbook",
+          "shots": [
+            {
+              "dur": 1.8,
+              "size": "WS",
+              "angle": "high angle",
+              "lens": "24mm",
+              "action": "KEEPER climbs the spiral, his right hand on the iron rail and his left hand at his side, seen from above through the coils",
+              "move": "slow crane up following him",
+              "light": "the bulb sways and the shadows swing across the steps",
+              "sfx": "boots on iron, heavy breathing"
+            },
+            {
+              "dur": 2.0,
+              "size": "WS",
+              "angle": "eye level",
+              "lens": "35mm",
+              "action": "KEEPER steps into the lamp room, the huge lens glowing gold behind him, rain streaming on the windows",
+              "move": "slow dolly push in",
+              "light": "the lens glow blooms around his shoulders, blue window rim",
+              "sfx": "wind thins, the lens motor hums"
+            },
+            {
+              "dur": 1.2,
+              "size": "MCU",
+              "angle": "three-quarter",
+              "lens": "50mm",
+              "action": "KEEPER's heavy brows pull together, his eyes fixed on something off-screen left, his mouth a flat line",
+              "move": "fast snap zoom in to his eyes, then hold",
+              "light": "warm desk lamp lights one half of his face",
+              "sfx": "his breath catches"
+            },
+            {
+              "dur": 1.6,
+              "size": "CU",
+              "angle": "top down",
+              "lens": "50mm",
+              "action": "the leather logbook lying open on the iron desk, its pages covered in dense illegible scrawl, the last line wet and glossy",
+              "move": "slow push in",
+              "light": "the desk lamp glints on the wet ink",
+              "sfx": "rain dripping on glass"
+            },
+            {
+              "dur": 1.4,
+              "size": "MS",
+              "angle": "eye level",
+              "lens": "35mm",
+              "action": "KEEPER's bandaged left hand stops just above the page of illegible scrawl, his right hand at his side",
+              "move": "slow handheld drift",
+              "light": "lamp key from camera-left, the lens glow behind him",
+              "sfx": "a floorboard creaks"
+            }
+          ]
+        },
+        {
+          "narration": "His handwriting. His ink, still wet. Tonight's entry read: the light will fail at midnight. Do not go outside.",
+          "scene": "lamp_room",
+          "characters": [
+            "KEEPER"
+          ],
+          "state": {},
+          "continue": "KEEPER's bandaged left hand above the open logbook",
+          "ends_on": "KEEPER's face, jaw clenched, staring at the page",
+          "shots": [
+            {
+              "dur": 1.6,
+              "size": "ECU",
+              "angle": "top down",
+              "lens": "100mm",
+              "action": "the last line of illegible scrawl on the page, wet ink glistening",
+              "move": "slow push in",
+              "light": "lamp light crawls across the wet ink",
+              "sfx": "a slow exhale"
+            },
+            {
+              "dur": 1.4,
+              "size": "ECU",
+              "angle": "eye level",
+              "lens": "85mm",
+              "action": "the brass pen lying beside the open book, one bead of ink hanging from the nib, the page behind it illegible scrawl",
+              "move": "static",
+              "light": "warm glint on the brass",
+              "sfx": "a soft tick"
+            },
+            {
+              "dur": 1.8,
+              "size": "MCU",
+              "angle": "low angle",
+              "lens": "35mm",
+              "action": "KEEPER's small eyes narrow as they move along the line, his jaw clenching",
+              "move": "slow push in",
+              "light": "warm key camera-left, blue window rim",
+              "sfx": "rain on the glass"
+            },
+            {
+              "dur": 1.6,
+              "size": "WS",
+              "angle": "eye level",
+              "lens": "24mm",
+              "action": "the iron door to the outside gallery rattles in its frame, cold blue light leaking in thin slits around its edges",
+              "move": "whip pan from the desk to the door with motion blur, then hold",
+              "light": "glowing blue slits around the door edge",
+              "sfx": "the door rattles, wind whistles through the gap"
+            },
+            {
+              "dur": 1.6,
+              "size": "CU",
+              "angle": "three-quarter",
+              "lens": "50mm",
+              "action": "KEEPER's face turns slowly back to the open logbook of illegible scrawl, eyes wide, mouth pressed shut",
+              "move": "slow push in",
+              "light": "warm lamp on one cheek, blue rim on the other",
+              "sfx": "the clock ticks loudly"
+            }
+          ]
+        },
+        {
+          "narration": "He checked the clock. Eleven forty. He laughed. Then lightning struck the tower.",
+          "scene": [
+            "lamp_room",
+            "tower_storm"
+          ],
+          "characters": [
+            "KEEPER"
+          ],
+          "state": {},
+          "continue": "KEEPER's face staring at the logbook page",
+          "ends_on": "KEEPER as a black silhouette against the flashing windows",
+          "shots": [
+            {
+              "dur": 1.8,
+              "size": "CU",
+              "angle": "eye level",
+              "lens": "50mm",
+              "action": "the round brass wall clock with a blank face and no numerals, its single hand ticking",
+              "move": "slow push in",
+              "light": "warm amber glint on the brass rim",
+              "sfx": "loud clock ticks"
+            },
+            {
+              "dur": 2.0,
+              "size": "MS",
+              "angle": "three-quarter",
+              "lens": "35mm",
+              "action": "KEEPER exhales through his nose, one corner of his mouth twitches up, his shoulders drop, his right hand rubs the back of his neck while his left hand stays on the desk",
+              "move": "slow pull back",
+              "light": "warm key camera-left, the lens glow as rim",
+              "sfx": "one short huff of breath, rain on glass"
+            },
+            {
+              "dur": 2.2,
+              "size": "EWS",
+              "angle": "low angle",
+              "lens": "20mm",
+              "action": "lightning hits the rod on top of the tower, rain frozen into white streaks, the tower a hard black shape",
+              "move": "static, then a violent shake",
+              "light": "one hard white lightning flash from above, everything else black",
+              "sfx": "thunder cracks 0.2 s after the flash (a direct hit), then rolls on"
+            },
+            {
+              "dur": 2.0,
+              "size": "MS",
+              "angle": "eye level",
+              "lens": "35mm",
+              "action": "inside the lamp room KEEPER is lit only from behind, a black silhouette with no face or coat detail visible, his right arm thrown over his eyes",
+              "move": "handheld shake",
+              "light": "the lightning flash through the windows behind him throws long sharp shadows across the floor",
+              "sfx": "ringing silence, glass rattling"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "clips": [
+        {
+          "narration": "For one white second he saw the sea below, and a small boat with no one aboard. Its lantern was lit.",
+          "scene": [
+            "sea_night",
+            "lamp_room"
+          ],
+          "characters": [
+            "KEEPER"
+          ],
+          "state": {},
+          "seed": "the black storm sea far below the tower, lit by lightning, seen through rain-streaked lamp room glass",
+          "ends_on": "KEEPER's eyes wide in the warm lamp light",
+          "shots": [
+            {
+              "dur": 1.8,
+              "size": "EWS",
+              "angle": "POV",
+              "lens": "24mm",
+              "action": "through the rain-streaked window, the black sea far below in a second flash, huge swells",
+              "move": "slow push toward the glass",
+              "light": "the distant flash lights the foam white, the lamp room behind stays warm",
+              "sfx": "thunder rumbles 3 s after the distant flash"
+            },
+            {
+              "dur": 2.2,
+              "size": "WS",
+              "angle": "high angle",
+              "lens": "28mm",
+              "action": "a small wooden rowboat riding the black swells, a lit lantern on its bow post, two oars resting across its empty seats, no one aboard",
+              "move": "slow crane down toward the boat",
+              "light": "the lantern glows orange with a soft bloom, moon rim on the foam",
+              "sfx": "wind howl, water slapping the hull"
+            },
+            {
+              "dur": 1.8,
+              "size": "CU",
+              "angle": "eye level",
+              "lens": "50mm",
+              "action": "the lantern flame burning inside its smeared glass on the bow post, rain beading on the glass, the flame steady in the wind",
+              "move": "slow push in",
+              "light": "warm orange flame, cold blue edge from the moon",
+              "sfx": "a soft flame hiss"
+            },
+            {
+              "dur": 2.2,
+              "size": "CU",
+              "angle": "low angle",
+              "lens": "50mm",
+              "action": "KEEPER's small eyes widen and his heavy brows lift, his mouth falls slightly open",
+              "move": "fast push in that stops hard on his eyes, then static",
+              "light": "warm lamp from camera-left, glowing blue window rim",
+              "sfx": "the wind drops away"
+            }
+          ]
+        },
+        {
+          "narration": "Then the lamp died. In the dark, he heard knocking from the stairs below. Three slow knocks.",
+          "scene": "lamp_room_dark",
+          "characters": [
+            "KEEPER"
+          ],
+          "state": {
+            "lamp": "dead",
+            "key_light": "cold blue storm light camera-right, no warm light"
+          },
+          "change": "lamp: lit -> dead after the power cut; key_light: amber gone, only cold blue",
+          "continue": "KEEPER's face with wide eyes, as the warm light starts to fail",
+          "ends_on": "the iron ring handle on the floor hatch shivering",
+          "shots": [
+            {
+              "dur": 1.6,
+              "size": "MS",
+              "angle": "low angle",
+              "lens": "24mm",
+              "action": "the great lens goes dark in one second, its gold glow collapsing to black",
+              "move": "static",
+              "light": "all warm light drains away, only cold blue window light remains",
+              "sfx": "an electric pop, the lens motor winds down to silence"
+            },
+            {
+              "dur": 1.4,
+              "size": "CU",
+              "angle": "eye level",
+              "lens": "50mm",
+              "action": "KEEPER's face in cold blue half-light, eyes wide, breath held",
+              "move": "slow push in",
+              "light": "cold blue from the windows camera-right",
+              "sfx": "rain, his held breath"
+            },
+            {
+              "dur": 2.2,
+              "size": "OTS",
+              "angle": "over the shoulder",
+              "lens": "35mm",
+              "action": "over KEEPER's shoulder, the square floor hatch with its iron ring handle",
+              "move": "slow creep toward the hatch",
+              "light": "blue window light outlines the hatch edge",
+              "sfx": "a first slow knock from below"
+            },
+            {
+              "dur": 1.4,
+              "size": "ECU",
+              "angle": "eye level",
+              "lens": "100mm",
+              "action": "the iron ring handle on the hatch shivers with a knock from below, a little dust jumps off it",
+              "move": "static",
+              "light": "a cold glint on the iron",
+              "sfx": "a second slow knock"
+            },
+            {
+              "dur": 1.4,
+              "size": "WS",
+              "angle": "ground level",
+              "lens": "24mm",
+              "action": "KEEPER's black boots frozen on the floor, the hatch in the foreground",
+              "move": "slow push in",
+              "light": "cold blue from camera-right",
+              "sfx": "a third slow knock"
+            }
+          ]
+        },
+        {
+          "narration": "He remembered the line he had skipped. If you hear knocking, it is not me.",
+          "scene": "lamp_room_dark",
+          "characters": [
+            "KEEPER"
+          ],
+          "state": {
+            "keeper_holds": "match (right hand)",
+            "key_light": "tiny match flame held low"
+          },
+          "change": "keeper_holds: none -> match; key_light: the match flame replaces the cold blue",
+          "continue": "KEEPER's frozen boots by the floor hatch in cold blue light",
+          "ends_on": "KEEPER's face lit from below by the match, mouth closing",
+          "shots": [
+            {
+              "dur": 2.4,
+              "size": "MS",
+              "angle": "three-quarter",
+              "lens": "35mm",
+              "action": "KEEPER strikes a match with his right hand, his left hand holding the matchbox, and turns to the logbook of illegible scrawl",
+              "move": "slow handheld follow",
+              "light": "the match flame lights his face from below, shadows thrown up the wall",
+              "sfx": "match scrape, the flame catches"
+            },
+            {
+              "dur": 1.6,
+              "size": "CU",
+              "angle": "top down",
+              "lens": "50mm",
+              "action": "his bandaged left thumb flips the logbook back one page of illegible scrawl, the match in his right hand",
+              "move": "static",
+              "light": "the match flame wavers over the paper",
+              "sfx": "pages turning"
+            },
+            {
+              "dur": 1.8,
+              "size": "ECU",
+              "angle": "top down",
+              "lens": "85mm",
+              "action": "the second line of illegible scrawl, glossy and wet",
+              "move": "slow push in",
+              "light": "flickering orange light on the ink",
+              "sfx": "the flame crackles"
+            },
+            {
+              "dur": 2.2,
+              "size": "CU",
+              "angle": "low angle",
+              "lens": "50mm",
+              "action": "KEEPER's face above the match flame, lips pressed tight, eyes glassy",
+              "move": "fast snap zoom in, then hold",
+              "light": "the flame below his chin throws shadows upward",
+              "sfx": "a fourth slow knock"
+            }
+          ]
+        },
+        {
+          "narration": "At dawn the crew found the room empty. One new line, in fresh wet ink: thank you for opening the door.",
+          "scene": [
+            "lamp_room_dark",
+            "dawn"
+          ],
+          "characters": [
+            "KEEPER",
+            "CAPTAIN"
+          ],
+          "state": {
+            "time": "dawn",
+            "weather": "calm after the storm",
+            "key_light": "soft dawn light camera-left",
+            "keeper_holds": "none"
+          },
+          "change": "time: night -> dawn; weather: thunderstorm -> calm after the storm; key_light: match -> dawn light; keeper_holds: the match burned out and KEEPER is gone",
+          "continue": "KEEPER's face lit from below by the match flame",
+          "ends_on": "the empty lamp room held still, the open hatch black in the floor",
+          "shots": [
+            {
+              "dur": 1.2,
+              "size": "ECU",
+              "angle": "eye level",
+              "lens": "100mm",
+              "action": "the match flame shrinks and goes out, a thin curl of smoke rising straight up",
+              "move": "static",
+              "light": "the flame dies, the match head glows red for a moment, then black",
+              "sfx": "a soft hiss"
+            },
+            {
+              "dur": 2.0,
+              "size": "EWS",
+              "angle": "high angle",
+              "lens": "24mm",
+              "action": "calm grey-pink sea around the lighthouse at dawn, a small white rescue boat crossing right to left",
+              "move": "slow crane up",
+              "light": "soft pink dawn light, mist lifting off the sea",
+              "sfx": "gulls, gentle surf, a small engine"
+            },
+            {
+              "dur": 1.8,
+              "size": "MS",
+              "angle": "eye level",
+              "lens": "35mm",
+              "action": "CAPTAIN climbs up through the floor hatch into the lamp room and stops, her right hand on the hatch edge and her left hand on the rope at her shoulder",
+              "move": "slow dolly back",
+              "light": "dawn light from camera-left, glowing pink edge on the yellow oilskin",
+              "sfx": "heavy boots on iron, her breath"
+            },
+            {
+              "dur": 1.4,
+              "size": "ECU",
+              "angle": "top down",
+              "lens": "100mm",
+              "action": "a fresh line of dark illegible scrawl at the bottom of the open page, wet and glossy",
+              "move": "slow push in",
+              "light": "soft dawn light glints on the wet ink",
+              "sfx": "a faint drip"
+            },
+            {
+              "dur": 1.6,
+              "size": "WS",
+              "angle": "high angle",
+              "lens": "28mm",
+              "action": "the empty lamp room held in stillness: dead lens, open logbook with illegible scrawl, tilted empty chair, the open floor hatch black",
+              "move": "very slow pull back",
+              "light": "soft dawn light, the hatch the darkest shape in the frame",
+              "sfx": "a single gull, then silence"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

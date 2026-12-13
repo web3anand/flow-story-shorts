@@ -1,0 +1,70 @@
+# Working inside Google Flow's 32 second limit
+
+## The rule
+One Flow video is built from 8 second clips and can be extended up to 32 seconds:
+
+| Clip | Range in that video | How it is made |
+|---|---|---|
+| 1 | 0-8 s | new video, full prompt |
+| 2 | 8-16 s | extend clip 1 |
+| 3 | 16-24 s | extend clip 2 |
+| 4 | 24-32 s | extend clip 3 |
+
+For a longer Short, start a NEW video for the next 32 s and repeat. A 60 s Short is Video 1 (0-32 s) plus
+Video 2 (32-64 s, of which the last clip is trimmed). A 70 s Short still fits in two videos; beyond 64 s a
+third video starts with only a few seconds, so trim the script instead. `split_script.py` does this split and
+tells you if one trim saves a whole generation.
+
+Verify in your own Flow version that the 8 s clip length and the 32 s extension cap still hold; both are
+product limits that can change. The tools take `--clip-len` and `--clips-per-video` if they do.
+
+## Extending (clips 2 to 4)
+The generator sees the previous clip, so continuity of faces, costume and place comes mostly for free.
+Do not lean on that. Each extension prompt still:
+- starts with `CONTINUE directly from the last frame of the previous clip:` and one sentence saying what carries over (pose, place, light, props)
+- repeats the SHORT style lock and the SHORT character locks of characters on screen
+- repeats the full light plan (light drifts first)
+- states the STATE changes in CHANGE (lamp died, match struck) so they are intended, not accidents
+
+## New video (the seam, clip 5 onwards)
+A new video has no memory. Treat it as a fresh generation:
+- the prompt uses the FULL style lock and the FULL character locks, word for word
+- give it a **start frame**: save the last frame of the previous video (`review_clips.py` writes `clipNN_last.jpg`) and use it as the starting image if your Flow version allows an image start; otherwise describe it in the `seed` field ("start frame: ...")
+- plan the seam as a **hard cut**: end the previous video on a held or simple frame, open the new one on an establishing or detail shot of the next idea. The picture never needs to match mid-action across the seam
+- keep the STATE ledger: weather, time, lamp, held props and key light must be the same in the first frame of the new video unless CHANGE says otherwise
+- aim the seam at a clause or sentence boundary. The planner tells you where the nearest sentence end falls
+
+## Style anchor (do this before clip 1)
+Text-only style locks drift toward glossy photoreal CGI. Anchor the look with images:
+1. For each main character, write a still prompt: STYLE full lock + full character lock + a neutral standing pose against the location's light plan + the STRICT line.
+2. For each location, a still with no people.
+3. The user generates them in their image tool and checks them against the look. Re-do until the look is right: the video will never look better than the anchor.
+4. Use the character or location still as the start image of clip 1 of every Flow video (and as a reference/ingredient image if the Flow version offers it).
+
+## Lessons from the first Flow tests
+- A 508 and a 580 word prompt were both followed shot for shot: length was not the problem.
+- Camera sizes, angles, lenses and the rack focus all landed.
+- The look did not: output was photoreal CGI with film-strip borders. Fixed by the new look lock and the style anchor.
+- The generator added a lightning bolt in a clip whose light plan only mentioned lightning as an option. The builder now strips unused LIGHTNING slots and forbids bolts.
+- "Laugh dies, smile fading" produced a broad grin. Emotion words are now flagged: describe eyes, brow and mouth.
+- "No readable marks" on book spines still produced gilt lettering. Say "smooth blank spines, no lettering or gilding".
+- A silhouette was asked for and a fully lit man appeared. Say "lit only from behind, no face or coat detail visible".
+- A hand reached into a shot that named only books. The STRICT line now forbids unnamed hands and people.
+
+## Prompt length
+Aim for 500 to 800 words per clip; prompts up to about 850 words played in full in Flow tests. First clips of a video (full locks) run longest. If a prompt passes 650 words, trim shot actions first, then scene light, last the locks. The linter warns at 820 and errors at 900 (789 and 850 word, two-character prompts were followed shot for shot in Flow).
+
+## What to do when a clip fails
+1. Regenerate with the same prompt once (generation is random).
+2. If it fails the same way, apply a fix pattern from `physics-logic.md` and regenerate.
+3. If a clip in the middle of a video is bad, regenerate it and every extension after it (they inherit the problem), or cut it and treat the next clip as a hard cut if the story allows.
+4. Never extend from a bad last frame: save a good frame and start a new video from it.
+
+## Naming and files
+Name clips `clip01.mp4` ... in story order (not generation order). Name voice lines `v01.mp3` ... to match (see voice.md); `fit_voice.py` puts each on its clip's 8 s slot. `review_clips.py` and `assemble.py` read clips in name order.
+
+## Audio
+Flow's own sound effects are useful: keep them quiet under the voice (`assemble.py --keep-clip-audio 0.5`). Prompts forbid speech and music from the generator so the voice-over and the music bed stay clean.
+
+## Credits
+The generation cost grows with every regeneration. Run the linter before generating, review each video's clips as soon as they finish, and fix a video before starting the next.
