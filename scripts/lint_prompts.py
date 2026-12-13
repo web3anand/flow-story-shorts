@@ -92,6 +92,8 @@ def lint_clip(c, clip_len, locks, findings):
     for sec in ("STYLE:", "SCENE:", "LIGHT PLAN:", "STRICT:", "AUDIO:", "NEGATIVE:"):
         if sec not in p:
             add("ERROR", f"missing {sec}")
+    if "CHARACTERS:" in p and "CAST:" not in p:
+        add("ERROR", "characters on screen but no CAST line: say exactly how many different people appear and who they are")
     if "CHARACTERS:" in p and "PROPORTIONS" not in p:
         add("ERROR", "characters on screen but no PROPORTIONS line: give each character a relative height and the scene a size anchor (door, table, boat), in words")
     body = re.sub(r"\[[^\]]*\]", "", re.sub(r"\((\d+\.\d)\s*to\s*(\d+\.\d)s\)", "", p))

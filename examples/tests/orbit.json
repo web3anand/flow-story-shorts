@@ -7,15 +7,16 @@
     "short": "rough hand-inked 2D: scratchy uneven outlines, cross-hatching on skin and cloth, gouache brush texture and paper grain, angular caricature faces, bright saturated colour, coloured shadows; not clean vector, not 3D"
   },
   "characters": {
-    "STATIONMASTER": {
-      "height": "short and round, his cap reaching just below the top of the hut door",
-      "full": "short round-bellied man of 55, wide flat rectangular face, huge round red nose, thick grey walrus moustache hiding his mouth, frosted bushy eyebrows, tiny dot eyes, flat purple-red cheek patches; dark blue uniform coat, brass buttons with one hanging by a thread, peaked cap with a cracked visor, red scarf, grey fingerless gloves, a single brass bell hanging on a strap at his left hip, never in his hands; anxious",
-      "short": "short round-bellied man of 55, bulbous red nose, grey walrus moustache, frosted eyebrows, dark blue uniform coat with brass buttons, peaked cap, red scarf, brass bell at left hip"
-    },
     "TRAVELLER": {
       "height": "very tall, her hat brim level with the hut roof edge",
       "full": "very tall thin woman of about 40, long downward-triangle face, sharp hooked nose, hollow cheeks as two hard lines, flat white left eye with no pupil, small black right eye, grey-pink skin, long straight black hair, wide black hat dusted with snow; ankle-length black cape with a bone clasp, black gloves, small brown leather suitcase in her right hand; unblinking",
-      "short": "very tall thin woman of 40, hooked nose, milky-white left eye, long black hair, wide black hat with snow, ankle-length black cape, leather suitcase in her right hand"
+      "short": "very tall thin woman of 40, hooked nose, milky-white left eye, long black hair, wide black hat with snow, ankle-length black cape, leather suitcase in her right hand",
+      "sex": "female",
+      "age": 40,
+      "build": "very tall and thin",
+      "hair": "long straight black hair under a wide hat",
+      "colour": "black",
+      "tag": "very tall thin woman with a hooked nose, one white eye, black cape and wide black hat"
     }
   },
   "scenes": {

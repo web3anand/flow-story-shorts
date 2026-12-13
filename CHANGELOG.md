@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.0 (2026-12-13)
+
+Fixes for failures seen in Flow generations: characters swapping at clip ends, several characters sharing one face, sex changing mid-scene, props breaking.
+- **Identity profiles**: sex, age, build, hair, main colour and a tag per character; near-copies, shared colours, locks without a sex word and age/wording mismatches are refused.
+- **CAST line** in every prompt, a sex-and-age tag on every shot, and "on screen in that frame" in every extension.
+- **Seam checks**: warnings for a character entering in a short last shot and for last shots under 1.2 s.
+- **Pronoun check**: refuses pronouns that do not fit the only person named in a shot.
+- **Prop locks**: printed in every clip that uses the prop, plus prop sheets; object-integrity rule in STRICT and NEGATIVE.
+- **Cast lineup** reference image; **short scene** text for extensions to keep prompts in length.
+- **selftest.py**: 16 deliberate failures, all caught.
+
 ## 1.2.0 (2026-12-13)
 
 - Identical light plans and scale notes are printed once when a clip uses two locations (shorter prompts).

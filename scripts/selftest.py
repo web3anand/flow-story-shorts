@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""Self-test: break the sample story on purpose and check that every guard catches it.
+
+  python3 scripts/selftest.py
+
+Covers the failures seen in real Flow generations: characters swapping at clip ends, two
+characters sharing one face, a character changing sex mid-scene, props breaking, dialogue on
+the wrong shot, lines too long for their clip, measurements drawn on screen. Exit code 0 when
+every case behaves as expected.
+"""
+import copy
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+from build_prompts import build  # noqa: E402
+
+BASE = json.load(open(os.path.join(ROOT, "examples", "story.json")))
+
+
+def clips(d):
+    return [c for v in d["videos"] for c in v["clips"]]
+
+
+def run_build(d):
+    text, errors, lines, warnings = build(d, 3.0)
+    return text, errors, warnings
+
+
+def run_lint(text):
+    with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False) as f:
+        f.write(text)
+    r = subprocess.run([sys.executable, os.path.join(HERE, "lint_prompts.py"), f.name], capture_output=True, text=True)
+    return r.stdout
+
+
+def mutate(fn):
+    d = copy.deepcopy(BASE)
+    fn(d)
+    return d
+
+
+CASES = []
+
+
+def case(name, expect, where="errors"):
+    def deco(fn):
+        CASES.append((name, expect, where, fn))
+        return fn
+    return deco
+
+
+@case("clean sample builds with no errors", None)
+def _(d):
+    pass
+
+
+@case("two characters with the same profile are refused", "differ in only")
+def _(d):
+    k, c = d["characters"]["KEEPER"], d["characters"]["CAPTAIN"]
+    for f in ("sex", "age", "build", "hair"):
+        c[f] = k[f]
+
+
+@case("two characters sharing a main colour are refused", "share the main colour")
+def _(d):
+    d["characters"]["CAPTAIN"]["colour"] = d["characters"]["KEEPER"]["colour"]
+
+
+@case("a character without an identity profile is refused", "identity profile incomplete")
+def _(d):
+    del d["characters"]["CAPTAIN"]["sex"]
+
+
+@case("a lock that never states the sex is refused", "never says")
+def _(d):
+    d["characters"]["CAPTAIN"]["short"] = "broad square captain, short black hair, yellow oilskin"
+
+
+@case("a pronoun that does not fit the person on screen is refused", "is named. A pronoun")
+def _(d):
+    clips(d)[0]["shots"][2]["action"] = "KEEPER pushes the iron tower door shut with her shoulder, both hands flat on the door"
+
+
+@case("a character on screen but missing from the clip cast is refused", "not in this clip's characters")
+def _(d):
+    clips(d)[0]["shots"][1]["action"] = "CAPTAIN looks at the logbooks, both hands at her sides"
+
+
+@case("a character entering on a short last shot is warned", "first appears in the last shot", "warnings")
+def _(d):
+    c = clips(d)[4]
+    c["shots"][-1]["action"] = "CAPTAIN stands on the dark rocks, both hands at her sides"
+    c["shots"][-2]["dur"] = round(c["shots"][-2]["dur"] + c["shots"][-1]["dur"] - 1.5, 2)
+    c["shots"][-1]["dur"] = 1.5
+    c["characters"].append("CAPTAIN")
+
+
+@case("a very short last shot is warned", "last shot is", "warnings")
+def _(d):
+    s = clips(d)[0]["shots"]
+    s[-2]["dur"] = round(s[-2]["dur"] + s[-1]["dur"] - 0.6, 2)
+    s[-1]["dur"] = 0.6
+
+
+@case("an extension names who is in the cut frame", "On screen in that frame: KEEPER the old man", "text")
+def _(d):
+    pass
+
+
+@case("every clip with people has a CAST line", "CAST: exactly 2 different people", "text")
+def _(d):
+    pass
+
+
+@case("a prop used in a clip gets its lock", "PROPS (exactly as described in every shot; each exists once): logbook", "text")
+def _(d):
+    pass
+
+
+@case("dialogue on a shot that does not show the speaker is refused", "does not show")
+def _(d):
+    clips(d)[7]["lines"][1]["at"] = 6.3
+
+
+@case("a voice line too long for its clip is refused", "past the 8 s clip")
+def _(d):
+    clips(d)[0]["lines"][0]["text"] += " And every night he wrote down the weather, the ships, the wind and the lamp."
+
+
+@case("a number with a unit in a prompt is caught by the linter", "number with a unit", "lint")
+def _(d):
+    clips(d)[0]["shots"][0]["action"] = "the lighthouse, 40 m tall, on black rocks"
+
+
+@case("an age that contradicts the lock is refused", "Make the age and the words agree")
+def _(d):
+    d["characters"]["KEEPER"]["age"] = 25
+
+
+def main():
+    failed = 0
+    for name, expect, where, fn in CASES:
+        d = mutate(fn)
+        text, errors, warnings = run_build(d)
+        if where == "errors":
+            ok = (not errors) if expect is None else any(expect in e for e in errors)
+            got = errors
+        elif where == "warnings":
+            ok, got = any(expect in w for w in warnings), warnings
+        elif where == "text":
+            ok, got = expect in text, [m.group(0) for m in re.finditer(re.escape(expect.split(":")[0]) + r"[^\n]{0,80}", text)][:2]
+        else:
+            out = run_lint(text)
+            ok, got = expect in out, out.splitlines()[:3]
+        failed += not ok
+        print(("PASS " if ok else "FAIL ") + name)
+        if not ok:
+            print("     expected:", expect)
+            print("     got:", got[:3])
+    print(f"\n{len(CASES) - failed}/{len(CASES)} passed")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

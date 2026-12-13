@@ -19,6 +19,19 @@ characters per film.
 11. **Silhouette feature**: something readable in pure black (stooped shoulders, hood shape, tall hat, rope over one shoulder). In dark, backlit and lightning shots this is all the viewer sees.
 12. **Resting expression and one signature micro-expression** (tired and wary; jaw works when he is lying).
 
+## Identity profile (required): stops face merging and sex swaps
+Flow tests showed three failures: two characters given the same face, a character changing sex in the middle of a scene, and people swapping at clip ends. Every character in story.json therefore carries an identity profile:
+```json
+"sex": "female", "age": 24, "build": "slim", "hair": "one long thick black braid", "colour": "mustard",
+"tag": "young slim woman in a faded mustard saree, one long black braid, mole on her left cheek"
+```
+- Any two characters must differ in at least 3 of sex, age band, build, hair and main colour, and never share the main colour. The builder refuses near-copies.
+- Every lock (full, short, tag) says "man" or "woman" (or boy, girl). The builder refuses a lock that does not.
+- The age must agree with the words: 55 reads as middle-aged, so do not call that character "old".
+- The builder puts "(NAME the young woman)" in front of every shot that shows them, a CAST line ("exactly 2 different people: ...; never swap, merge or copy faces") in every clip, and "On screen in that frame: ..." in every extension.
+- Pronouns: in a shot where only one person is named, never use a pronoun for someone else ("POSTMAN looks up at her" turns the postman into a woman). Name the other person or the place. The builder refuses the mismatch.
+- refs.md adds a cast lineup image (everyone side by side at true heights) for clips with more than one person.
+
 ## Height and scale (required)
 Give every character a `height` in story.json and every scene a `scale` anchor, both IN WORDS, never numbers, and only against things in the same clip (comparing to an absent character can summon them) ("tall and stooped, his head just below the top of a door"; "the bench seat at knee height"). The builder writes a PROPORTIONS line and the linter refuses a clip with characters but no proportions. A Flow test drew "165 cm" and "230 cm" as labels on the picture when numbers were used. In wide shots, say where a head reaches against a fixed object ("his head reaches 90 percent of the door"). Flow tests without this showed characters growing and shrinking against the set between shots.
 

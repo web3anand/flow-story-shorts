@@ -16,6 +16,7 @@ Flow Story Shorts is a [Claude](https://claude.ai) skill plus a small set of Pyt
 | **Narrator and character voices** | `NAME: line` in the script becomes dialogue in that character's own voice, on a shot of that character with the mouth moving at the same seconds |
 | **Synced captions** | Captions timed from the real audio, three words at a time, coloured per speaker |
 | **Cinematic look** | Rough hand-inked caricature style, motivated lighting (key, rim, practicals, bloom), varied camera with whips, snap zooms and orbits |
+| **Identity guards** | Every character has a sex, age, build, hair and colour profile; near-copies are refused; every prompt names who is on screen, every shot tags their sex and age, and every extension names who is in the cut frame |
 | **Strict prompts** | Nothing appears that the prompt does not name: no extra hands, signs, props, effects or on-screen text |
 | **Physics and logic checks** | A prompt linter before generating and a clip reviewer after, with a continuity ledger for props, light and weather |
 | **Finishing tools** | Assembly with subtitles, post camera effects (punch-in, whip, roll, shake) and style measurement against a reference video |
@@ -91,12 +92,14 @@ python3 scripts/fx.py final.mp4 -o final_fx.mp4 --punch 19:0.2:1.2 --whip 32:rig
 ```
 SKILL.md              workflow Claude follows
 references/           craft guides: looks, script, characters, voice and dialogue, lighting, camera, Flow workflow, physics and logic
-scripts/              split_script, build_prompts, lint_prompts, fit_voice, review_clips, assemble, fx, compare_style
+scripts/              split_script, build_prompts, lint_prompts, fit_voice, review_clips, assemble, fx, compare_style, selftest
 presets/looks.json    every tested look with notes (rough ink is the default)
 examples/             complete sample "The Keeper's Log" (original fiction) and two test scenes
 ```
 
 ## Tested
+
+- `python3 scripts/selftest.py` breaks the sample on purpose (same-face characters, missing profiles, wrong pronouns, entrances at clip ends, misplaced dialogue, over-long lines, measurements) and checks every guard catches it.
 
 - Developed against real Google Flow generations; each rule in the guides comes from an observed failure (photoreal drift, invented hands and signs, measurements drawn on screen, soft faces, scale drift, duplicate props).
 - Prompts up to about 850 words played in full in Flow.

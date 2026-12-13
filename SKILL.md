@@ -52,6 +52,7 @@ Scripts (Python 3, ffmpeg with libass, opencv, numpy; all have `--help`):
 | `assemble.py` | clips + synced voice + captions (+ music) -> final 1080x1920 24 fps mp4 |
 | `fx.py` | post camera energy: punch-ins, whip transitions, 360 roll, shakes |
 | `compare_style.py` | reference video vs ours: colour, brightness, shading, ink, hatching, cut rhythm, camera bursts |
+| `selftest.py` | breaks the sample on purpose and checks every guard still catches it; run after changing the tools |
 
 ## Workflow
 
@@ -68,8 +69,9 @@ Fix the script and split again if a clip is over budget, the last Flow video has
 Shape: `examples/story.json`. For the whole film:
 - `look` from `presets/looks.json`; `dialogue_mode`
 - `voices`: one entry per speaker (description, ElevenLabs settings, caption colour)
-- `characters`: 12-point sheet as `full` and `short` locks, `height` in words relative to the set
-- `scenes`: place, palette, light plan (KEY, FILL, RIM, PRACTICAL, ATMOS), `scale` in words
+- `characters`: 12-point sheet as `full` and `short` locks, `height` in words relative to the set, and an identity profile: `sex`, `age`, `build`, `hair`, `colour` (dominant), `tag` (one line). Any two characters differ in at least 3 of these and never share the main colour
+- `props`: one lock per recurring object (material, colour, shape, parts, count)
+- `scenes`: place, `short` place for extensions, palette, light plan (KEY, FILL, RIM, PRACTICAL, ATMOS), `scale` in words
 For each clip: `lines` from clips.json (add `"at": seconds` to place a dialogue line on its shot), `scene`, `characters` (everyone visible, including the continue frame), `state` (only changed keys), `change` when a key changes, `continue` (extend clips) or `seed` (clip 1 of videos 2+), `ends_on`, and 4 to 6 shots that show exactly what the lines say at that moment.
 
 Shot rules:
@@ -83,6 +85,9 @@ Shot rules:
 - Effects (bloom, rays, glow) only when the light plan or the shot names them, with a source on screen.
 - Lightning: flash first, thunder after; at most two or three flashes per clip.
 - Track where every character is after each shot.
+- Clip ends: end on a steady shot of at least 1.2 s; nobody enters in the last shot unless it is held 2.5 s or more.
+- Pronouns: in a shot naming one person, use only pronouns that fit them; name anyone else.
+- Name a prop by its `props` key so its lock is printed; give it one fixed hand or place.
 
 ### 4. Build and check
 ```
@@ -93,13 +98,13 @@ The builder errors on timing, speaker and lock problems; the linter on prompt pr
 
 ### 5. Deliver (copy-paste ready)
 Send `refs.md`, `prompts.md` and `voice.md` as files. In chat show clip 1's prompt and every voice block, each in its own code block; the rest stays in the files. Then, in one short list:
-1. Make the reference images in refs.md first; keep only ones that match the look.
+1. Make the reference images in refs.md first (character sheets, cast lineup, prop sheets, location plates); keep only ones that match the look and show clearly different people.
 2. In Flow: clip 1 of each video is a new video with the listed references attached; extend clips 2 to 4 in order. Save as clip01.mp4, clip02.mp4 ...
 3. In ElevenLabs: paste each voice block once and save as the file name shown (narrator.mp3, keeper.mp3 ...).
 4. Send the clips and voice files back, or run fit_voice.py and edit yourself (`voice_synced.wav` at 0:00 under the clips, `subs_synced.srt` for captions, `timeline.csv` for every line's time).
 
 ### 6. Review clips
-`python3 scripts/review_clips.py clips/ -o review`. Look at every contact sheet. List invented elements first, then the checklist, including whether each speaker's mouth moves on their line and stays still otherwise. At most six lines: per clip KEEP, TRIM or REGENERATE, with a fix prompt for each REGENERATE, then the regenerate popup. With a reference video, run `compare_style.py` and name the two biggest gaps.
+`python3 scripts/review_clips.py clips/ -o review`. Look at every contact sheet. List invented elements first, then check each clip's first and last frames for swapped or merged people, sex changes and broken props, then the checklist, including whether each speaker's mouth moves on their line and stays still otherwise. At most six lines: per clip KEEP, TRIM or REGENERATE, with a fix prompt for each REGENERATE, then the regenerate popup. With a reference video, run `compare_style.py` and name the two biggest gaps.
 
 ### 7. Assemble and deliver
 ```

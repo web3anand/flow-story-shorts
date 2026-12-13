@@ -9,13 +9,25 @@
   "characters": {
     "KEEPER": {
       "height": "tall and stooped, his head just below the top of a door",
-      "full": "lean stooped lighthouse keeper of 58, very long hollow face, huge crooked broken nose, heavy brow with two deep frown lines, salmon-pink skin with a hatched red blush on cheeks and nose tip, grey stubble drawn as short ink strokes, damp swept-back grey hair, small tired eyes; navy wool peacoat missing one button, salt-stained hem, cream roll-neck sweater, black rubber boots, white bandage on his left thumb; tired, wary",
-      "short": "lean stooped man of 58, very long face, huge crooked nose, grey stubble, damp swept-back grey hair, navy peacoat missing one button, cream roll-neck, bandaged left thumb"
+      "full": "lean stooped old man of 58, the lighthouse keeper, very long hollow face, huge crooked broken nose, heavy brow with two deep frown lines, salmon-pink skin with a hatched red blush on cheeks and nose tip, grey stubble drawn as short ink strokes, damp swept-back grey hair, small tired eyes; navy wool peacoat missing one button, salt-stained hem, cream roll-neck sweater, black rubber boots, white bandage on his left thumb; tired, wary",
+      "short": "lean stooped old man of 58, very long face, huge crooked nose, grey stubble, damp swept-back grey hair, navy peacoat missing one button, cream roll-neck, bandaged left thumb",
+      "sex": "male",
+      "age": 58,
+      "build": "lean and stooped",
+      "hair": "damp swept-back grey hair, grey stubble",
+      "colour": "navy",
+      "tag": "lean stooped old man with a huge crooked nose, grey stubble, navy peacoat missing one button"
     },
     "CAPTAIN": {
       "height": "a little shorter than a door, broad and square",
-      "full": "rescue boat captain, broad square woman in her 40s, wide square jaw, short black hair, a scar through the left eyebrow, brown skin with a hatched red flush on the cheeks, heavy brows, small steady eyes; yellow oilskin jacket with grey reflective stripes, hood always down, coiled rope over her right shoulder, grey waterproof trousers, black boots; calm, alert",
-      "short": "broad square woman in her 40s, wide square jaw, short black hair, scar through left eyebrow, yellow oilskin with grey stripes, hood down, coiled rope on right shoulder"
+      "full": "rescue boat captain, broad square middle-aged woman in her forties, wide square jaw, short black hair, a scar through the left eyebrow, brown skin with a hatched red flush on the cheeks, heavy brows, small steady eyes; yellow oilskin jacket with grey reflective stripes, hood always down, coiled rope over her right shoulder, grey waterproof trousers, black boots; calm, alert",
+      "short": "broad square woman in her 40s, wide square jaw, short black hair, scar through left eyebrow, yellow oilskin with grey stripes, hood down, coiled rope on right shoulder",
+      "sex": "female",
+      "age": 45,
+      "build": "broad and square",
+      "hair": "short black hair",
+      "colour": "yellow",
+      "tag": "broad square middle-aged woman, short black hair, yellow oilskin, coiled rope on her right shoulder"
     }
   },
   "scenes": {
@@ -23,37 +35,43 @@
       "place": "tall white lighthouse on black rocks in a violent night storm, surf exploding on the rocks",
       "palette": "bright cobalt sky, teal sea, white foam, one glowing amber beam",
       "light": "KEY: bright cold moonlight through torn cloud, high camera-right. RIM: glowing white edge on the tower and the foam. PRACTICAL: the amber lamp beam sweeping left to right with a soft bloom. LIGHTNING: one hard white flash from above, rain frozen into white streaks, long shadows.",
-      "scale": "the tower door a little taller than a man"
+      "scale": "the tower door a little taller than a man",
+      "short": "the lighthouse on black rocks in the storm"
     },
     "stairs": {
       "place": "narrow spiral iron staircase inside the stone tower, wet walls, peeling whitewash, one bare bulb on a cable",
       "palette": "warm grey stone, rust brown, glowing yellow bulb, blue shadows",
       "light": "KEY: warm yellow bare bulb high camera-left, swinging slightly, soft bloom around it. FILL: blue bounce from the wet walls, shadows stay blue. RIM: cold blue from the tower door far below.",
-      "scale": "each spiral step a boot's height"
+      "scale": "each spiral step a boot's height",
+      "short": "the spiral iron staircase with one bare bulb"
     },
     "lamp_room": {
       "place": "round glass lamp room at the top of the tower: a huge brass-framed lens, an iron desk with an open leather logbook and a brass pen, an iron door to the outside gallery, a round brass wall clock with a blank face, rain streaming down tall windows",
       "palette": "glowing brass amber, cobalt blue windows, cream pages",
       "light": "KEY: warm amber desk lamp camera-left with a soft bloom. RIM: glowing cold blue from the stormy windows behind. PRACTICAL: the great lens glowing gold, its beam turning slowly through the rain. LIGHTNING: hard white flash through the windows from camera-right, black silhouettes, long sharp shadows, then back to amber.",
-      "scale": "desk at hip height; the lens twice a man's height"
+      "scale": "desk at hip height; the lens twice a man's height",
+      "short": "the round glass lamp room: huge brass lens, iron desk with the open logbook, rain on the windows"
     },
     "lamp_room_dark": {
       "place": "the same lamp room after a power cut: the great lens dead and dark, rain on the windows, a square floor hatch with an iron ring handle leading down to the stairs",
       "palette": "deep cobalt blue, cold white, one tiny orange flame",
       "light": "KEY: cold blue storm light through the windows camera-right, shadows deep blue not black. RIM: glowing blue window edge on shoulders and hair. PRACTICAL: when struck, a tiny warm orange match flame held low, lighting the face from below with a soft bloom. Match smoke rises straight up.",
-      "scale": "desk at hip height; the floor hatch as wide as a man's shoulders"
+      "scale": "desk at hip height; the floor hatch as wide as a man's shoulders",
+      "short": "the dark lamp room: dead lens, rain on the windows, the floor hatch with its iron ring"
     },
     "sea_night": {
       "place": "black storm sea at night, huge swells, a small wooden rowboat with a lit lantern on its bow post and two oars resting across empty seats",
       "palette": "cobalt and teal sea, white foam, one glowing orange lantern",
       "light": "KEY: bright cold moonlight through torn cloud, high camera-right. PRACTICAL: one warm orange lantern flame with a soft bloom, flickering. RIM: glowing white edges on the foam crests.",
-      "scale": "the rowboat as long as two men lying down"
+      "scale": "the rowboat as long as two men lying down",
+      "short": "the black storm sea with the empty rowboat and its lantern"
     },
     "dawn": {
       "place": "the lighthouse at dawn after the storm: calm grey-pink sea, a small white rescue boat approaching, then the lamp room inside with the dead lens, the iron desk with the open logbook, a tilted empty chair and the open floor hatch",
       "palette": "pearl grey, salmon pink sky band, wet black rock, cream pages, yellow oilskin",
       "light": "KEY: soft bright dawn light from low camera-left, pink and cold grey. RIM: glowing pink edge on wet surfaces and the yellow oilskin. ATMOS: sea mist lifting off the water. The open hatch stays the darkest shape in the room.",
-      "scale": "the rescue boat as long as three people lying down; desk at hip height"
+      "scale": "the rescue boat as long as three people lying down; desk at hip height",
+      "short": "the lighthouse and lamp room at dawn"
     }
   },
   "videos": [
@@ -363,7 +381,7 @@
               "sfx": "wind howl, water slapping the hull"
             },
             {
-              "dur": 1.8,
+              "dur": 1.5,
               "size": "CU",
               "angle": "eye level",
               "lens": "50mm",
@@ -373,7 +391,7 @@
               "sfx": "a soft flame hiss"
             },
             {
-              "dur": 2.2,
+              "dur": 2.5,
               "size": "CU",
               "angle": "low angle",
               "lens": "50mm",
@@ -563,7 +581,7 @@
               "lens": "100mm",
               "action": "the match flame shrinks and goes out, a thin curl of smoke rising straight up",
               "move": "static",
-              "light": "the flame dies, the match head glows red for a moment, then black",
+              "light": "the flame dies",
               "sfx": "a soft hiss"
             },
             {
@@ -573,7 +591,7 @@
               "lens": "24mm",
               "action": "calm grey-pink sea around the lighthouse at dawn, a small white rescue boat crossing right to left",
               "move": "slow crane up",
-              "light": "soft pink dawn light, mist lifting off the sea",
+              "light": "soft pink dawn light",
               "sfx": "gulls, gentle surf, a small engine"
             },
             {
@@ -581,9 +599,9 @@
               "size": "MS",
               "angle": "eye level",
               "lens": "35mm",
-              "action": "CAPTAIN climbs up through the floor hatch into the lamp room and stops, looking around the empty room, her right hand on the hatch edge and her left hand on the rope at her shoulder",
+              "action": "CAPTAIN climbs up through the floor hatch and stops, looking around the empty room, her right hand on the hatch edge, her left hand on the rope at her shoulder",
               "move": "slow dolly back",
-              "light": "dawn light from camera-left, glowing pink edge on the yellow oilskin",
+              "light": "dawn light from camera-left",
               "sfx": "heavy boots on iron, her breath"
             },
             {
@@ -601,9 +619,9 @@
               "size": "WS",
               "angle": "high angle",
               "lens": "28mm",
-              "action": "the empty lamp room held in stillness: dead lens, open logbook with illegible scrawl, tilted empty chair, the open floor hatch black",
+              "action": "the empty lamp room held still: dead lens, open logbook of illegible scrawl, tilted empty chair, the open floor hatch black",
               "move": "very slow pull back",
-              "light": "soft dawn light, the hatch the darkest shape in the frame",
+              "light": "soft dawn light",
               "sfx": "a single gull, then silence"
             }
           ],
@@ -644,5 +662,10 @@
       "settings": "stability about 55, similarity about 75, style low, speed 1.0",
       "caption": "#9FE7FF"
     }
+  },
+  "props": {
+    "logbook": "thick leather-bound logbook, dark brown cover, cream pages of illegible dark scrawl",
+    "lantern": "small brass lantern with a glass chimney and a wire handle",
+    "matchbox": "small plain brown cardboard matchbox"
   }
 }

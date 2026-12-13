@@ -34,8 +34,15 @@ A new video has no memory. Treat it as a fresh generation:
 - keep the STATE ledger: weather, time, lamp, held props and key light must be the same in the first frame of the new video unless CHANGE says otherwise
 - aim the seam at a clause or sentence boundary. The planner tells you where the nearest sentence end falls
 
+## Clip ends (where people swap)
+The last frame of a clip is what the next extension starts from; if it is unclear, the generator guesses and swaps people.
+- End every clip on a steady shot of at least 1.2 s. The builder warns otherwise.
+- Never let a character first appear in a clip's last shot unless that shot is held at least 2.5 s. The builder warns otherwise.
+- The builder writes into every extension who is on screen in the cut frame, with their sex and age.
+- Prefer ending on one person or on an object, not on a crowd or a two-shot in motion.
+
 ## Reference pack (do this before clip 1)
-Text alone drifts: faces, costumes and sets change between Flow videos. `build_prompts.py` writes `refs.md` with one image prompt per character (turnaround sheet: front, three-quarter, side, back, three expressions) and one per location (an empty plate with the scene's light), all in the film's look.
+Text alone drifts: faces, costumes, props and sets change between Flow videos. `build_prompts.py` writes `refs.md` with one image prompt per character (turnaround sheet: front, three-quarter, side, back, three expressions), a cast lineup (everyone side by side at true heights), one sheet per prop (front, side, three-quarter) and one empty plate per location, all in the film's look.
 1. Generate them in your image tool (or Flow's image mode). Regenerate until each matches the look and the character sheet exactly: the video is never more consistent than its references.
 2. For clip 1 of every Flow video, attach the sheets of the characters in that clip and the plate of its location (as ingredients/reference images, or use the plate as the start frame). prompts.md lists them on the `Attach:` line.
 3. Extensions (clips 2 to 4) continue from the previous clip and carry the references on.

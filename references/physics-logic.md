@@ -33,6 +33,10 @@ Mark deliberate impossibilities with `supernatural=yes` in STATE and make the ca
 | Crowds | melted faces | 1 to 3 readable figures, crowds as far silhouettes | "only three figures, rest are distant silhouettes" |
 | Sound logic | thunder with flash, music in the clip | SFX per shot with timing, "no music" | "sound effects only, no music, no voices" |
 | Invented elements | extra hands, bolts, borders, flares, particles, a different window shape | STRICT line, name every visible thing, no vague words | "only the named objects; no hands in frame; tall rectangular windows, not round" |
+| Character swap at a seam | a different person (or a mix of two) in the first frames of an extension | end on a steady shot; no entrance in the last shot; CONTINUE names who is on screen | "on screen in that frame: POSTMAN the old man, alone in the lane" |
+| Face merging | two characters with the same face, hair or body | identity profiles that differ in 3+ ways, different main colours, CAST line, lineup reference | "MEENA the young woman and MOTHER the middle-aged woman have different faces; never copy one face onto the other" |
+| Sex swap | a man becomes a woman (or the reverse) mid-scene | sex word in every lock and shot, no pronouns for absent people | "POSTMAN the old man looks up toward the roof" (not "at her") |
+| Prop breaking | a bicycle grows a wheel, an envelope folds into paper, a bell doubles | `props` locks printed in every clip that uses them, prop sheets, object-integrity rule | "the bicycle has exactly two thin spoked wheels and one round bell in every frame" |
 | Lip timing | mouth moves when nobody speaks, or a speaker's mouth stays shut | dialogue lines with an `at` second; the builder adds the mouth movement to the right shot | "KEEPER's mouth moves as if speaking from 1.0 to 1.8 s of this shot; everyone else's mouth stays closed" |
 | Seams | extension changes place, light or pose | CONTINUE line states carry-over | "continue the same room, same light, same pose, same prop in the right hand" |
 
