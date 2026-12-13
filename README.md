@@ -102,7 +102,7 @@ examples/             complete sample "The Keeper's Log" (original fiction) and 
 - `python3 scripts/selftest.py` breaks the sample on purpose (same-face characters, missing profiles, wrong pronouns, entrances at clip ends, misplaced dialogue, over-long lines, measurements) and checks every guard catches it.
 
 - Developed against real Google Flow generations; each rule in the guides comes from an observed failure (photoreal drift, invented hands and signs, measurements drawn on screen, soft faces, scale drift, duplicate props).
-- Prompts up to about 850 words played in full in Flow.
+- Prompts up to about 850 words played in full in Flow; generated prompts now average about 660 words and stay under about 780.
 - End to end on 8 real Flow clips: every cut lands on the 8 s grid within one frame. With one-paste voice files (pauses inside sentences included), all 11 narrator and dialogue lines of the sample landed within 0.05 s of their target second. A 64 s film assembles in about 80 s and post effects take about 40 s on a 2-core machine.
 
 ## Limitations

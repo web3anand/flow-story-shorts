@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0 (2026-12-13)
+
+- **Shorter prompts, same rules**: STRICT and NEGATIVE no longer overlap, identity tags are written inline ("MEENA (young woman)"), shorter CAST, PROPORTIONS, AUDIO and speaking notes, palette only in clip 1 of each Flow video. Across the two sample films the average prompt fell from 741 to 662 words and the longest from 850 to 775.
+- A shot that shows a body part with only a pronoun ("his boot") is refused: the person must be named, so the cut-frame cast in the next clip is correct.
+- selftest.py: 17 cases.
+
 ## 1.3.0 (2026-12-13)
 
 Fixes for failures seen in Flow generations: characters swapping at clip ends, several characters sharing one face, sex changing mid-scene, props breaking.

@@ -102,7 +102,8 @@ def lint_clip(c, clip_len, locks, findings):
         add("ERROR", f"number with a unit in the prompt ('{m.group(0)}'). Flow draws measurements on screen. Use words: 'a head shorter than the door', 'warm candle-coloured light'")
     if "no text" not in low:
         add("ERROR", "NEGATIVE must forbid text/letters")
-    if "no music" not in low or not ("no speech" in low or "only the dialogue written" in low):
+    audio = (re.search(r"AUDIO:(.*)", p) or [None, ""])[1].lower() if re.search(r"AUDIO:(.*)", p) else ""
+    if not re.search(r"\bno\b[^.]*\bmusic\b", audio) or not re.search(r"\bno speech\b|only the dialogue written", audio):
         add("ERROR", "AUDIO must forbid music and any speech except dialogue written in the shots (voice-over and music are added later)")
     if c["mode"] == "EXTEND" and "continue directly" not in low:
         add("ERROR", "extend clip must begin with a CONTINUE line")

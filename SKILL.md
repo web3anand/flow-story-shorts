@@ -86,7 +86,7 @@ Shot rules:
 - Lightning: flash first, thunder after; at most two or three flashes per clip.
 - Track where every character is after each shot.
 - Clip ends: end on a steady shot of at least 1.2 s; nobody enters in the last shot unless it is held 2.5 s or more.
-- Pronouns: in a shot naming one person, use only pronouns that fit them; name anyone else.
+- Pronouns: in a shot naming one person, use only pronouns that fit them; name anyone else. A body part in frame is named ("POSTMAN's boot", never "his boot"), so the identity is written into the shot and into the next clip's cut frame.
 - Name a prop by its `props` key so its lock is printed; give it one fixed hand or place.
 
 ### 4. Build and check

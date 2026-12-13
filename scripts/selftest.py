@@ -109,7 +109,7 @@ def _(d):
     s[-1]["dur"] = 0.6
 
 
-@case("an extension names who is in the cut frame", "On screen in that frame: KEEPER the old man", "text")
+@case("an extension names who is in the cut frame", "On screen in that frame: KEEPER (old man)", "text")
 def _(d):
     pass
 
@@ -122,6 +122,11 @@ def _(d):
 @case("a prop used in a clip gets its lock", "PROPS (exactly as described in every shot; each exists once): logbook", "text")
 def _(d):
     pass
+
+
+@case("a body part with a pronoun but no name is refused", "no character is named in this shot")
+def _(d):
+    clips(d)[0]["shots"][3]["action"] = "his wet black boot lands on the first iron step"
 
 
 @case("dialogue on a shot that does not show the speaker is refused", "does not show")

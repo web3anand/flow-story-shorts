@@ -43,14 +43,13 @@ import re
 import sys
 
 DEFAULT_NEGATIVE = (
-    "no text, letters, numbers, labels, logos, subtitles, watermarks or film borders; not photoreal; no extra fingers or limbs; "
-    "no morphing, merging or swapped faces; no change of anyone's sex, age, hair or clothes; no change of props or light direction; "
-    "no bending, melting or splitting objects"
+    "no text, letters, numbers, subtitles, watermarks or film borders; not photoreal; no extra fingers or limbs; "
+    "no morphing, merged or swapped faces; nobody changes sex, age, hair or clothes; light direction never changes"
 )
 STRICT_RULE = (
-    "STRICT: show only what is named here; no extra people, hands, animals, objects, signs, text or light sources; each prop exists once "
-    "and keeps its exact shape, parts, count and colour. No effects unless a shot or the LIGHT PLAN names them (no flares, light leaks, "
-    "sparkles, particles, smoke, fog, rays, glows, glitches or overlays). Fast camera moves only where a shot names them. Real-world physics."
+    "STRICT: show only what is named; no extra people, hands, animals, objects, signs or light sources. Each prop exists once and "
+    "keeps its shape, parts, count and colour. Effects only where named (no flares, sparkles, particles, smoke, fog, rays, glows "
+    "or overlays). Fast camera moves only where named. Real-world physics."
 )
 LEAD, GAP = 0.15, 0.3
 CAPTION_COLOURS = ["#FFD400", "#FFFFFF", "#9FE7FF", "#FFB3B3", "#C8FFB0", "#E2C8FF"]
@@ -225,10 +224,9 @@ def build(spec, wps):
                         x1 = min(b, wins[k][1]) - wins[k][0]
                         if mode == "flow":
                             vdesc = voices.get(spk, {}).get("description", "")
-                            note = f'{spk} says "{l["text"]}"' + (f' (voice: {vdesc})' if vdesc else '') + f', lips in sync, from {x0:.1f} to {x1:.1f} s of this shot'
+                            note = f'{spk} says "{l["text"]}"' + (f' ({vdesc})' if vdesc else '') + f', lips in sync, {x0:.1f} to {x1:.1f} s of this shot'
                         else:
-                            note = (f"{spk}'s mouth moves as if speaking a short line from {x0:.1f} to {x1:.1f} s of this shot, "
-                                    "lips and jaw clearly moving, no sound")
+                            note = f"{spk} speaks silently from {x0:.1f} to {x1:.1f} s of this shot, lips and jaw moving"
                         speak_notes.setdefault(k, []).append(note)
                 all_lines.append({"clip": n, "video": vi, "speaker": spk, "text": l["text"],
                                   "start": round((n - 1) * clip_len + a, 2), "est": l["est"],
@@ -245,6 +243,10 @@ def build(spec, wps):
                 for nm in who:
                     if nm not in names:
                         errors.append(f"{label} shot {i + 1}: {nm} is on screen but not in this clip's characters")
+                if not who and re.search(r"\b(he|she|his|her|him|hers)\b", action.lower()):
+                    errors.append(f"{label} shot {i + 1}: '{re.search(r'\b(he|she|his|her|him|hers)\b', action.lower()).group(0)}' "
+                                  "but no character is named in this shot. Name the person (\"POSTMAN's boot\", not \"his boot\") so "
+                                  "their identity is written into the shot and into the next clip's cut frame")
                 if len(who) == 1 and who[0] in chars:
                     female = str(chars[who[0]].get("sex", "")).lower() in FEMALE
                     wrong = r"\b(he|him|his|himself)\b" if female else r"\b(she|her|hers|herself)\b"
@@ -252,8 +254,11 @@ def build(spec, wps):
                         errors.append(f"{label} shot {i + 1}: '{re.search(wrong, action.lower()).group(0)}' in a shot where only {who[0]} "
                                       f"({mini(chars[who[0]])}) is named. A pronoun that does not fit the person on screen is how sexes "
                                       "swap mid-scene; name the other person or the place instead")
-                if who:
-                    action = "(" + ", ".join(f"{nm} the {mini(chars[nm])}" for nm in who if nm in chars) + ") " + action
+                for nm in who:
+                    if nm in chars:
+                        action = re.sub(rf"\b{re.escape(nm)}\b('s)?",
+                                        lambda m, nm=nm: f"the {mini(chars[nm])} {nm}'s" if m.group(1) else f"{nm} ({mini(chars[nm])})",
+                                        action, count=1)
                 if i in speak_notes:
                     action += "; " + "; ".join(speak_notes[i])
                 shot_lines.append(f"SHOT {i + 1} ({a:.1f} to {b:.1f}s) [{s['size']} | {s['angle']} | {s['lens']}]: "
@@ -299,7 +304,7 @@ def build(spec, wps):
             else:
                 if not clip.get("continue"):
                     errors.append(f"{label}: extend clip needs 'continue'")
-                who_txt = ("On screen in that frame: " + ", ".join(f"{nm} the {mini(chars[nm])}" for nm in prev_last if nm in chars) + ". "
+                who_txt = ("On screen in that frame: " + ", ".join(f"{nm} ({mini(chars[nm])})" for nm in prev_last if nm in chars) + ". "
                            if prev_last else "No people in that frame. ")
                 head += (f"\nCONTINUE directly from the last frame of the previous clip: {clip.get('continue', '').rstrip('.')}. "
                          + who_txt + "Same people with the same faces, same look, same light direction.")
@@ -308,21 +313,18 @@ def build(spec, wps):
             if char_lines:
                 block.append("CHARACTERS: " + " | ".join(char_lines))
                 cast = [nm for nm in names if nm in chars]
-                ids = [f"{nm} the {mini(chars[nm])}" for nm in cast]
-                block.append(f"CAST: exactly {len(cast)} {'person' if len(cast) == 1 else 'different people'} in this clip: "
-                             + "; ".join(ids)
-                             + (". Each keeps their own face, sex, age, hair and clothes in every shot; never swap, merge or copy faces between them"
-                                if len(cast) > 1 else ". Same face, sex, age, hair and clothes in every shot")
-                             + ". Nobody else appears.")
+                ids = ", ".join(f"{nm} ({mini(chars[nm])})" for nm in cast)
+                block.append(f"CAST: exactly {len(cast)} {'person' if len(cast) == 1 else 'different people'}: {ids}"
+                             + ("; never swap, merge or copy their faces" if len(cast) > 1 else "") + ". Nobody else.")
             else:
                 block.append("CAST: no people in this clip.")
             scale_bits = [f"{nm} is {chars[nm]['height']}" for nm in names if nm in chars and chars[nm].get("height")]
             anchors = list(dict.fromkeys(x["scale"] for x in sc_list if x.get("scale")))
             if scale_bits or anchors:
-                block.append("PROPORTIONS (never drawn as text or marks): " + "; ".join(scale_bits + [x.rstrip(".") for x in anchors])
-                             + ". Every character keeps this size against the set in every shot.")
-            block.append("SCENE: " + " / ".join((x["place"] if first else x.get("short", x["place"])).rstrip(".") for x in sc_list) + ". Palette: "
-                         + " / ".join(x["palette"].rstrip(".") for x in sc_list) + ".")
+                block.append("PROPORTIONS (never drawn as text): " + "; ".join(scale_bits + [x.rstrip(".") for x in anchors])
+                             + ". Sizes never change.")
+            block.append("SCENE: " + " / ".join((x["place"] if first else x.get("short", x["place"])).rstrip(".") for x in sc_list) + "."
+                         + (" Palette: " + " / ".join(x["palette"].rstrip(".") for x in sc_list) + "." if first else ""))
             if len({x["light"] for x in sc_list}) == 1:
                 block.append(f"LIGHT PLAN: {sc_list[0]['light']}")
             else:
@@ -334,10 +336,10 @@ def build(spec, wps):
                              + "; ".join(f"{k}: {props[k].rstrip('.')}" for k in used_props) + ".")
             block += [""] + shot_lines + ["", STRICT_RULE]
             if mode == "flow" and any(l["speaker"] != "NARRATOR" for l in lines):
-                block.append("AUDIO: sound effects as listed, and only the dialogue written in the shots, spoken by that character "
-                             "in sync with the lips. No narration, no other speech, no singing, no music.")
+                block.append("AUDIO: the sound effects listed per shot and only the dialogue written in the shots, lips in sync; "
+                             "no narration, other speech, singing or music.")
             else:
-                block.append("AUDIO: sound effects only, exactly as listed in each shot. No speech, no narration, no singing, no music.")
+                block.append("AUDIO: only the sound effects listed per shot; no speech, narration, singing or music.")
             block.append(f"NEGATIVE: {neg}{'' if uses_lightning else '; no lightning bolts or lightning flashes in this clip'}.")
 
             t0 = (ci - 1) * clip_len
