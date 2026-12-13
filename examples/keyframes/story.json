@@ -39,7 +39,7 @@
       "colour": "red",
       "tag": "short stocky old woman with a white bun, square glasses and a red work shirt",
       "height": "short, her head at the driver's chest",
-      "full": "old woman of about seventy, short and stocky, wide square face, deep wrinkles drawn as hatched lines, white hair in a tight bun, thick square black glasses, sun-browned skin; faded red work shirt with rolled sleeves, grey apron, black rubber boots; still, unhurried, eyes narrowed",
+      "full": "old woman of about seventy, short and stocky, wide square face, deep soft wrinkles, white hair in a tight bun, thick square black glasses, sun-browned skin; faded red work shirt with rolled sleeves, grey apron, black rubber boots; still, unhurried, eyes narrowed",
       "short": "short stocky old woman, wide square face, white bun, thick square glasses, faded red work shirt, grey apron"
     }
   },
@@ -88,7 +88,7 @@
               "lens": "24mm",
               "action": "DRIVER stands beside the dusty blue car at the pumps, then walks left to right toward the shop, his left hand in his jacket pocket; ATTENDANT is small behind the shop window",
               "move": "slow crane down",
-              "light": "hard sun from camera-left, short sharp shadows to camera-right",
+              "light": "low golden sun from camera-left, long soft shadows to camera-right, heat haze behind",
               "sfx": "hot wind, boots on gravel"
             },
             {
@@ -98,7 +98,7 @@
               "lens": "35mm",
               "action": "DRIVER pushes the screen door open with his right hand, his left hand still in his pocket",
               "move": "slow push in",
-              "light": "sun on his red hair",
+              "light": "golden rim light on his red hair, warm sunbeams through the doorway",
               "sfx": "the screen door squeaks"
             },
             {
@@ -108,7 +108,7 @@
               "lens": "50mm",
               "action": "over DRIVER's shoulder in the doorway, ATTENDANT stands behind the wooden counter and holds the brass key up in her right hand, her left hand flat on the counter",
               "move": "slow push in, then hold",
-              "light": "window light from camera-left on her glasses",
+              "light": "warm sunbeam through the window from camera-left with floating dust, glint on her glasses",
               "sfx": "a fan humming"
             }
           ]
@@ -134,8 +134,8 @@
               "angle": "over the shoulder",
               "lens": "50mm",
               "action": "over DRIVER's shoulder, ATTENDANT stands behind the counter with the brass key raised in her right hand, her left hand flat on the counter",
-              "move": "static",
-              "light": "window light from camera-left on her glasses",
+              "move": "very slow push in",
+              "light": "warm sunbeam through the window from camera-left with floating dust, glint on her glasses",
               "sfx": "the fan hums"
             },
             {
@@ -145,7 +145,7 @@
               "lens": "50mm",
               "action": "ATTENDANT looks up at DRIVER without blinking, the key still raised in her right hand",
               "move": "slow push in",
-              "light": "warm window light, glowing rim on her white bun",
+              "light": "warm sunbeam on her face from camera-left, glowing gold rim on her white bun",
               "sfx": "the fan hums"
             },
             {
@@ -155,7 +155,7 @@
               "lens": "35mm",
               "action": "side view across the counter: ATTENDANT lowers the key and holds it out over the counter in her right hand, her left hand flat on the counter; DRIVER raises his open right hand beneath it, his left hand on the counter edge",
               "move": "slow lateral track left to right",
-              "light": "sun from camera-left across the counter",
+              "light": "golden sunbeam from camera-left across the counter, dust floating in it",
               "sfx": "a fly buzzing"
             }
           ]
@@ -185,8 +185,8 @@
               "angle": "profile",
               "lens": "35mm",
               "action": "side view across the counter: ATTENDANT lets the brass key drop from her right hand into DRIVER's open right palm, his left hand on the counter edge",
-              "move": "static",
-              "light": "sun glint on the falling brass",
+              "move": "very slow push in",
+              "light": "golden glint on the falling brass, sunbeam from camera-left",
               "sfx": "the key lands with a soft clink"
             },
             {
@@ -196,7 +196,7 @@
               "lens": "100mm",
               "action": "the brass key on its green wooden tag lying in DRIVER's open right palm",
               "move": "slow push in",
-              "light": "sun glint on the brass",
+              "light": "warm golden glint on the brass, soft bloom",
               "sfx": "a slow breath"
             },
             {
@@ -206,7 +206,7 @@
               "lens": "85mm",
               "action": "DRIVER looks down at the key in his palm, his eyes narrowing; ATTENDANT stands blurred behind the counter in the background, watching him",
               "move": "slow push in, then hold",
-              "light": "sun from camera-left on half his face",
+              "light": "golden light from camera-left on half his face, cool violet shadow on the other half, gold rim on his hair",
               "sfx": "the fan stops, then silence"
             }
           ]
