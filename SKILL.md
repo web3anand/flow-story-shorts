@@ -1,103 +1,106 @@
 ---
 name: flow-story-shorts
-description: Turn a script or a story idea into a 50 to 70 second vertical Short made with Google Flow. Outputs Flow prompts (four 8 second clips per 32 second Flow video, then a new video) and matching ElevenLabs voice lines, one per clip, that line up exactly with the picture. Rough hand-inked caricature look, cinematic lighting, varied camera with whips and orbits, strict anti-invention rules, physics and logic checks, assembly and post camera effects. Use when the user gives a script, a story idea or a topic for a Short, or asks for Flow prompts, voice lines, a clip review or final assembly.
+description: Turn a script or a story idea into a 50 to 70 second vertical Short made with Google Flow. Outputs reference images for consistent characters and sets, Flow prompts (four 8 second clips per 32 second Flow video, then a new video), ElevenLabs voice text with one paste per voice for the narrator and any speaking characters, lip-timed dialogue and speaker-coloured captions, all in exact sync. Rough hand-inked look, cinematic light, varied camera, strict anti-invention rules, physics and logic checks, assembly and post camera effects. Use when the user gives a script, a story idea or a topic for a Short, or asks for Flow prompts, voice lines, dialogue, captions, a clip review or final assembly.
 ---
 
 # Flow Story Shorts
 
-Script or idea in -> Flow prompts + ElevenLabs lines, in sync -> clip review -> final video.
+Script or idea in -> reference images, Flow prompts, ElevenLabs voices and captions, all in sync -> clip review -> final video.
 
 Chat stays short. Show deliverables, not reasoning or tool output.
 
-## How sync works (the core idea)
-One Flow clip = 8 seconds = one voice line. Flow makes videos of four clips (0-8, 8-16, 16-24, 24-32 s); a longer Short starts a new Flow video for the next 32 s. Every clip gets its own narration line of at most 21 words. The user generates one ElevenLabs file per line (v01.mp3, v02.mp3 ...), and `fit_voice.py` places each line at the start of its own 8 s slot. `assemble.py` cuts every Flow clip to exactly 8.00 s. Picture and voice therefore line up within one frame, with no manual timing.
+## How sync works
+- One Flow clip is 8 s. Flow makes videos of four clips (0-8, 8-16, 16-24, 24-32 s); a longer Short starts a new Flow video for the next 32 s.
+- Every voice line, narrator or character, belongs to one clip and has an exact start second. A clip holds at most about 7.6 s of speech.
+- The user pastes one block per voice into ElevenLabs. `fit_voice.py` cuts each file back into its lines at the pauses and places every line at its second; `assemble.py` cuts every Flow clip to exactly 8.00 s. Voice and picture line up within one frame.
+- A character's line plays over a medium or close shot of that character, and the builder writes the mouth movement into that shot at the same seconds. Captions are timed from the real audio and coloured per speaker.
 
 ## Files
-Read these when you start a job, not before.
+Read the references when you start a job, not before.
 
 | File | Use |
 |---|---|
-| `references/looks.md` | The look presets; E (rough ink, v4) is the default. All locks are also in `presets/looks.json` |
-| `references/script-craft.md` | Hook, structure, word budget, ending, self check |
-| `references/character-detail.md` | 12-point character sheet, heights in words, faces, hands, anti-slop rules |
-| `references/lighting.md` | Light plans, bright cinematic light, lightning and thunder timing |
-| `references/camera.md` | Size, angle, lens, moves, motion bursts, cinematic orbit, screen direction |
-| `references/flow-workflow.md` | The 4 x 8 s rule, extending, new-video seams, style anchor, lessons from tests |
+| `references/looks.md` | Look presets; v4 rough ink is the default. Exact locks in `presets/looks.json` |
+| `references/script-craft.md` | Hook, structure, time budget, dialogue format, self check |
+| `references/character-detail.md` | 12-point character sheet, heights in words, faces, hands |
+| `references/voice-and-dialogue.md` | Narrator and character voices, one-paste ElevenLabs, lip sync modes, captions |
+| `references/lighting.md` | Light plans, bright cinematic light, lightning and thunder |
+| `references/camera.md` | Size, angle, lens, moves, motion bursts, orbit, speaking shots |
+| `references/flow-workflow.md` | The 4 x 8 s rule, extending, seams, reference pack, lessons from tests |
 | `references/physics-logic.md` | State ledger, failure catalogue, fix wording, story logic pass |
-| `examples/` | Complete sample: script.txt -> clips.json -> story.json -> out/ (prompts, voice, timeline, subtitles), plus test scenes in tests/ |
+| `examples/` | Complete sample: script.txt -> clips.json -> story.json -> out/ (all deliverables), plus test scenes in tests/ |
 
 Scripts (Python 3, ffmpeg with libass, opencv, numpy; all have `--help`):
 | Script | Does |
 |---|---|
-| `split_script.py` | script -> one narration line per 8 s clip, grouped into Flow videos |
-| `build_prompts.py` | story.json -> `prompts.md`, `voice.md`, `timeline.csv`, `subs.srt` |
-| `lint_prompts.py` | checks prompts: structure, camera, light, strict rules, physics, logic, numbers, voice length |
-| `fit_voice.py` | ElevenLabs files -> one voice track exactly on the 8 s grid |
+| `split_script.py` | script (narration + `NAME:` dialogue) -> lines packed into 8 s clips, grouped into Flow videos |
+| `build_prompts.py` | story.json -> `refs.md`, `prompts.md`, `voice.md`, `lines.json`, `timeline.csv`, `subs.srt` |
+| `lint_prompts.py` | checks prompts: structure, camera, light, strict rules, physics, logic, numbers |
+| `fit_voice.py` | ElevenLabs files -> `voice_synced.wav` on the exact seconds + `subs_synced.srt` |
 | `review_clips.py` | generated clips -> contact sheets, seam jumps, frozen frames, flashes, checklist |
-| `assemble.py` | clips + synced voice (+ subtitles, music) -> final 1080x1920 24 fps mp4 |
+| `assemble.py` | clips + synced voice + captions (+ music) -> final 1080x1920 24 fps mp4 |
 | `fx.py` | post camera energy: punch-ins, whip transitions, 360 roll, shakes |
 | `compare_style.py` | reference video vs ours: colour, brightness, shading, ink, hatching, cut rhythm, camera bursts |
 
 ## Workflow
 
 ### 1. Intake
-- **User gives a finished script:** use it as is. Only fix lines that break the word budget or story logic, and say what changed.
-- **User gives an idea, notice or topic:** write the script with `references/script-craft.md` (verify true stories; label fiction). Show it once in a code block with word count and estimated length; continue when approved.
-Defaults unless the user says otherwise: look E (v4 rough ink), about 60 s, narrator only.
+- **Finished script:** use it as written. Only fix lines that break the time budget or story logic, and say what changed.
+- **Idea, notice or topic:** write the script with `references/script-craft.md` (verify true stories; label fiction). Add character dialogue only where a character would really speak, at most two or three short lines. Show the script once in a code block; continue when approved.
+Defaults unless the user says otherwise: look v4, about 60 s, `dialogue_mode` elevenlabs.
 
 ### 2. Split
 `python3 scripts/split_script.py script.txt -o clips.json`
-Every line is one 8 s clip, at most 21 words, cut at sentence or clause ends. If the last Flow video has a single clip, or the total is outside 50 to 70 s, adjust the script and split again. Tell the user in one line: clips, Flow videos, length.
+Fix the script and split again if a clip is over budget, the last Flow video has a single clip, or the length is outside 50 to 70 s. Tell the user in one line: clips, Flow videos, voices, length.
 
 ### 3. Story bible (story.json)
-Copy the narration lines into story.json (shape: `examples/story.json`). For the whole film:
-- `look`: from `presets/looks.json` (full and short lock)
-- `characters`: 12-point sheet as `full` and `short` locks, and a `height` IN WORDS relative to the set
-- `scenes`: place, palette, light plan (KEY, FILL, RIM, PRACTICAL, ATMOS), `scale` anchor in words
-- `voice`: ElevenLabs voice description and settings
-For each clip: `narration`, `scene`, `characters`, `state` (only keys that change), `change` note when a state key changes, `continue` (extend clips) or `seed` (first clip of videos 2+), `ends_on`, and 4 to 6 shots that illustrate exactly that clip's narration.
+Shape: `examples/story.json`. For the whole film:
+- `look` from `presets/looks.json`; `dialogue_mode`
+- `voices`: one entry per speaker (description, ElevenLabs settings, caption colour)
+- `characters`: 12-point sheet as `full` and `short` locks, `height` in words relative to the set
+- `scenes`: place, palette, light plan (KEY, FILL, RIM, PRACTICAL, ATMOS), `scale` in words
+For each clip: `lines` from clips.json (add `"at": seconds` to place a dialogue line on its shot), `scene`, `characters` (everyone visible, including the continue frame), `state` (only changed keys), `change` when a key changes, `continue` (extend clips) or `seed` (clip 1 of videos 2+), `ends_on`, and 4 to 6 shots that show exactly what the lines say at that moment.
 
 Shot rules:
-- Every shot: size, angle, lens, one action, one MOVE, a LIGHT cue, an SFX.
-- Name every visible thing; the STRICT line forbids everything unnamed.
-- Emotions as eyes, brows and mouth shape, never words like "smile" or "scared".
-- Writing surfaces are "blank" or "illegible scrawl". No signs.
-- No numbers with units anywhere (cm, %, K): Flow draws them on screen. Sizes and colours in words.
+- Every shot: size, angle, lens, one action, one MOVE, a LIGHT cue, an SFX. Name every visible thing; STRICT forbids the rest.
+- A speaking character is in a MS, MCU, CU or OTS shot that covers the line; the builder adds the timed mouth movement.
+- Emotions as eyes, brows and mouth, never as words like "smile" or "scared".
+- Writing surfaces are "blank" or "illegible scrawl". No signs. No numbers with units anywhere (cm, %, K).
 - When one hand works, say where the other hand is. One prop exists once, in a stated hand.
-- Describe what is there, not what is absent ("the snow is smooth and unbroken", not "no footprints").
-- Comparisons only to things in the same clip (naming an absent character can summon them).
-- One or two motion bursts per clip (whip pan, snap zoom, foreground wipe, fast push in) at the start of a shot; faces land in a calm move. A cinematic orbit gets its own 4 to 5 s shot.
+- Describe what is there, not what is absent. Compare sizes only to things in the same clip.
+- One or two motion bursts per clip at the start of a shot; faces land in a calm move. An orbit gets its own 4 to 5 s shot.
 - Effects (bloom, rays, glow) only when the light plan or the shot names them, with a source on screen.
-- Lightning: flash first, thunder after (seconds per distance), at most two or three flashes per clip.
-- Track where every character is after each shot (who is in the boat, who left the room).
+- Lightning: flash first, thunder after; at most two or three flashes per clip.
+- Track where every character is after each shot.
 
 ### 4. Build and check
 ```
 python3 scripts/build_prompts.py story.json -o out
 python3 scripts/lint_prompts.py out/prompts.md --locks story.json
 ```
-Fix every ERROR and read every WARN. Repeat until clean. Never hand a prompt with an error to the user.
+The builder errors on timing, speaker and lock problems; the linter on prompt problems. Fix every ERROR, read every WARN, repeat until clean. Never hand over a prompt with an error.
 
 ### 5. Deliver (copy-paste ready)
-Send `out/prompts.md` and `out/voice.md` (and show the first Flow video's prompts in chat, each in its own code block). One line of instructions:
-1. In Flow, generate each video's clip 1 as a new video, then extend clips 2 to 4 in order. Save them as clip01.mp4, clip02.mp4 ... in story order.
-2. In ElevenLabs, generate each line of voice.md as its own file, named v01.mp3, v02.mp3 ...
-3. Either send everything back for assembly, or in their own editor: run `fit_voice.py` and place `voice_synced.wav` at 0:00 under the clips; `timeline.csv` lists every clip and line with its start and end time, and `subs.srt` gives estimated captions.
+Send `refs.md`, `prompts.md` and `voice.md` (show the first Flow video's prompts and the voice blocks in chat, each in its own code block). Then, in one short list:
+1. Make the reference images in refs.md first; keep only ones that match the look.
+2. In Flow: clip 1 of each video is a new video with the listed references attached; extend clips 2 to 4 in order. Save as clip01.mp4, clip02.mp4 ...
+3. In ElevenLabs: paste each voice block once and save as the file name shown (narrator.mp3, keeper.mp3 ...).
+4. Send the clips and voice files back, or run fit_voice.py and edit yourself (`voice_synced.wav` at 0:00 under the clips, `subs_synced.srt` for captions, `timeline.csv` for every line's time).
 
 ### 6. Review clips
-`python3 scripts/review_clips.py clips/ -o review`. Look at every contact sheet. List invented elements first (anything the prompt did not name), then the checklist in review.md. At most six lines: per clip KEEP, TRIM or REGENERATE, with a fix prompt for each REGENERATE (pattern in physics-logic.md). If the user has a reference video, run `compare_style.py reference.mp4 clips/*.mp4` and name the two biggest gaps with their fix.
+`python3 scripts/review_clips.py clips/ -o review`. Look at every contact sheet. List invented elements first, then the checklist, including whether each speaker's mouth moves on their line and stays still otherwise. At most six lines: per clip KEEP, TRIM or REGENERATE, with a fix prompt for each REGENERATE. With a reference video, run `compare_style.py` and name the two biggest gaps.
 
 ### 7. Assemble and deliver
 ```
-python3 scripts/fit_voice.py voice/ -o voice_synced.wav
-python3 scripts/assemble.py clips/ --voice voice_synced.wav --subs out/subs.srt -o final.mp4
+python3 scripts/fit_voice.py voice/ --lines out/lines.json -o voice_synced.wav
+python3 scripts/assemble.py clips/ --voice voice_synced.wav --subs subs_synced.srt -o final.mp4
 python3 scripts/fx.py final.mp4 -o final_fx.mp4 --punch T:0.2:1.2 --whip T:right --shake T:0.3
 ```
-Place post effects on emotion words, cuts and impacts (camera.md, Motion energy), one or two per clip. Look at three stills including one with subtitles. Send the file with a title, a short description and 3 to 5 tags.
+If fit_voice.py says a line is too long, shorten it in story.json, rebuild, and regenerate only that voice. Place post effects on emotion beats, cuts and impacts, one or two per clip. Look at three stills including a caption for each speaker. Send the file with a title, a short description and 3 to 5 tags.
 
 ## Rules
-- At most 32 s per Flow video, 4 to 6 shots per clip, at most 21 words per voice line.
-- Locks are copied word for word by the builder. Edit story.json and rebuild; never hand-edit prompts.md.
-- Every prompt carries STRICT, AUDIO (no speech, no music) and NEGATIVE lines. Voice, music and subtitles are added after.
+- At most 32 s per Flow video, 4 to 6 shots per clip, about 7.6 s of speech per clip.
+- Locks, references and timings come from story.json through the builder. Never hand-edit the outputs; edit story.json and rebuild.
+- Every prompt carries STRICT, AUDIO and NEGATIVE lines. Flow makes no narration or music; it speaks only written dialogue, and only in `flow` mode.
 - Violence is implied, never shown. Real people are not named or drawn as a likeness. Never name a studio, film, show or artist in a prompt.
 - If you override a lint warning, say which and why in one line.

@@ -1,8 +1,11 @@
 # Script craft for 50 to 70 second Shorts
 
-Budget: every 8 s clip carries one voice line of at most 21 words (about 7.5 s). Because lines break at
-sentence ends, a 64 s Short (8 clips, two Flow videos) usually holds 135 to 150 words. Never under 50 s or over 72 s.
-Run `scripts/split_script.py` on every draft: it shows the clip count and the line in each clip.
+Budget: every 8 s clip holds at most about 7.6 s of speech (narration plus any dialogue). Speaking time is
+estimated from words (3 per second) plus pauses at punctuation, so choppy lines with many full stops cost more.
+A 64 s Short (8 clips, two Flow videos) usually holds 130 to 150 words. Never under 50 s or over 72 s.
+Run `scripts/split_script.py` on every draft: it shows the clip count and every line in each clip.
+
+Format: plain text is the narrator; a line starting `NAME:` is dialogue (see voice-and-dialogue.md).
 
 ## Structure (60 s)
 | Beat | Clips (8 s each) | Job |
@@ -33,4 +36,4 @@ Run `scripts/split_script.py` on every draft: it shows the clip count and the li
 7. Does any sentence need text on screen to make sense? (Remove it.)
 
 ## Voice-over note for the user
-Generate one ElevenLabs file per line in voice.md (v01.mp3 ...), same voice and settings for every line. If fit_voice.py says a line is too long, cut words from that line; do not raise the speed setting.
+Use voice.md: one paste per voice (narrator.mp3, keeper.mp3 ...), same voice and settings every time. If fit_voice.py says a line is too long, cut words from that line; do not raise the speed setting.

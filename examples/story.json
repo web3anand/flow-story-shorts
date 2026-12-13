@@ -2,10 +2,6 @@
   "title": "The Keeper's Log (sample, original fiction)",
   "clip_len": 8,
   "clips_per_video": 4,
-  "voice": {
-    "description": "calm, slightly rough male storyteller, low and unhurried",
-    "settings": "stability about 50, similarity about 75, style low, speed 1.0"
-  },
   "look": {
     "full": "hand-drawn 2D animated film with a rough hand-made finish: scratchy black ink outlines of uneven weight with dry-brush ends, cross-hatching and short ink strokes on skin, hair, cloth folds and shadows, flat colour with gouache brush texture and paper grain on every surface, angular caricature faces with huge noses and small eyes, salmon-pink skin with a hatched red blush, bright saturated colour, shadows blue or purple never black, loosely painted backgrounds, animated on twos; not 3D, not clean vector, not photoreal",
     "short": "rough hand-inked 2D: scratchy uneven outlines, cross-hatching on skin and cloth, gouache brush texture and paper grain, angular caricature faces, bright saturated colour, coloured shadows; not clean vector, not 3D"
@@ -64,7 +60,6 @@
     {
       "clips": [
         {
-          "narration": "Every lighthouse keeper keeps a log. Tomas Hale kept his for nineteen winters.",
           "scene": [
             "tower_storm",
             "stairs"
@@ -123,10 +118,15 @@
               "light": "warm glint on the wet iron",
               "sfx": "iron step rings"
             }
+          ],
+          "lines": [
+            {
+              "speaker": "NARRATOR",
+              "text": "Every lighthouse keeper keeps a log. Tomas Hale kept his for nineteen winters."
+            }
           ]
         },
         {
-          "narration": "On the night of the great storm, he climbed the stairs to light the lamp. The log was already open.",
           "scene": [
             "stairs",
             "lamp_room"
@@ -191,10 +191,15 @@
               "light": "lamp key from camera-left, the lens glow behind him",
               "sfx": "a floorboard creaks"
             }
+          ],
+          "lines": [
+            {
+              "speaker": "NARRATOR",
+              "text": "On the night of the great storm, he climbed the stairs to light the lamp. The log was already open."
+            }
           ]
         },
         {
-          "narration": "His handwriting. His ink, still wet. Tonight's entry read: the light will fail at midnight. Do not go outside.",
           "scene": "lamp_room",
           "characters": [
             "KEEPER"
@@ -253,10 +258,15 @@
               "light": "warm lamp on one cheek, blue rim on the other",
               "sfx": "the clock ticks loudly"
             }
+          ],
+          "lines": [
+            {
+              "speaker": "NARRATOR",
+              "text": "His handwriting. His ink, still wet. Tonight's entry read: the light will fail at midnight."
+            }
           ]
         },
         {
-          "narration": "He checked the clock. Eleven forty. He laughed. Then lightning struck the tower.",
           "scene": [
             "lamp_room",
             "tower_storm"
@@ -308,6 +318,12 @@
               "light": "the lightning flash through the windows behind him throws long sharp shadows across the floor",
               "sfx": "ringing silence, glass rattling"
             }
+          ],
+          "lines": [
+            {
+              "speaker": "NARRATOR",
+              "text": "Do not go outside. He checked the clock. Eleven forty. He laughed. Then lightning struck the tower."
+            }
           ]
         }
       ]
@@ -315,7 +331,6 @@
     {
       "clips": [
         {
-          "narration": "For one white second he saw the sea below, and a small boat with no one aboard. Its lantern was lit.",
           "scene": [
             "sea_night",
             "lamp_room"
@@ -367,10 +382,15 @@
               "light": "warm lamp from camera-left, glowing blue window rim",
               "sfx": "the wind drops away"
             }
+          ],
+          "lines": [
+            {
+              "speaker": "NARRATOR",
+              "text": "For one white second he saw the sea below, and a small boat with no one aboard. Its lantern was lit."
+            }
           ]
         },
         {
-          "narration": "Then the lamp died. In the dark, he heard knocking from the stairs below. Three slow knocks.",
           "scene": "lamp_room_dark",
           "characters": [
             "KEEPER"
@@ -381,20 +401,20 @@
           },
           "change": "lamp: lit -> dead after the power cut; key_light: amber gone, only cold blue",
           "continue": "KEEPER's face with wide eyes, as the warm light starts to fail",
-          "ends_on": "the iron ring handle on the floor hatch shivering",
+          "ends_on": "KEEPER leaning toward the hatch, eyes wide",
           "shots": [
             {
               "dur": 1.6,
               "size": "MS",
               "angle": "low angle",
               "lens": "24mm",
-              "action": "the great lens goes dark in one second, its gold glow collapsing to black",
+              "action": "the great lens goes dark in one second, its gold glow collapsing",
               "move": "static",
               "light": "all warm light drains away, only cold blue window light remains",
               "sfx": "an electric pop, the lens motor winds down to silence"
             },
             {
-              "dur": 1.4,
+              "dur": 1.2,
               "size": "CU",
               "angle": "eye level",
               "lens": "50mm",
@@ -404,7 +424,7 @@
               "sfx": "rain, his held breath"
             },
             {
-              "dur": 2.2,
+              "dur": 1.8,
               "size": "OTS",
               "angle": "over the shoulder",
               "lens": "35mm",
@@ -414,7 +434,7 @@
               "sfx": "a first slow knock from below"
             },
             {
-              "dur": 1.4,
+              "dur": 0.8,
               "size": "ECU",
               "angle": "eye level",
               "lens": "100mm",
@@ -424,19 +444,29 @@
               "sfx": "a second slow knock"
             },
             {
-              "dur": 1.4,
-              "size": "WS",
-              "angle": "ground level",
-              "lens": "24mm",
-              "action": "KEEPER's black boots frozen on the floor, the hatch in the foreground",
+              "dur": 2.6,
+              "size": "CU",
+              "angle": "three-quarter",
+              "lens": "50mm",
+              "action": "KEEPER leans toward the hatch, brows pulled up and together, eyes wide",
               "move": "slow push in",
-              "light": "cold blue from camera-right",
-              "sfx": "a third slow knock"
+              "light": "cold blue window rim on his cheek",
+              "sfx": "rain, a third slow knock at the end"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "NARRATOR",
+              "text": "Then the lamp died. In the dark, he heard knocking from the stairs below."
+            },
+            {
+              "speaker": "KEEPER",
+              "text": "Who's there?",
+              "at": 5.6
             }
           ]
         },
         {
-          "narration": "He remembered the line he had skipped. If you hear knocking, it is not me.",
           "scene": "lamp_room_dark",
           "characters": [
             "KEEPER"
@@ -446,11 +476,21 @@
             "key_light": "tiny match flame held low"
           },
           "change": "keeper_holds: none -> match; key_light: the match flame replaces the cold blue",
-          "continue": "KEEPER's frozen boots by the floor hatch in cold blue light",
+          "continue": "KEEPER leaning toward the floor hatch in cold blue light, eyes wide",
           "ends_on": "KEEPER's face lit from below by the match, mouth closing",
           "shots": [
             {
-              "dur": 2.4,
+              "dur": 1.4,
+              "size": "OTS",
+              "angle": "over the shoulder",
+              "lens": "35mm",
+              "action": "over KEEPER's shoulder, the closed hatch stays still and silent",
+              "move": "static",
+              "light": "cold blue light on the hatch edge",
+              "sfx": "only the rain"
+            },
+            {
+              "dur": 2.0,
               "size": "MS",
               "angle": "three-quarter",
               "lens": "35mm",
@@ -460,7 +500,7 @@
               "sfx": "match scrape, the flame catches"
             },
             {
-              "dur": 1.6,
+              "dur": 1.4,
               "size": "CU",
               "angle": "top down",
               "lens": "50mm",
@@ -470,7 +510,7 @@
               "sfx": "pages turning"
             },
             {
-              "dur": 1.8,
+              "dur": 1.4,
               "size": "ECU",
               "angle": "top down",
               "lens": "85mm",
@@ -480,19 +520,24 @@
               "sfx": "the flame crackles"
             },
             {
-              "dur": 2.2,
+              "dur": 1.8,
               "size": "CU",
               "angle": "low angle",
               "lens": "50mm",
               "action": "KEEPER's face above the match flame, lips pressed tight, eyes glassy",
               "move": "fast snap zoom in, then hold",
               "light": "the flame below his chin throws shadows upward",
-              "sfx": "a fourth slow knock"
+              "sfx": "a third slow knock"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "NARRATOR",
+              "text": "He remembered the line he had skipped. If you hear knocking, it is not me."
             }
           ]
         },
         {
-          "narration": "At dawn the crew found the room empty. One new line, in fresh wet ink: thank you for opening the door.",
           "scene": [
             "lamp_room_dark",
             "dawn"
@@ -536,7 +581,7 @@
               "size": "MS",
               "angle": "eye level",
               "lens": "35mm",
-              "action": "CAPTAIN climbs up through the floor hatch into the lamp room and stops, her right hand on the hatch edge and her left hand on the rope at her shoulder",
+              "action": "CAPTAIN climbs up through the floor hatch into the lamp room and stops, looking around the empty room, her right hand on the hatch edge and her left hand on the rope at her shoulder",
               "move": "slow dolly back",
               "light": "dawn light from camera-left, glowing pink edge on the yellow oilskin",
               "sfx": "heavy boots on iron, her breath"
@@ -561,9 +606,43 @@
               "light": "soft dawn light, the hatch the darkest shape in the frame",
               "sfx": "a single gull, then silence"
             }
+          ],
+          "lines": [
+            {
+              "speaker": "NARRATOR",
+              "text": "At dawn, the room was empty."
+            },
+            {
+              "speaker": "CAPTAIN",
+              "text": "Hale?",
+              "at": 3.4
+            },
+            {
+              "speaker": "NARRATOR",
+              "text": "One new line: thank you for opening the door.",
+              "at": 4.1
+            }
           ]
         }
       ]
     }
-  ]
+  ],
+  "dialogue_mode": "elevenlabs",
+  "voices": {
+    "NARRATOR": {
+      "description": "calm, slightly rough male storyteller, low and unhurried",
+      "settings": "stability about 50, similarity about 75, style low, speed 1.0",
+      "caption": "#FFD400"
+    },
+    "KEEPER": {
+      "description": "tired, frightened man in his late fifties, low rough whisper",
+      "settings": "stability about 40, similarity about 75, style medium, speed 1.0",
+      "caption": "#FFFFFF"
+    },
+    "CAPTAIN": {
+      "description": "firm, calm woman in her forties calling out across a room",
+      "settings": "stability about 55, similarity about 75, style low, speed 1.0",
+      "caption": "#9FE7FF"
+    }
+  }
 }

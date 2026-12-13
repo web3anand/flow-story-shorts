@@ -138,6 +138,7 @@ For each clip, tick what holds. Write the fix prompt for anything that fails.
 | Continuity at the seam | First frame of this clip matches the last frame of the previous one (same pose, place, light) |
 | Cause and effect | The effect never appears before its cause (door opens after the knock, not before) |
 | Story logic | Matches the narration at that second. Nobody knows something they could not have seen |
+| Lips and speakers | A speaker's mouth moves during their line and stays closed otherwise; nobody else's mouth moves |
 | Sound logic | Sounds match what is on screen and arrive in the right order. No music, no speech from the generator |
 | Text and symbols | No readable text, signs or numbers anywhere (they garble) |
 

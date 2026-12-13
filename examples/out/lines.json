@@ -1,0 +1,121 @@
+{
+  "clip_len": 8.0,
+  "clips": 8,
+  "captions": {
+    "NARRATOR": "#FFD400",
+    "CAPTAIN": "#9FE7FF",
+    "KEEPER": "#FFFFFF"
+  },
+  "lines": [
+    {
+      "clip": 1,
+      "video": 1,
+      "speaker": "NARRATOR",
+      "text": "Every lighthouse keeper keeps a log. Tomas Hale kept his for nineteen winters.",
+      "start": 0.15,
+      "est": 4.63,
+      "clip_start": 0.0,
+      "id": "L001"
+    },
+    {
+      "clip": 2,
+      "video": 1,
+      "speaker": "NARRATOR",
+      "text": "On the night of the great storm, he climbed the stairs to light the lamp. The log was already open.",
+      "start": 8.15,
+      "est": 7.12,
+      "clip_start": 8.0,
+      "id": "L002"
+    },
+    {
+      "clip": 3,
+      "video": 1,
+      "speaker": "NARRATOR",
+      "text": "His handwriting. His ink, still wet. Tonight's entry read: the light will fail at midnight.",
+      "start": 16.15,
+      "est": 6.05,
+      "clip_start": 16.0,
+      "id": "L003"
+    },
+    {
+      "clip": 4,
+      "video": 1,
+      "speaker": "NARRATOR",
+      "text": "Do not go outside. He checked the clock. Eleven forty. He laughed. Then lightning struck the tower.",
+      "start": 24.15,
+      "est": 6.87,
+      "clip_start": 24.0,
+      "id": "L004"
+    },
+    {
+      "clip": 5,
+      "video": 2,
+      "speaker": "NARRATOR",
+      "text": "For one white second he saw the sea below, and a small boat with no one aboard. Its lantern was lit.",
+      "start": 32.15,
+      "est": 7.45,
+      "clip_start": 32.0,
+      "id": "L005"
+    },
+    {
+      "clip": 6,
+      "video": 2,
+      "speaker": "NARRATOR",
+      "text": "Then the lamp died. In the dark, he heard knocking from the stairs below.",
+      "start": 40.15,
+      "est": 5.12,
+      "clip_start": 40.0,
+      "id": "L006"
+    },
+    {
+      "clip": 6,
+      "video": 2,
+      "speaker": "KEEPER",
+      "text": "Who's there?",
+      "start": 45.6,
+      "est": 0.67,
+      "clip_start": 40.0,
+      "id": "L007"
+    },
+    {
+      "clip": 7,
+      "video": 2,
+      "speaker": "NARRATOR",
+      "text": "He remembered the line he had skipped. If you hear knocking, it is not me.",
+      "start": 48.15,
+      "est": 5.45,
+      "clip_start": 48.0,
+      "id": "L008"
+    },
+    {
+      "clip": 8,
+      "video": 2,
+      "speaker": "NARRATOR",
+      "text": "At dawn, the room was empty.",
+      "start": 56.15,
+      "est": 2.15,
+      "clip_start": 56.0,
+      "id": "L009"
+    },
+    {
+      "clip": 8,
+      "video": 2,
+      "speaker": "CAPTAIN",
+      "text": "Hale?",
+      "start": 59.4,
+      "est": 0.33,
+      "clip_start": 56.0,
+      "id": "L010"
+    },
+    {
+      "clip": 8,
+      "video": 2,
+      "speaker": "NARRATOR",
+      "text": "One new line: thank you for opening the door.",
+      "start": 60.1,
+      "est": 3.3,
+      "clip_start": 56.0,
+      "id": "L011"
+    }
+  ]
+}

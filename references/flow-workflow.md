@@ -34,17 +34,17 @@ A new video has no memory. Treat it as a fresh generation:
 - keep the STATE ledger: weather, time, lamp, held props and key light must be the same in the first frame of the new video unless CHANGE says otherwise
 - aim the seam at a clause or sentence boundary. The planner tells you where the nearest sentence end falls
 
-## Style anchor (do this before clip 1)
-Text-only style locks drift toward glossy photoreal CGI. Anchor the look with images:
-1. For each main character, write a still prompt: STYLE full lock + full character lock + a neutral standing pose against the location's light plan + the STRICT line.
-2. For each location, a still with no people.
-3. The user generates them in their image tool and checks them against the look. Re-do until the look is right: the video will never look better than the anchor.
-4. Use the character or location still as the start image of clip 1 of every Flow video (and as a reference/ingredient image if the Flow version offers it).
+## Reference pack (do this before clip 1)
+Text alone drifts: faces, costumes and sets change between Flow videos. `build_prompts.py` writes `refs.md` with one image prompt per character (turnaround sheet: front, three-quarter, side, back, three expressions) and one per location (an empty plate with the scene's light), all in the film's look.
+1. Generate them in your image tool (or Flow's image mode). Regenerate until each matches the look and the character sheet exactly: the video is never more consistent than its references.
+2. For clip 1 of every Flow video, attach the sheets of the characters in that clip and the plate of its location (as ingredients/reference images, or use the plate as the start frame). prompts.md lists them on the `Attach:` line.
+3. Extensions (clips 2 to 4) continue from the previous clip and carry the references on.
+4. Keep the reference images for the whole series: the same character sheet means the same face in every episode.
 
 ## Lessons from the first Flow tests
 - A 508 and a 580 word prompt were both followed shot for shot: length was not the problem.
 - Camera sizes, angles, lenses and the rack focus all landed.
-- The look did not: output was photoreal CGI with film-strip borders. Fixed by the new look lock and the style anchor.
+- The look did not: output was photoreal CGI with film-strip borders. Fixed by the new look lock and the reference pack.
 - The generator added a lightning bolt in a clip whose light plan only mentioned lightning as an option. The builder now strips unused LIGHTNING slots and forbids bolts.
 - "Laugh dies, smile fading" produced a broad grin. Emotion words are now flagged: describe eyes, brow and mouth.
 - "No readable marks" on book spines still produced gilt lettering. Say "smooth blank spines, no lettering or gilding".
@@ -61,10 +61,10 @@ Aim for 500 to 800 words per clip; prompts up to about 850 words played in full 
 4. Never extend from a bad last frame: save a good frame and start a new video from it.
 
 ## Naming and files
-Name clips `clip01.mp4` ... in story order (not generation order). Name voice lines `v01.mp3` ... to match (see voice.md); `fit_voice.py` puts each on its clip's 8 s slot. `review_clips.py` and `assemble.py` read clips in name order.
+Name clips `clip01.mp4` ... in story order (not generation order). Name voice files as voice.md shows (`narrator.mp3`, `keeper.mp3` ..., or `L001_narrator.mp3` ... line by line); `fit_voice.py` places every line at its exact second. `review_clips.py` and `assemble.py` read clips in name order.
 
 ## Audio
-Flow's own sound effects are useful: keep them quiet under the voice (`assemble.py --keep-clip-audio 0.5`). Prompts forbid speech and music from the generator so the voice-over and the music bed stay clean.
+Flow's own sound effects are useful: keep them quiet under the voice (`assemble.py --keep-clip-audio 0.5`). Prompts forbid speech and music from the generator so the voice-over and the music bed stay clean. The one exception is `flow` dialogue mode (see voice-and-dialogue.md), where Flow may speak only the dialogue written in the shots.
 
 ## Credits
 The generation cost grows with every regeneration. Run the linter before generating, review each video's clips as soon as they finish, and fix a video before starting the next.

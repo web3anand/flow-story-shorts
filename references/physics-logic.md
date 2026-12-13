@@ -33,6 +33,7 @@ Mark deliberate impossibilities with `supernatural=yes` in STATE and make the ca
 | Crowds | melted faces | 1 to 3 readable figures, crowds as far silhouettes | "only three figures, rest are distant silhouettes" |
 | Sound logic | thunder with flash, music in the clip | SFX per shot with timing, "no music" | "sound effects only, no music, no voices" |
 | Invented elements | extra hands, bolts, borders, flares, particles, a different window shape | STRICT line, name every visible thing, no vague words | "only the named objects; no hands in frame; tall rectangular windows, not round" |
+| Lip timing | mouth moves when nobody speaks, or a speaker's mouth stays shut | dialogue lines with an `at` second; the builder adds the mouth movement to the right shot | "KEEPER's mouth moves as if speaking from 1.0 to 1.8 s of this shot; everyone else's mouth stays closed" |
 | Seams | extension changes place, light or pose | CONTINUE line states carry-over | "continue the same room, same light, same pose, same prop in the right hand" |
 
 ## 3. Before generating: prompt audit
@@ -62,5 +63,6 @@ The automatic thresholds are starting points (seam jump above 38 on a 0-255 scal
 - **Physical possibility**: a hand-held lantern does not light a mile of sea; a one-man job does not need ten people; a boat does not travel upwind with no sail or engine unless the story says why.
 - **Rules of the strange**: if something supernatural happens, it follows one stated rule for the whole film.
 - **Visual coverage**: every fact in the narration can be shown, including the facts that carry the twist.
+- **Who speaks, and can we see them**: a character who speaks is on screen in a medium or close shot at that second, and is physically able to speak (not gone, not across the sea). The builder errors if the speaking shot does not show them.
 - **Ending**: the last line is earned by something planted earlier.
 Write the fixes into the script, not into the prompts.

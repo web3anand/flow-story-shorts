@@ -1,8 +1,8 @@
 # Flow Story Shorts
 
-**Turn a script or a story idea into a 50–70 second vertical Short made with Google Flow, with an ElevenLabs voice-over that lines up with the picture exactly.**
+**Turn a script or a story idea into a 50–70 second vertical Short made with Google Flow, with narrator and character voices from ElevenLabs, lip-timed dialogue and captions that line up with the picture exactly.**
 
-Flow Story Shorts is a [Claude](https://claude.ai) skill plus a small set of Python tools. You give it a script (or just an idea); it gives you copy-paste-ready Flow prompts, one ElevenLabs voice line per clip, an editor timeline and subtitles. After you generate the clips, it reviews them for physics and continuity mistakes and assembles the final video.
+Flow Story Shorts is a [Claude](https://claude.ai) skill plus a small set of Python tools. You give it a script (or just an idea); it gives you reference images for consistent characters and sets, copy-paste-ready Flow prompts, one ElevenLabs paste per voice, an editor timeline and captions. After you generate the clips, it reviews them for physics and continuity mistakes and assembles the final video.
 
 ---
 
@@ -11,8 +11,10 @@ Flow Story Shorts is a [Claude](https://claude.ai) skill plus a small set of Pyt
 | | |
 |---|---|
 | **Built for Flow's limits** | Four 8 s clips per Flow video (0–8, 8–16, 16–24, 24–32 s), then a new video for the next 32 s |
-| **Exact voice sync** | One voice line per 8 s clip; each line is placed at the start of its own slot, and every clip is cut to exactly 8.00 s |
-| **Consistent characters** | 12-point character sheets, locks copied word for word into every prompt, heights described relative to the set |
+| **Consistent from first clip to last** | A reference pack (character turnaround sheets, empty location plates) attached to every Flow video, plus character locks copied word for word into every prompt |
+| **Exact voice sync** | Every line has an exact second; one ElevenLabs paste per voice is cut back into lines and placed automatically; every clip is cut to exactly 8.00 s |
+| **Narrator and character voices** | `NAME: line` in the script becomes dialogue in that character's own voice, on a shot of that character with the mouth moving at the same seconds |
+| **Synced captions** | Captions timed from the real audio, three words at a time, coloured per speaker |
 | **Cinematic look** | Rough hand-inked caricature style, motivated lighting (key, rim, practicals, bloom), varied camera with whips, snap zooms and orbits |
 | **Strict prompts** | Nothing appears that the prompt does not name: no extra hands, signs, props, effects or on-screen text |
 | **Physics and logic checks** | A prompt linter before generating and a clip reviewer after, with a continuity ledger for props, light and weather |
@@ -22,15 +24,16 @@ Flow Story Shorts is a [Claude](https://claude.ai) skill plus a small set of Pyt
 
 ```
 script or idea
-   │  split_script.py      one narration line per 8 s clip, grouped into Flow videos
+   │  split_script.py      narrator and dialogue lines packed into 8 s clips, grouped into Flow videos
    ▼
-story.json                 look, characters, scenes, light plans, shots per clip
-   │  build_prompts.py     → prompts.md · voice.md · timeline.csv · subs.srt
+story.json                 look, voices, characters, scenes, light plans, shots per clip
+   │  build_prompts.py     → refs.md · prompts.md · voice.md · lines.json · timeline.csv · subs.srt
    │  lint_prompts.py      structure, camera, light, strict rules, physics, logic
    ▼
+image tool   ──►  character sheets and location plates (refs.md)
 Google Flow  ──►  clip01.mp4 … clipNN.mp4
-ElevenLabs   ──►  v01.mp3 … vNN.mp3
-   │  fit_voice.py         every line onto its 8 s slot → voice_synced.wav
+ElevenLabs   ──►  narrator.mp3, keeper.mp3 … (one paste per voice)
+   │  fit_voice.py         every line at its exact second → voice_synced.wav · subs_synced.srt
    │  review_clips.py      contact sheets, seam jumps, frozen frames, checklist
    │  assemble.py          → final.mp4 (1080×1920, 24 fps, subtitles)
    │  fx.py                → punch-ins, whips, rolls, shakes
@@ -56,36 +59,38 @@ pip install -r requirements.txt
 ```
 
 ```bash
-# 1. Split the script into one line per 8 s clip
+# 1. Pack the script's narrator and dialogue lines into 8 s clips
 python3 scripts/split_script.py examples/script.txt -o clips.json
 
-# 2. Build Flow prompts, voice lines, timeline and subtitles from the story file
+# 2. Build reference prompts, Flow prompts, voice text, timeline and captions from the story file
 python3 scripts/build_prompts.py examples/story.json -o out
 python3 scripts/lint_prompts.py out/prompts.md --locks examples/story.json
 
-# 3. Generate the clips in Flow and the lines in ElevenLabs, then
-python3 scripts/fit_voice.py voice/ -o voice_synced.wav
+# 3. Make the references, generate the clips in Flow and the voices in ElevenLabs, then
+python3 scripts/fit_voice.py voice/ --lines out/lines.json -o voice_synced.wav
 python3 scripts/review_clips.py clips/ -o review
-python3 scripts/assemble.py clips/ --voice voice_synced.wav --subs out/subs.srt -o final.mp4
+python3 scripts/assemble.py clips/ --voice voice_synced.wav --subs subs_synced.srt -o final.mp4
 python3 scripts/fx.py final.mp4 -o final_fx.mp4 --punch 19:0.2:1.2 --whip 32:right
 ```
 
-**Editing in your own editor instead?** Place `voice_synced.wav` at 0:00 under `clip01.mp4`, `clip02.mp4` … and import `subs.srt`. `timeline.csv` lists every clip and voice line with its start and end time.
+**Editing in your own editor instead?** Place `voice_synced.wav` at 0:00 under `clip01.mp4`, `clip02.mp4` … and import `subs_synced.srt`. `timeline.csv` lists every clip and voice line with its start and end time.
 
 ## Outputs
 
 | File | Use |
 |---|---|
-| `prompts.md` | One Flow prompt per clip, grouped by Flow video, each in its own code block |
-| `voice.md` | One ElevenLabs line per clip with file name, target length and voice settings |
-| `timeline.csv` | Clip and voice file names with start and end times |
-| `subs.srt` | Estimated captions on the same 8 s grid |
+| `refs.md` | Image prompts for a turnaround sheet per character and an empty plate per location |
+| `prompts.md` | One Flow prompt per clip, grouped by Flow video, with the references to attach and the lines spoken in it |
+| `voice.md` | One ElevenLabs paste per voice (narrator and characters), plus a line-by-line list |
+| `lines.json` | Who says what, at which second; used by `fit_voice.py` |
+| `timeline.csv` | Every clip and voice line with start and end times |
+| `subs.srt` | Estimated captions; `fit_voice.py` writes `subs_synced.srt` from the real audio |
 
 ## Repository layout
 
 ```
 SKILL.md              workflow Claude follows
-references/           craft guides: looks, script, characters, lighting, camera, Flow workflow, physics and logic
+references/           craft guides: looks, script, characters, voice and dialogue, lighting, camera, Flow workflow, physics and logic
 scripts/              split_script, build_prompts, lint_prompts, fit_voice, review_clips, assemble, fx, compare_style
 presets/looks.json    every tested look with notes (rough ink is the default)
 examples/             complete sample "The Keeper's Log" (original fiction) and two test scenes
@@ -95,12 +100,14 @@ examples/             complete sample "The Keeper's Log" (original fiction) and 
 
 - Developed against real Google Flow generations; each rule in the guides comes from an observed failure (photoreal drift, invented hands and signs, measurements drawn on screen, soft faces, scale drift, duplicate props).
 - Prompts up to about 850 words played in full in Flow.
-- End to end on 8 real Flow clips: every cut lands on the 8 s grid within one frame, and each voice line starts 0.15 s into its slot. A 64 s film assembles in about 80 s and post effects take about 40 s on a 2-core machine.
+- End to end on 8 real Flow clips: every cut lands on the 8 s grid within one frame. With one-paste voice files (pauses inside sentences included), all 11 narrator and dialogue lines of the sample landed within 0.05 s of their target second. A 64 s film assembles in about 80 s and post effects take about 40 s on a 2-core machine.
 
 ## Limitations
 
 - Flow's 8 s clip length and 32 s extension limit are product limits that may change; the tools accept `--clip-len` and `--clips-per-video`.
-- `subs.srt` timing is estimated from word count; use your editor's auto-captions for word-exact timing.
+- Caption words are timed by their length inside each real line, not by speech recognition; very uneven delivery can drift by a word.
+- In the default dialogue mode the mouth moves at the right seconds but does not shape the exact words; for a long close-up line use a lip-sync tool on that clip or the `flow` dialogue mode.
+- One-paste voice files need an ElevenLabs model that honours break tags; otherwise use the line-by-line files.
 - Generated video still varies run to run; the reviewer flags problems, and some clips will need a regeneration.
 
 ## License

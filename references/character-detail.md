@@ -40,7 +40,7 @@ Say the muscles and the eyes, not the emotion word:
 | Grief | brow pinched in the middle, eyes glossy, lower lip pressed, slow blink |
 | Forced calm | jaw tight, nostrils flare on a slow breath, smile only on the mouth |
 | Realisation | eyes widen then drop to the object, micro-pause, breath stops |
-Keep mouths closed or breathing. Do not ask for speech or lip-sync (the audio rule is no speech).
+Keep mouths closed or breathing unless the character has a dialogue line; the builder adds the timed mouth movement for that shot (see voice-and-dialogue.md). Give every speaking character a `voices` entry with the same voice in every film.
 
 ## Hands (the usual failure)
 - Give hands one simple job (resting on a rail, holding one prop). No finger-fine tasks (tying, counting, typing).

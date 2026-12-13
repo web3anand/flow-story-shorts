@@ -1,13 +1,19 @@
 # The Keeper's Log (sample, original fiction)
 
-## V1 C1 | 0-8s | NEW VIDEO
-Narration: "Every lighthouse keeper keeps a log. Tomas Hale kept his for nineteen winters."
+Flow: generate clip 1 of each video as a NEW video with the reference images from refs.md attached (as ingredients, or the plate as the start frame), then EXTEND clips 2 to 4 in order. Save the clips as clip01.mp4, clip02.mp4 ... in story order.
+
+# FLOW VIDEO 1  (0-32 s of the film)
+
+## V1 C1 | clip 01 | 0-8 s | NEW VIDEO
+Attach: KEEPER sheet, tower_storm plate, stairs plate
+Voice at 0.15 s  NARRATOR: "Every lighthouse keeper keeps a log. Tomas Hale kept his for nineteen winters."
 STATE: time=night; weather=thunderstorm; key_light=amber practicals camera-left, cold blue rim; lamp=lit; keeper_holds=none; log=not yet seen; supernatural=yes
 CHANGE: none
 Ends on: KEEPER's wet boot on the first iron step
 
 ```
 Vertical 9:16, 24 fps, 8 seconds, multi-shot cinematic sequence, hard cuts between shots.
+NEW VIDEO. Match the attached reference images exactly: faces, costumes, proportions, set and colours.
 
 STYLE: hand-drawn 2D animated film with a rough hand-made finish: scratchy black ink outlines of uneven weight with dry-brush ends, cross-hatching and short ink strokes on skin, hair, cloth folds and shadows, flat colour with gouache brush texture and paper grain on every surface, angular caricature faces with huge noses and small eyes, salmon-pink skin with a hatched red blush, bright saturated colour, shadows blue or purple never black, loosely painted backgrounds, animated on twos; not 3D, not clean vector, not photoreal
 CHARACTERS: KEEPER: lean stooped lighthouse keeper of 58, very long hollow face, huge crooked broken nose, heavy brow with two deep frown lines, salmon-pink skin with a hatched red blush on cheeks and nose tip, grey stubble drawn as short ink strokes, damp swept-back grey hair, small tired eyes; navy wool peacoat missing one button, salt-stained hem, cream roll-neck sweater, black rubber boots, white bandage on his left thumb; tired, wary
@@ -22,11 +28,11 @@ SHOT 4 (6.8 to 8.0s) [ECU | ground level | 24mm]: his wet black boot lands on th
 
 STRICT: show only what is named here. No extra people, hands, animals, objects, signs, text or light sources; each prop exists once. No effects unless a shot or the LIGHT PLAN names them: no flares, light leaks, sparkles, particles, smoke, fog, rays, glows, glitches or overlays. Fast camera moves only where a shot names them. Real-world physics.
 AUDIO: sound effects only, exactly as listed in each shot. No speech, no narration, no singing, no music.
-NEGATIVE: no text, letters, numbers, measurements, labels, logos or watermarks; no film border or sprocket holes; not photoreal; no extra fingers or limbs, no morphing faces, no flicker, no change of costume, props or light direction between shots; no lightning bolts or lightning flashes in this clip.
+NEGATIVE: no text, letters, numbers, measurements, labels, logos, subtitles or watermarks; no film border or sprocket holes; not photoreal; no extra fingers or limbs, no morphing faces, no flicker, no change of costume, props or light direction between shots; no lightning bolts or lightning flashes in this clip.
 ```
 
-## V1 C2 | 8-16s | EXTEND
-Narration: "On the night of the great storm, he climbed the stairs to light the lamp. The log was already open."
+## V1 C2 | clip 02 | 8-16 s | EXTEND
+Voice at 0.15 s  NARRATOR: "On the night of the great storm, he climbed the stairs to light the lamp. The log was already open."
 STATE: time=night; weather=thunderstorm; key_light=amber practicals camera-left, cold blue rim; lamp=lit; keeper_holds=none; log=open on the desk, ink wet; supernatural=yes
 CHANGE: log: first seen, open on the desk with wet ink
 Ends on: KEEPER's bandaged left hand stopped just above the open logbook
@@ -49,11 +55,11 @@ SHOT 5 (6.6 to 8.0s) [MS | eye level | 35mm]: KEEPER's bandaged left hand stops 
 
 STRICT: show only what is named here. No extra people, hands, animals, objects, signs, text or light sources; each prop exists once. No effects unless a shot or the LIGHT PLAN names them: no flares, light leaks, sparkles, particles, smoke, fog, rays, glows, glitches or overlays. Fast camera moves only where a shot names them. Real-world physics.
 AUDIO: sound effects only, exactly as listed in each shot. No speech, no narration, no singing, no music.
-NEGATIVE: no text, letters, numbers, measurements, labels, logos or watermarks; no film border or sprocket holes; not photoreal; no extra fingers or limbs, no morphing faces, no flicker, no change of costume, props or light direction between shots; no lightning bolts or lightning flashes in this clip.
+NEGATIVE: no text, letters, numbers, measurements, labels, logos, subtitles or watermarks; no film border or sprocket holes; not photoreal; no extra fingers or limbs, no morphing faces, no flicker, no change of costume, props or light direction between shots; no lightning bolts or lightning flashes in this clip.
 ```
 
-## V1 C3 | 16-24s | EXTEND
-Narration: "His handwriting. His ink, still wet. Tonight's entry read: the light will fail at midnight. Do not go outside."
+## V1 C3 | clip 03 | 16-24 s | EXTEND
+Voice at 0.15 s  NARRATOR: "His handwriting. His ink, still wet. Tonight's entry read: the light will fail at midnight."
 STATE: time=night; weather=thunderstorm; key_light=amber practicals camera-left, cold blue rim; lamp=lit; keeper_holds=none; log=open on the desk, ink wet; supernatural=yes
 CHANGE: none
 Ends on: KEEPER's face, jaw clenched, staring at the page
@@ -76,11 +82,11 @@ SHOT 5 (6.4 to 8.0s) [CU | three-quarter | 50mm]: KEEPER's face turns slowly bac
 
 STRICT: show only what is named here. No extra people, hands, animals, objects, signs, text or light sources; each prop exists once. No effects unless a shot or the LIGHT PLAN names them: no flares, light leaks, sparkles, particles, smoke, fog, rays, glows, glitches or overlays. Fast camera moves only where a shot names them. Real-world physics.
 AUDIO: sound effects only, exactly as listed in each shot. No speech, no narration, no singing, no music.
-NEGATIVE: no text, letters, numbers, measurements, labels, logos or watermarks; no film border or sprocket holes; not photoreal; no extra fingers or limbs, no morphing faces, no flicker, no change of costume, props or light direction between shots; no lightning bolts or lightning flashes in this clip.
+NEGATIVE: no text, letters, numbers, measurements, labels, logos, subtitles or watermarks; no film border or sprocket holes; not photoreal; no extra fingers or limbs, no morphing faces, no flicker, no change of costume, props or light direction between shots; no lightning bolts or lightning flashes in this clip.
 ```
 
-## V1 C4 | 24-32s | EXTEND
-Narration: "He checked the clock. Eleven forty. He laughed. Then lightning struck the tower."
+## V1 C4 | clip 04 | 24-32 s | EXTEND
+Voice at 0.15 s  NARRATOR: "Do not go outside. He checked the clock. Eleven forty. He laughed. Then lightning struck the tower."
 STATE: time=night; weather=thunderstorm; key_light=amber practicals camera-left, cold blue rim; lamp=lit; keeper_holds=none; log=open on the desk, ink wet; supernatural=yes
 CHANGE: none
 Ends on: KEEPER as a black silhouette against the flashing windows
@@ -102,18 +108,23 @@ SHOT 4 (6.0 to 8.0s) [MS | eye level | 35mm]: inside the lamp room KEEPER is lit
 
 STRICT: show only what is named here. No extra people, hands, animals, objects, signs, text or light sources; each prop exists once. No effects unless a shot or the LIGHT PLAN names them: no flares, light leaks, sparkles, particles, smoke, fog, rays, glows, glitches or overlays. Fast camera moves only where a shot names them. Real-world physics.
 AUDIO: sound effects only, exactly as listed in each shot. No speech, no narration, no singing, no music.
-NEGATIVE: no text, letters, numbers, measurements, labels, logos or watermarks; no film border or sprocket holes; not photoreal; no extra fingers or limbs, no morphing faces, no flicker, no change of costume, props or light direction between shots.
+NEGATIVE: no text, letters, numbers, measurements, labels, logos, subtitles or watermarks; no film border or sprocket holes; not photoreal; no extra fingers or limbs, no morphing faces, no flicker, no change of costume, props or light direction between shots.
 ```
 
-## V2 C1 | 0-8s | NEW VIDEO
-Narration: "For one white second he saw the sea below, and a small boat with no one aboard. Its lantern was lit."
+---
+
+# FLOW VIDEO 2  (32-64 s of the film)
+
+## V2 C1 | clip 05 | 0-8 s | NEW VIDEO
+Attach: KEEPER sheet, sea_night plate, lamp_room plate
+Voice at 0.15 s  NARRATOR: "For one white second he saw the sea below, and a small boat with no one aboard. Its lantern was lit."
 STATE: time=night; weather=thunderstorm; key_light=amber practicals camera-left, cold blue rim; lamp=lit; keeper_holds=none; log=open on the desk, ink wet; supernatural=yes
 CHANGE: none
 Ends on: KEEPER's eyes wide in the warm lamp light
 
 ```
 Vertical 9:16, 24 fps, 8 seconds, multi-shot cinematic sequence, hard cuts between shots.
-NEW VIDEO. Start frame: the black storm sea far below the tower, lit by lightning, seen through rain-streaked lamp room glass. Same story world as before; everything below is the full lock.
+NEW VIDEO. Start frame: the black storm sea far below the tower, lit by lightning, seen through rain-streaked lamp room glass. Same story world, characters and look as the reference images.
 
 STYLE: hand-drawn 2D animated film with a rough hand-made finish: scratchy black ink outlines of uneven weight with dry-brush ends, cross-hatching and short ink strokes on skin, hair, cloth folds and shadows, flat colour with gouache brush texture and paper grain on every surface, angular caricature faces with huge noses and small eyes, salmon-pink skin with a hatched red blush, bright saturated colour, shadows blue or purple never black, loosely painted backgrounds, animated on twos; not 3D, not clean vector, not photoreal
 CHARACTERS: KEEPER: lean stooped lighthouse keeper of 58, very long hollow face, huge crooked broken nose, heavy brow with two deep frown lines, salmon-pink skin with a hatched red blush on cheeks and nose tip, grey stubble drawn as short ink strokes, damp swept-back grey hair, small tired eyes; navy wool peacoat missing one button, salt-stained hem, cream roll-neck sweater, black rubber boots, white bandage on his left thumb; tired, wary
@@ -128,14 +139,15 @@ SHOT 4 (5.8 to 8.0s) [CU | low angle | 50mm]: KEEPER's small eyes widen and his 
 
 STRICT: show only what is named here. No extra people, hands, animals, objects, signs, text or light sources; each prop exists once. No effects unless a shot or the LIGHT PLAN names them: no flares, light leaks, sparkles, particles, smoke, fog, rays, glows, glitches or overlays. Fast camera moves only where a shot names them. Real-world physics.
 AUDIO: sound effects only, exactly as listed in each shot. No speech, no narration, no singing, no music.
-NEGATIVE: no text, letters, numbers, measurements, labels, logos or watermarks; no film border or sprocket holes; not photoreal; no extra fingers or limbs, no morphing faces, no flicker, no change of costume, props or light direction between shots.
+NEGATIVE: no text, letters, numbers, measurements, labels, logos, subtitles or watermarks; no film border or sprocket holes; not photoreal; no extra fingers or limbs, no morphing faces, no flicker, no change of costume, props or light direction between shots.
 ```
 
-## V2 C2 | 8-16s | EXTEND
-Narration: "Then the lamp died. In the dark, he heard knocking from the stairs below. Three slow knocks."
+## V2 C2 | clip 06 | 8-16 s | EXTEND
+Voice at 0.15 s  NARRATOR: "Then the lamp died. In the dark, he heard knocking from the stairs below."
+Voice at 5.60 s  KEEPER: "Who's there?"
 STATE: time=night; weather=thunderstorm; key_light=cold blue storm light camera-right, no warm light; lamp=dead; keeper_holds=none; log=open on the desk, ink wet; supernatural=yes
 CHANGE: lamp: lit -> dead after the power cut; key_light: amber gone, only cold blue
-Ends on: the iron ring handle on the floor hatch shivering
+Ends on: KEEPER leaning toward the hatch, eyes wide
 
 ```
 Vertical 9:16, 24 fps, 8 seconds, multi-shot cinematic sequence, hard cuts between shots.
@@ -147,26 +159,26 @@ PROPORTIONS (never drawn as text or marks): KEEPER is tall and stooped, his head
 SCENE: the same lamp room after a power cut: the great lens dead and dark, rain on the windows, a square floor hatch with an iron ring handle leading down to the stairs. Palette: deep cobalt blue, cold white, one tiny orange flame.
 LIGHT PLAN: KEY: cold blue storm light through the windows camera-right, shadows deep blue not black. RIM: glowing blue window edge on shoulders and hair. PRACTICAL: when struck, a tiny warm orange match flame held low, lighting the face from below with a soft bloom. Match smoke rises straight up.
 
-SHOT 1 (0.0 to 1.6s) [MS | low angle | 24mm]: the great lens goes dark in one second, its gold glow collapsing to black. MOVE: static. LIGHT: all warm light drains away, only cold blue window light remains. SFX: an electric pop, the lens motor winds down to silence.
-SHOT 2 (1.6 to 3.0s) [CU | eye level | 50mm]: KEEPER's face in cold blue half-light, eyes wide, breath held. MOVE: slow push in. LIGHT: cold blue from the windows camera-right. SFX: rain, his held breath.
-SHOT 3 (3.0 to 5.2s) [OTS | over the shoulder | 35mm]: over KEEPER's shoulder, the square floor hatch with its iron ring handle. MOVE: slow creep toward the hatch. LIGHT: blue window light outlines the hatch edge. SFX: a first slow knock from below.
-SHOT 4 (5.2 to 6.6s) [ECU | eye level | 100mm]: the iron ring handle on the hatch shivers with a knock from below, a little dust jumps off it. MOVE: static. LIGHT: a cold glint on the iron. SFX: a second slow knock.
-SHOT 5 (6.6 to 8.0s) [WS | ground level | 24mm]: KEEPER's black boots frozen on the floor, the hatch in the foreground. MOVE: slow push in. LIGHT: cold blue from camera-right. SFX: a third slow knock.
+SHOT 1 (0.0 to 1.6s) [MS | low angle | 24mm]: the great lens goes dark in one second, its gold glow collapsing. MOVE: static. LIGHT: all warm light drains away, only cold blue window light remains. SFX: an electric pop, the lens motor winds down to silence.
+SHOT 2 (1.6 to 2.8s) [CU | eye level | 50mm]: KEEPER's face in cold blue half-light, eyes wide, breath held. MOVE: slow push in. LIGHT: cold blue from the windows camera-right. SFX: rain, his held breath.
+SHOT 3 (2.8 to 4.6s) [OTS | over the shoulder | 35mm]: over KEEPER's shoulder, the square floor hatch with its iron ring handle. MOVE: slow creep toward the hatch. LIGHT: blue window light outlines the hatch edge. SFX: a first slow knock from below.
+SHOT 4 (4.6 to 5.4s) [ECU | eye level | 100mm]: the iron ring handle on the hatch shivers with a knock from below, a little dust jumps off it. MOVE: static. LIGHT: a cold glint on the iron. SFX: a second slow knock.
+SHOT 5 (5.4 to 8.0s) [CU | three-quarter | 50mm]: KEEPER leans toward the hatch, brows pulled up and together, eyes wide; KEEPER's mouth moves as if speaking a short line from 0.2 to 0.9 s of this shot, lips and jaw clearly moving, no sound. MOVE: slow push in. LIGHT: cold blue window rim on his cheek. SFX: rain, a third slow knock at the end.
 
 STRICT: show only what is named here. No extra people, hands, animals, objects, signs, text or light sources; each prop exists once. No effects unless a shot or the LIGHT PLAN names them: no flares, light leaks, sparkles, particles, smoke, fog, rays, glows, glitches or overlays. Fast camera moves only where a shot names them. Real-world physics.
 AUDIO: sound effects only, exactly as listed in each shot. No speech, no narration, no singing, no music.
-NEGATIVE: no text, letters, numbers, measurements, labels, logos or watermarks; no film border or sprocket holes; not photoreal; no extra fingers or limbs, no morphing faces, no flicker, no change of costume, props or light direction between shots; no lightning bolts or lightning flashes in this clip.
+NEGATIVE: no text, letters, numbers, measurements, labels, logos, subtitles or watermarks; no film border or sprocket holes; not photoreal; no extra fingers or limbs, no morphing faces, no flicker, no change of costume, props or light direction between shots; no lightning bolts or lightning flashes in this clip.
 ```
 
-## V2 C3 | 16-24s | EXTEND
-Narration: "He remembered the line he had skipped. If you hear knocking, it is not me."
+## V2 C3 | clip 07 | 16-24 s | EXTEND
+Voice at 0.15 s  NARRATOR: "He remembered the line he had skipped. If you hear knocking, it is not me."
 STATE: time=night; weather=thunderstorm; key_light=tiny match flame held low; lamp=dead; keeper_holds=match (right hand); log=open on the desk, ink wet; supernatural=yes
 CHANGE: keeper_holds: none -> match; key_light: the match flame replaces the cold blue
 Ends on: KEEPER's face lit from below by the match, mouth closing
 
 ```
 Vertical 9:16, 24 fps, 8 seconds, multi-shot cinematic sequence, hard cuts between shots.
-CONTINUE directly from the last frame of the previous clip: KEEPER's frozen boots by the floor hatch in cold blue light. Same characters, same look, same light direction.
+CONTINUE directly from the last frame of the previous clip: KEEPER leaning toward the floor hatch in cold blue light, eyes wide. Same characters, same look, same light direction.
 
 STYLE: rough hand-inked 2D: scratchy uneven outlines, cross-hatching on skin and cloth, gouache brush texture and paper grain, angular caricature faces, bright saturated colour, coloured shadows; not clean vector, not 3D
 CHARACTERS: KEEPER: lean stooped man of 58, very long face, huge crooked nose, grey stubble, damp swept-back grey hair, navy peacoat missing one button, cream roll-neck, bandaged left thumb
@@ -174,18 +186,21 @@ PROPORTIONS (never drawn as text or marks): KEEPER is tall and stooped, his head
 SCENE: the same lamp room after a power cut: the great lens dead and dark, rain on the windows, a square floor hatch with an iron ring handle leading down to the stairs. Palette: deep cobalt blue, cold white, one tiny orange flame.
 LIGHT PLAN: KEY: cold blue storm light through the windows camera-right, shadows deep blue not black. RIM: glowing blue window edge on shoulders and hair. PRACTICAL: when struck, a tiny warm orange match flame held low, lighting the face from below with a soft bloom. Match smoke rises straight up.
 
-SHOT 1 (0.0 to 2.4s) [MS | three-quarter | 35mm]: KEEPER strikes a match with his right hand, his left hand holding the matchbox, and turns to the logbook of illegible scrawl. MOVE: slow handheld follow. LIGHT: the match flame lights his face from below, shadows thrown up the wall. SFX: match scrape, the flame catches.
-SHOT 2 (2.4 to 4.0s) [CU | top down | 50mm]: his bandaged left thumb flips the logbook back one page of illegible scrawl, the match in his right hand. MOVE: static. LIGHT: the match flame wavers over the paper. SFX: pages turning.
-SHOT 3 (4.0 to 5.8s) [ECU | top down | 85mm]: the second line of illegible scrawl, glossy and wet. MOVE: slow push in. LIGHT: flickering orange light on the ink. SFX: the flame crackles.
-SHOT 4 (5.8 to 8.0s) [CU | low angle | 50mm]: KEEPER's face above the match flame, lips pressed tight, eyes glassy. MOVE: fast snap zoom in, then hold. LIGHT: the flame below his chin throws shadows upward. SFX: a fourth slow knock.
+SHOT 1 (0.0 to 1.4s) [OTS | over the shoulder | 35mm]: over KEEPER's shoulder, the closed hatch stays still and silent. MOVE: static. LIGHT: cold blue light on the hatch edge. SFX: only the rain.
+SHOT 2 (1.4 to 3.4s) [MS | three-quarter | 35mm]: KEEPER strikes a match with his right hand, his left hand holding the matchbox, and turns to the logbook of illegible scrawl. MOVE: slow handheld follow. LIGHT: the match flame lights his face from below, shadows thrown up the wall. SFX: match scrape, the flame catches.
+SHOT 3 (3.4 to 4.8s) [CU | top down | 50mm]: his bandaged left thumb flips the logbook back one page of illegible scrawl, the match in his right hand. MOVE: static. LIGHT: the match flame wavers over the paper. SFX: pages turning.
+SHOT 4 (4.8 to 6.2s) [ECU | top down | 85mm]: the second line of illegible scrawl, glossy and wet. MOVE: slow push in. LIGHT: flickering orange light on the ink. SFX: the flame crackles.
+SHOT 5 (6.2 to 8.0s) [CU | low angle | 50mm]: KEEPER's face above the match flame, lips pressed tight, eyes glassy. MOVE: fast snap zoom in, then hold. LIGHT: the flame below his chin throws shadows upward. SFX: a third slow knock.
 
 STRICT: show only what is named here. No extra people, hands, animals, objects, signs, text or light sources; each prop exists once. No effects unless a shot or the LIGHT PLAN names them: no flares, light leaks, sparkles, particles, smoke, fog, rays, glows, glitches or overlays. Fast camera moves only where a shot names them. Real-world physics.
 AUDIO: sound effects only, exactly as listed in each shot. No speech, no narration, no singing, no music.
-NEGATIVE: no text, letters, numbers, measurements, labels, logos or watermarks; no film border or sprocket holes; not photoreal; no extra fingers or limbs, no morphing faces, no flicker, no change of costume, props or light direction between shots; no lightning bolts or lightning flashes in this clip.
+NEGATIVE: no text, letters, numbers, measurements, labels, logos, subtitles or watermarks; no film border or sprocket holes; not photoreal; no extra fingers or limbs, no morphing faces, no flicker, no change of costume, props or light direction between shots; no lightning bolts or lightning flashes in this clip.
 ```
 
-## V2 C4 | 24-32s | EXTEND
-Narration: "At dawn the crew found the room empty. One new line, in fresh wet ink: thank you for opening the door."
+## V2 C4 | clip 08 | 24-32 s | EXTEND
+Voice at 0.15 s  NARRATOR: "At dawn, the room was empty."
+Voice at 3.40 s  CAPTAIN: "Hale?"
+Voice at 4.10 s  NARRATOR: "One new line: thank you for opening the door."
 STATE: time=dawn; weather=calm after the storm; key_light=soft dawn light camera-left; lamp=dead; keeper_holds=none; log=open on the desk, ink wet; supernatural=yes
 CHANGE: time: night -> dawn; weather: thunderstorm -> calm after the storm; key_light: match -> dawn light; keeper_holds: the match burned out and KEEPER is gone
 Ends on: the empty lamp room held still, the open hatch black in the floor
@@ -202,11 +217,11 @@ LIGHT PLAN: (lamp_room_dark) KEY: cold blue storm light through the windows came
 
 SHOT 1 (0.0 to 1.2s) [ECU | eye level | 100mm]: the match flame shrinks and goes out, a thin curl of smoke rising straight up. MOVE: static. LIGHT: the flame dies, the match head glows red for a moment, then black. SFX: a soft hiss.
 SHOT 2 (1.2 to 3.2s) [EWS | high angle | 24mm]: calm grey-pink sea around the lighthouse at dawn, a small white rescue boat crossing right to left. MOVE: slow crane up. LIGHT: soft pink dawn light, mist lifting off the sea. SFX: gulls, gentle surf, a small engine.
-SHOT 3 (3.2 to 5.0s) [MS | eye level | 35mm]: CAPTAIN climbs up through the floor hatch into the lamp room and stops, her right hand on the hatch edge and her left hand on the rope at her shoulder. MOVE: slow dolly back. LIGHT: dawn light from camera-left, glowing pink edge on the yellow oilskin. SFX: heavy boots on iron, her breath.
+SHOT 3 (3.2 to 5.0s) [MS | eye level | 35mm]: CAPTAIN climbs up through the floor hatch into the lamp room and stops, looking around the empty room, her right hand on the hatch edge and her left hand on the rope at her shoulder; CAPTAIN's mouth moves as if speaking a short line from 0.2 to 0.5 s of this shot, lips and jaw clearly moving, no sound. MOVE: slow dolly back. LIGHT: dawn light from camera-left, glowing pink edge on the yellow oilskin. SFX: heavy boots on iron, her breath.
 SHOT 4 (5.0 to 6.4s) [ECU | top down | 100mm]: a fresh line of dark illegible scrawl at the bottom of the open page, wet and glossy. MOVE: slow push in. LIGHT: soft dawn light glints on the wet ink. SFX: a faint drip.
 SHOT 5 (6.4 to 8.0s) [WS | high angle | 28mm]: the empty lamp room held in stillness: dead lens, open logbook with illegible scrawl, tilted empty chair, the open floor hatch black. MOVE: very slow pull back. LIGHT: soft dawn light, the hatch the darkest shape in the frame. SFX: a single gull, then silence.
 
 STRICT: show only what is named here. No extra people, hands, animals, objects, signs, text or light sources; each prop exists once. No effects unless a shot or the LIGHT PLAN names them: no flares, light leaks, sparkles, particles, smoke, fog, rays, glows, glitches or overlays. Fast camera moves only where a shot names them. Real-world physics.
 AUDIO: sound effects only, exactly as listed in each shot. No speech, no narration, no singing, no music.
-NEGATIVE: no text, letters, numbers, measurements, labels, logos or watermarks; no film border or sprocket holes; not photoreal; no extra fingers or limbs, no morphing faces, no flicker, no change of costume, props or light direction between shots; no lightning bolts or lightning flashes in this clip.
+NEGATIVE: no text, letters, numbers, measurements, labels, logos, subtitles or watermarks; no film border or sprocket holes; not photoreal; no extra fingers or limbs, no morphing faces, no flicker, no change of costume, props or light direction between shots; no lightning bolts or lightning flashes in this clip.
 ```

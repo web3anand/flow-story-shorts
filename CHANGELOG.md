@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0 (2026-12-13)
+
+- **Character dialogue**: `NAME: line` in the script becomes a line in that character's own voice. The builder checks the speaker is on screen in a medium or close shot and writes the mouth movement into that shot at the same seconds. Two modes: ElevenLabs voices (default) or Flow-spoken lines.
+- **One paste per voice**: voice.md has one ElevenLabs block per voice with break tags; `fit_voice.py` cuts each file back into its lines and places every line at its exact second. Line-by-line files still work and can be mixed.
+- **Synced captions**: `subs_synced.srt` timed from the real audio, three words at a time, coloured per speaker.
+- **Reference pack**: `refs.md` with a turnaround sheet per character and an empty plate per location, attached to clip 1 of every Flow video for consistency from start to end.
+- **Better timing estimates**: punctuation pauses are counted, so choppy lines no longer overflow their clip.
+- Guides brought in line with each other; new `references/voice-and-dialogue.md`.
+
 ## 1.0.0 (2026-12-13)
 
 First public release.

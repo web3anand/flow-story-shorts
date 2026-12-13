@@ -52,7 +52,7 @@ Slow moves look cinematic and generate cleanly. Fast moves smear faces: reserve 
 ## Rhythm in an 8 s clip
 - 4 to 6 shots, hard cuts. Lengths vary between 0.5 and 3.2 s, average 1.3 to 2.0 s.
 - A long shot (2.5 to 3.5 s) is a breath, a short shot (0.5 to 1.0 s) is a hit. Alternate.
-- Cut where the clip's narration line changes idea (each clip has its own line). The picture changes when the idea changes.
+- Cut where the voice changes idea or speaker. A dialogue line plays over a medium or close shot of its speaker (MS, MCU, CU or OTS); a one-word line needs a shot of at least a second around it.
 - Last clip of the film: finish on a held wide or static image (3 to 4 s) that can be trimmed.
 
 ## Coverage patterns

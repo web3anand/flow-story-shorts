@@ -4,7 +4,7 @@
   lint_prompts.py prompts.md [--locks story.json] [--clip-len 8]
 
 Reads the format that build_prompts.py writes:
-  ## V1 C2 | 8-16s | EXTEND
+  ## V1 C2 | clip 02 | 8-16 s | EXTEND
   STATE: key=value; ...
   CHANGE: ...
   ```  prompt  ```
@@ -18,7 +18,7 @@ import json
 import re
 import sys
 
-HEAD = re.compile(r"^## V(\d+) C(\d+) \| ([\d.]+)-([\d.]+)s \| (NEW VIDEO|EXTEND)", re.M)
+HEAD = re.compile(r"^## V(\d+) C(\d+) \|(?: clip \d+ \|)? ([\d.]+)-([\d.]+) ?s \| (NEW VIDEO|EXTEND)", re.M)
 SHOT = re.compile(r"^SHOT (\d+) \(([\d.]+) to ([\d.]+)s\)\s*(?:\[(.*?)\])?:(.*)$", re.M)
 
 ANGLES = ["low angle", "high angle", "eye level", "dutch", "over the shoulder", "pov", "worm's eye",
@@ -100,8 +100,8 @@ def lint_clip(c, clip_len, locks, findings):
         add("ERROR", f"number with a unit in the prompt ('{m.group(0)}'). Flow draws measurements on screen. Use words: 'a head shorter than the door', 'warm candle-coloured light'")
     if "no text" not in low:
         add("ERROR", "NEGATIVE must forbid text/letters")
-    if "no speech" not in low or "no music" not in low:
-        add("ERROR", "AUDIO must say no speech and no music (voice-over and music are added later)")
+    if "no music" not in low or not ("no speech" in low or "only the dialogue written" in low):
+        add("ERROR", "AUDIO must forbid music and any speech except dialogue written in the shots (voice-over and music are added later)")
     if c["mode"] == "EXTEND" and "continue directly" not in low:
         add("ERROR", "extend clip must begin with a CONTINUE line")
     if c["mode"] == "NEW VIDEO" and c["video"] > 1 and "start frame" not in low:
@@ -174,8 +174,8 @@ def lint_clip(c, clip_len, locks, findings):
             add("WARN", f"shot {n} has no LIGHT cue (what the light does in this shot)")
     if abs(prev_end - clip_len) > 0.011:
         add("ERROR", f"shots end at {prev_end}s, clip is {clip_len:g}s")
-    if not 4 <= len(shots) <= 8:
-        add("WARN", f"{len(shots)} shots in one clip (4 to 7 is the usual range)")
+    if not 4 <= len(shots) <= 6:
+        add("WARN", f"{len(shots)} shots in one clip (4 to 6 is the rule; fewer only for a held orbit or reveal)")
 
     # camera variety
     valid = [f for f in framings if f]

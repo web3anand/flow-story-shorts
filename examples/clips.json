@@ -3,32 +3,84 @@
     {
       "clips": [
         {
-          "narration": "Every lighthouse keeper keeps a log. Tomas Hale kept his for nineteen winters."
+          "lines": [
+            {
+              "speaker": "NARRATOR",
+              "text": "Every lighthouse keeper keeps a log. Tomas Hale kept his for nineteen winters."
+            }
+          ]
         },
         {
-          "narration": "On the night of the great storm, he climbed the stairs to light the lamp. The log was already open."
+          "lines": [
+            {
+              "speaker": "NARRATOR",
+              "text": "On the night of the great storm, he climbed the stairs to light the lamp. The log was already open."
+            }
+          ]
         },
         {
-          "narration": "His handwriting. His ink, still wet. Tonight's entry read: the light will fail at midnight. Do not go outside."
+          "lines": [
+            {
+              "speaker": "NARRATOR",
+              "text": "His handwriting. His ink, still wet. Tonight's entry read: the light will fail at midnight."
+            }
+          ]
         },
         {
-          "narration": "He checked the clock. Eleven forty. He laughed. Then lightning struck the tower."
+          "lines": [
+            {
+              "speaker": "NARRATOR",
+              "text": "Do not go outside. He checked the clock. Eleven forty. He laughed. Then lightning struck the tower."
+            }
+          ]
         }
       ]
     },
     {
       "clips": [
         {
-          "narration": "For one white second he saw the sea below, and a small boat with no one aboard. Its lantern was lit."
+          "lines": [
+            {
+              "speaker": "NARRATOR",
+              "text": "For one white second he saw the sea below, and a small boat with no one aboard. Its lantern was lit."
+            }
+          ]
         },
         {
-          "narration": "Then the lamp died. In the dark, he heard knocking from the stairs below. Three slow knocks."
+          "lines": [
+            {
+              "speaker": "NARRATOR",
+              "text": "Then the lamp died. In the dark, he heard knocking from the stairs below."
+            },
+            {
+              "speaker": "KEEPER",
+              "text": "Who's there?"
+            }
+          ]
         },
         {
-          "narration": "He remembered the line he had skipped. If you hear knocking, it is not me."
+          "lines": [
+            {
+              "speaker": "NARRATOR",
+              "text": "He remembered the line he had skipped. If you hear knocking, it is not me."
+            }
+          ]
         },
         {
-          "narration": "At dawn the crew found the room empty. One new line, in fresh wet ink: thank you for opening the door."
+          "lines": [
+            {
+              "speaker": "NARRATOR",
+              "text": "At dawn, the room was empty."
+            },
+            {
+              "speaker": "CAPTAIN",
+              "text": "Hale?"
+            },
+            {
+              "speaker": "NARRATOR",
+              "text": "One new line: thank you for opening the door."
+            }
+          ]
         }
       ]
     }
