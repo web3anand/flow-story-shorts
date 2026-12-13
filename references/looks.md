@@ -4,7 +4,15 @@ Pick one look per film and never mix. Each has a FULL lock (first clip of every 
 
 Every look must say how lines, surfaces, colour and exposure are drawn. Never name a studio, film, show, game or artist. Do not use film-stock words (35mm, frame grab, scratches): Flow draws the film strip.
 
-## E. Rough hand-inked caricature with cinematic light (DEFAULT)  (`v4-rough-ink`)
+## F. Painted cinematic 2D (DEFAULT since v5)  (`v5-painted-cinematic`)
+Painted cinematic 2D: clean thin ink lines, rounded characters with soft painted volume, richly painted deep environments, golden-hour cinematic light, camera always moving. Built from measurements of a strong reference Short (low ink density, soft volume shading, 96% of frames in camera motion, about 3 s shots).
+
+- full: hand-drawn 2D animated feature film, cinematic and polished: clean thin confident ink outlines; characters with rounded appealing forms and real volume, painted in two to three soft tones with warm light and cool shadow on skin and cloth, rosy cheeks, expressive eyes with bright catchlights; richly painted, highly detailed environments with real depth, atmospheric perspective and soft haze in the distance; cinematic lighting with a strong warm key, cool coloured shadows, glowing rim light and gentle bloom on bright areas; shallow depth of field with soft foreground and background blur; high-key and saturated, never murky; not 3D render, not photoreal, not anime, not flat vector
+- short: polished hand-drawn 2D feature film: clean thin ink lines, rounded characters with soft painted volume, warm key and cool shadows, rim light, richly painted deep backgrounds with haze, shallow depth of field; not 3D, not photoreal
+
+Characters in this look: rounded, appealing shapes with clear volume (heads, cheeks, hands), soft two- to three-tone shading, expressive eyes with catchlights, readable silhouettes; keep the caricature to one or two features, not the whole face. Light plans name the cinematic effects they want (light shafts through trees or windows, dust in sunbeams, bloom on bright sky, haze layers), so the STRICT line allows them.
+
+## E. Rough hand-inked caricature with cinematic light (v4)  (`v4-rough-ink`)
 Rough hand-inked caricature with bright cinematic light. Closest measured match to the reference (brightness, flat shading, camera energy with fx.py).
 
 - full: hand-drawn 2D animated film with a rough hand-made finish: scratchy black ink outlines of uneven weight with dry-brush ends, cross-hatching and short ink strokes on skin, hair, cloth folds and shadows, flat colour with gouache brush texture and paper grain on every surface, angular caricature faces with huge noses and small eyes, salmon-pink skin with a hatched red blush, bright saturated colour, shadows blue or purple never black, loosely painted backgrounds, animated on twos; not 3D, not clean vector, not photoreal

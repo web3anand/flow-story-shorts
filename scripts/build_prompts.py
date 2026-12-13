@@ -4,6 +4,7 @@
   build_prompts.py story.json -o out/
 
 Writes into the output folder:
+  shotlist.md    everything to paste, in order: references, then image + clip, image + clip ..., then voices
   refs.md        reference images to make first: a turnaround sheet per character, a cast lineup,
                  a sheet per prop and an empty plate per location, in the film's look
   keyframes.md   (keyframe mode) one Nano Banana Pro prompt per start/end frame: K00, K01 ...
@@ -448,6 +449,58 @@ def write_keyframes(spec, out, keyframes):
     open(os.path.join(out, "keyframes.md"), "w").write("\n".join(k))
 
 
+def md_blocks(path):
+    """(heading, notes, code) for every '## heading' section with a code block in a generated file."""
+    if not os.path.exists(path):
+        return []
+    items = []
+    for sec in re.split(r"(?m)^## ", open(path).read())[1:]:
+        head, _, body = sec.partition("\n")
+        code = re.search(r"```\n(.*?)```", body, re.S)
+        if code:
+            notes = [x for x in body[:code.start()].splitlines() if x.strip()]
+            items.append((head.strip(), notes, code.group(1).strip()))
+    return items
+
+
+def write_shotlist(spec, out, gen):
+    """Everything to paste, in order: references once, then image + clip, image + clip ..., then voices."""
+    title = spec.get("title", "")
+    refs = md_blocks(os.path.join(out, "refs.md"))
+    keys = {h.split()[0]: (h, n, c) for h, n, c in md_blocks(os.path.join(out, "keyframes.md"))}
+    clips = md_blocks(os.path.join(out, "prompts.md"))
+    voices = md_blocks(os.path.join(out, "voice.md"))
+    o = [f"# {title}", ""]
+    o += ["## References (make once, in your image tool)", ""]
+    for i, (h, _, c) in enumerate(refs, 1):
+        o += [f"**R{i} · {h}**", "```", c, "```", ""]
+    for i, (h, notes, c) in enumerate(clips, 1):
+        m = re.search(r"\| clip (\d+) \| ([\d.]+-[\d.]+ s)", h)
+        num, span = (m.group(1), m.group(2)) if m else (f"{i:02d}", "")
+        o += [f"## Clip {num} · {span}", ""]
+        if gen == "keyframes":
+            ks, ke = f"K{i - 1:02d}", f"K{i:02d}"
+            for k in ([ks] if i == 1 else []) + [ke]:
+                if k in keys:
+                    kh, kn, kc = keys[k]
+                    att = next((x[len("Attach: "):] for x in kn if x.startswith("Attach: ")), "")
+                    o += [f"**Image {k}** · Nano Banana Pro · attach: {att}", "```", kc, "```", ""]
+            o += [f"**Clip {num}** · Flow, Frames to Video · start {ks} · end {ke}", "```", c, "```", ""]
+        else:
+            att = next((x for x in notes if x.startswith("Attach: ")), "")
+            mode = "new video" if "NEW VIDEO" in h else "extend the previous clip"
+            o += [f"**Clip {num}** · Flow, {mode}" + (f" · {att}" if att else ""), "```", c, "```", ""]
+    if voices:
+        o += ["## Voices (ElevenLabs, one paste each)", ""]
+        for h, notes, c in voices:
+            if "->" not in h:
+                continue
+            spk, _, rest = h.partition("->")
+            vline = next((x for x in notes if x.startswith("Voice:")), "")
+            o += [f"**{rest.split()[0]}** · {vline}", "```", c, "```", ""]
+    open(os.path.join(out, "shotlist.md"), "w").write("\n".join(o).rstrip() + "\n")
+
+
 def write_refs(spec, out):
     look, chars, scenes = spec["look"], spec.get("characters", {}), spec["scenes"]
     strict = "Show only what is named. No text, letters, numbers, labels, logos or watermarks; no border."
@@ -573,11 +626,12 @@ def main():
     rows += [f'voice,{l["clip"]},{l["video"]},{l["id"]}_{l["speaker"].lower()}.mp3,{l["speaker"]},'
              f'{l["start"]:.2f},{l["start"] + l["est"]:.2f},"{l["text"]}"' for l in lines]
     open(os.path.join(a.out, "timeline.csv"), "w").write("\n".join(rows) + "\n")
+    write_shotlist(spec, a.out, spec.get("mode", "keyframes"))
     for e in errors:
         print("ERROR:", e)
     for w in warnings:
         print("WARN: ", w)
-    print(f"Wrote {a.out}/: refs.md, {'keyframes.md, ' if keyframes else ''}prompts.md, voice.md, lines.json, timeline.csv, subs.srt"
+    print(f"Wrote {a.out}/: shotlist.md (everything to paste, in order), refs.md, {'keyframes.md, ' if keyframes else ''}prompts.md, voice.md, lines.json, timeline.csv, subs.srt"
           + (f"  ({len(errors)} error(s))" if errors else ""))
     return 1 if errors else 0
 

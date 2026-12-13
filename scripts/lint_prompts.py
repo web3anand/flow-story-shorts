@@ -184,6 +184,9 @@ def lint_clip(c, clip_len, locks, findings):
         add("WARN", f"{len(shots)} shots in one clip (4 to 6 per extend clip, 1 to 4 between two keyframes)")
 
     # camera variety
+    statics = [m for m in re.findall(r"MOVE:\s*([^.]*)", "\n".join(x.group(0) for x in shots)) if re.match(r"\s*static\b", m.lower())]
+    if len(statics) > 1:
+        add("WARN", f"{len(statics)} static shots: keep the camera moving (push in, drift, crane, parallax); static at most once per clip")
     valid = [f for f in framings if f]
     for i in range(1, len(valid)):
         if valid[i] == valid[i - 1]:

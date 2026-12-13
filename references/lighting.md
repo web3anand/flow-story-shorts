@@ -28,6 +28,15 @@ Write these slots, in this order, in about 40 to 60 words:
 ## Bright cinematic light (v4)
 Bright is not flat. Keep one strong motivated key, let it bloom softly around the source, put a glowing rim on every silhouette, and let practicals throw long warm shapes across floors and snow. Light rays are allowed only from a named source through named haze, snow, dust or steam, and must be written in the LIGHT PLAN (the STRICT line allows effects the light plan names). Shadows stay coloured (blue, purple, teal), never black.
 
+## Feature-film painted light (default look)
+What separates a polished Short from a flat one, measured on a strong reference: high-key images (few pixels near black), saturated colour, and light you can see.
+- One strong warm key (low sun, window, fire, lamp) and cool blue or violet shadows. Skin turns warm in the light and cool in the shade.
+- A glowing rim on every character facing away from the key, so figures separate from the background.
+- Visible light: shafts through trees, windows or dust, sunbeams with floating dust, gentle bloom on bright sky and practicals. Name them in the LIGHT PLAN, with the source.
+- Depth: haze that grows with distance, a soft out-of-focus foreground element (grass, branch, door frame), shallow depth of field on faces.
+- Time of day carries mood: golden hour for warmth and loss, blue hour for dread, hard noon only for heat and exposure, firelight for danger.
+A full light plan in this look: "KEY: low warm golden sun from camera-left. FILL: cool blue sky bounce, shadows violet. RIM: glowing gold rim on hair and shoulders. ATMOS: soft haze in the distance, light shafts through the trees, dust floating in the sunbeams, gentle bloom on the bright sky."
+
 ## Recipes
 | Situation | Recipe |
 |---|---|

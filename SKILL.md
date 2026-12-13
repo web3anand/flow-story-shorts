@@ -14,7 +14,7 @@ Ask for every approval with the AskUserQuestion popup when the tool is available
 
 | When | Question | Options |
 |---|---|---|
-| Intake, only for an idea with no settings given | Look, length, dialogue, setting | look: v4 rough ink (Recommended) / another preset; length: about 60 s (Recommended) / about 50 s / about 70 s; dialogue: ElevenLabs voices (Recommended) / Flow speaks the lines / narrator only; setting: best fit for the story (Recommended) / the user types a place and era |
+| Intake, only for an idea with no settings given | Look, length, dialogue, setting | look: v5 painted cinematic (Recommended) / another preset; length: about 60 s (Recommended) / about 50 s / about 70 s; dialogue: ElevenLabs voices (Recommended) / Flow speaks the lines / narrator only; setting: best fit for the story (Recommended) / the user types a place and era |
 | After the script and split are shown | Approve the script? | Approve and build (Recommended) / Change the script / Shorter / More dialogue |
 | After the keyframes are made (keyframe mode) | Keyframes match the sheets? | Yes, make the clips (Recommended) / Redo some keyframes |
 | After a clip review with REGENERATE verdicts | Regenerate these clips? | Use the fix prompts (Recommended) / Keep them as they are |
@@ -34,7 +34,7 @@ Read the references when you start a job, not before.
 
 | File | Use |
 |---|---|
-| `references/looks.md` | Look presets; v4 rough ink is the default. Exact locks in `presets/looks.json` |
+| `references/looks.md` | Look presets; v5 painted cinematic is the default. Exact locks in `presets/looks.json` |
 | `references/script-craft.md` | Hook, structure, time budget, dialogue format, self check |
 | `references/character-detail.md` | 12-point character sheet, heights in words, faces, hands |
 | `references/voice-and-dialogue.md` | Narrator and character voices, one-paste ElevenLabs, lip sync modes, captions |
@@ -62,7 +62,7 @@ Scripts (Python 3, ffmpeg with libass, opencv, numpy; all have `--help`):
 ### 1. Intake
 - **Finished script:** use it as written. Only fix lines that break the time budget or story logic, and say what changed.
 - **Idea, notice or topic:** write the script with `references/script-craft.md` (verify true stories; label fiction). Add character dialogue only where a character would really speak, at most two or three short lines. Show the script once in a code block with the split summary, then ask for approval with the popup.
-Defaults unless the user says otherwise: look v4, about 60 s, `dialogue_mode` elevenlabs.
+Defaults unless the user says otherwise: look v5 painted cinematic, about 60 s, `dialogue_mode` elevenlabs.
 Setting (place, era, culture, names, clothes): use the user's if given. Otherwise choose the one that serves the story best, and vary it from film to film. Never default to the user's own country or to the setting of a previous film.
 
 ### 2. Split
@@ -87,7 +87,8 @@ Shot rules:
 - Writing surfaces are "blank" or "illegible scrawl". No signs. No numbers with units anywhere (cm, %, K).
 - When one hand works, say where the other hand is. One prop exists once, in a stated hand.
 - Describe what is there, not what is absent. Compare sizes only to things in the same clip.
-- One or two motion bursts per clip at the start of a shot; faces land in a calm move. An orbit gets its own 4 to 5 s shot.
+- The camera always moves (push in, drift, crane, pan, parallax past a foreground element); `static` at most once per clip, for a held beat. One or two faster moves per clip at the start of a shot; faces land in a calm move. An orbit gets its own 4 to 5 s shot.
+- Light plans use feature-film light (lighting.md): a strong warm key, cool coloured shadows, a rim on every character, and named visible light (shafts, sunbeams with dust, bloom, haze) with its source.
 - Effects (bloom, rays, glow) only when the light plan or the shot names them, with a source on screen.
 - Lightning: flash first, thunder after; at most two or three flashes per clip.
 - Track where every character is after each shot.
@@ -102,12 +103,11 @@ python3 scripts/lint_prompts.py out/prompts.md --locks story.json
 ```
 The builder errors on timing, speaker and lock problems; the linter on prompt problems. Fix every ERROR, read every WARN, repeat until clean. Never hand over a prompt with an error.
 
-### 5. Deliver (copy-paste ready)
-Send `refs.md`, `keyframes.md` (keyframe mode), `prompts.md` and `voice.md` as files. In chat show K00's prompt, clip 1's prompt and every voice block, each in its own code block; the rest stays in the files. Then, in one short list:
-1. Make the reference images in refs.md first (character sheets, cast lineup, prop sheets, location plates); keep only ones that match the look and show clearly different people.
-2. Keyframe mode: in Nano Banana Pro make K00, K01 ... from keyframes.md with the listed images attached; check every keyframe (faces, sexes, clothes, props) before any video. Then in Flow, Frames to Video: each clip gets its start and end keyframe and its prompt. Extend mode: clip 1 of each video is a new video with the listed references attached; extend clips 2 to 4 in order. Save clips as clip01.mp4, clip02.mp4 ...
-3. In ElevenLabs: paste each voice block once and save as the file name shown (narrator.mp3, then one file per character as named in voice.md).
-4. Send the clips and voice files back, or run fit_voice.py and edit yourself (`voice_synced.wav` at 0:00 under the clips, `subs_synced.srt` for captions, `timeline.csv` for every line's time).
+### 5. Deliver (copy-paste ready, one message)
+`build_prompts.py` writes `out/shotlist.md`: references (once), then for each clip its new keyframe image prompt(s) followed by its clip prompt, then one ElevenLabs block per voice.
+- Reply with the contents of `shotlist.md` exactly, in one message: every prompt in its own code block under its one-line header (what it is, where to paste it, what to attach). No intro, no explanations, no summary, no follow-up messages.
+- Attach `shotlist.md` as a file in the same reply. The other files stay in `out/` for the tools.
+- If the shotlist is very long (more than about 12 clips), still send it in one message; split only if the interface refuses, and then continue immediately without commentary.
 
 ### 6. Review clips
 `python3 scripts/review_clips.py clips/ -o review --keyframes keyframes/` (drop `--keyframes` in extend mode). Look at every contact sheet. List invented elements first, then check each clip's first and last frames for swapped or merged people, sex changes and broken props, then the checklist, including whether each speaker's mouth moves on their line and stays still otherwise. At most six lines: per clip KEEP, TRIM or REGENERATE, with a fix prompt for each REGENERATE, then the regenerate popup. With a reference video, run `compare_style.py` and name the two biggest gaps.

@@ -52,7 +52,7 @@ Add this folder as a skill in Claude, then ask, for example:
 > Make a Short from this script: …
 > Make a 60 second mystery Short about a lighthouse keeper.
 
-Claude follows `SKILL.md`: writes or splits the script, asks you to approve it in a popup, builds and checks everything, and hands you `refs.md`, `prompts.md` and `voice.md`.
+Claude follows `SKILL.md`: writes or splits the script, asks you to approve it in a popup, builds and checks everything, and replies with the full shotlist: image + clip, image + clip …, then the voices.
 
 ### With the tools directly
 Requirements: Python 3.9+, [ffmpeg](https://ffmpeg.org) built with libass, and:
@@ -83,6 +83,7 @@ python3 scripts/fx.py final.mp4 -o final_fx.mp4 --punch 19:0.2:1.2 --whip 32:rig
 
 | File | Use |
 |---|---|
+| `shotlist.md` | Everything to paste, in order: references, then image + clip, image + clip …, then voices |
 | `refs.md` | Image prompts for a turnaround sheet per character, a cast lineup, a sheet per prop and an empty plate per location |
 | `keyframes.md` | Keyframe mode: one Nano Banana Pro prompt per start/end frame (K00, K01 …) with the images to attach |
 | `prompts.md` | One Flow prompt per clip, grouped by Flow video, with the references to attach and the lines spoken in it |

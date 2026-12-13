@@ -31,6 +31,9 @@ Use at least three different angles in every clip. Never two consecutive shots w
 | 85 to 100 mm | intimacy, compression, shallow focus, eyes and small objects |
 State the focal length in mm and the depth of field word (shallow, deep) in the look lock.
 
+## The camera never stops (default look)
+In the measured reference, only about 4% of frames have no camera motion, push-ins are strong, and shots last about 3 s. Every shot gets a move: a slow push in, a drift, a crane, a pan or a parallax slide past a foreground element. Use `static` only for a deliberate held beat (a shock, a final image), at most once per clip. The linter warns on more.
+
 ## Motion energy: calm drift plus bursts
 Measured on a strong reference Short: most frames drift slowly (under 1 px per frame), but the fastest 10% of pans and zooms are 3 to 10 times faster than our first clips. The punch comes from contrast: calm, then a burst, then calm.
 Bursts in the PROMPT (Flow), only at the start of a shot and never on a face mid-expression:

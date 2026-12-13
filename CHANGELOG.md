@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.0 (2026-12-14)
+
+- **v5 painted cinematic look (default)**: clean thin ink lines, rounded characters with soft painted volume and expressive eyes, richly painted deep environments, feature-film light. Built from measurements of a strong reference Short (low ink density, high-key colour, camera moving in about 96% of frames, about 3 s shots).
+- **Feature-film light recipe** in lighting.md; **the camera always moves** (camera.md), with a lint warning for more than one static shot per clip.
+- **shotlist.md**: everything to paste in order (references, then image + clip, image + clip, then voices); the skill replies with it in one message and nothing else.
+
 ## 1.5.0 (2026-12-14)
 
 - **Keyframe mode, now the default**: every clip is a Flow Frames to Video generation between two Nano Banana Pro keyframes. `keyframes.md` has one prompt per keyframe with the reference images to attach (sheets, lineup, plate, props, previous keyframe). Seams are the same image on both sides.
