@@ -2,7 +2,7 @@
 
 **Turn a script or a story idea into a 50–70 second vertical Short made with Google Flow, with narrator and character voices from ElevenLabs, lip-timed dialogue and captions that line up with the picture exactly.**
 
-Flow Story Shorts is a [Claude](https://claude.ai) skill plus a small set of Python tools. You give it a script (or just an idea); it gives you image + clip prompts in order (Nano Banana Pro then Flow), ready to copy, one ElevenLabs paste per voice, an editor timeline and captions. After you generate the clips, it reviews them for physics and continuity mistakes and assembles the final video.
+Flow Story Shorts is a [Claude](https://claude.ai) skill plus a small set of Python tools. You give it a script (or just an idea); it gives you text-only Flow clip prompts in order (new video, extend, extend, extend), ready to copy, one ElevenLabs paste per voice, an editor timeline and captions. After you generate the clips, it reviews them for physics and continuity mistakes and assembles the final video.
 
 ---
 
@@ -10,9 +10,9 @@ Flow Story Shorts is a [Claude](https://claude.ai) skill plus a small set of Pyt
 
 | | |
 |---|---|
-| **Keyframe mode (default)** | Nano Banana Pro start and end frames for every 8 s clip, then Flow Frames to Video: seams are the same image on both sides, faces and props are fixed before any video is made |
+| **No images needed** | Text-only Flow prompts joined with Extend; each clip continues from the previous clip's last frame. Optional keyframe mode (`"mode": "keyframes"`) adds Nano Banana Pro start and end frames |
 | **Extend mode** | Four 8 s clips per Flow video (0–8, 8–16, 16–24, 24–32 s), then a new video for the next 32 s |
-| **Consistent from first clip to last** | Full character, prop and place descriptions copied word for word into every prompt, and each keyframe built from the previous one (optional turnaround sheets) |
+| **Consistent from first clip to last** | Full character, prop and place descriptions copied word for word into every prompt, plus each clip continuing from the last frame of the one before |
 | **Exact voice sync** | Every line has an exact second; one ElevenLabs paste per voice is cut back into lines and placed automatically; every clip is cut to exactly 8.00 s |
 | **Narrator and character voices** | `NAME: line` in the script becomes dialogue in that character's own voice, on a shot of that character with the mouth moving at the same seconds |
 | **Synced captions** | Captions timed from the real audio, three words at a time, coloured per speaker |
@@ -32,8 +32,7 @@ story.json                 look, voices, characters, scenes, light plans, shots 
    │  build_prompts.py     → shotlist.md · keyframes.md · prompts.md · voice.md · lines.json · timeline.csv · subs.srt
    │  lint_prompts.py      structure, camera, light, strict rules, physics, logic
    ▼
-Nano Banana Pro ──►  K00, K01 … keyframes, each made from the previous one
-Google Flow  ──►  clip01.mp4 … clipNN.mp4 (Frames to Video: K(n-1) → K(n))
+Google Flow  ──►  clip01.mp4 … clipNN.mp4 (new video, then Extend ×3, per 32 s)
 ElevenLabs   ──►  narrator.mp3, one file per character … (one paste per voice)
    │  fit_voice.py         every line at its exact second → voice_synced.wav · subs_synced.srt
    │  review_clips.py      contact sheets, seam jumps, frozen frames, checklist
@@ -67,7 +66,7 @@ python3 scripts/split_script.py examples/script.txt -o clips.json
 # 2. Build reference prompts, Flow prompts, voice text, timeline and captions from the story file
 python3 scripts/build_prompts.py examples/story.json -o out
 python3 scripts/lint_prompts.py out/prompts.md --locks examples/story.json
-# keyframe mode (default): build examples/keyframes/story.json the same way to get keyframes.md too
+# optional keyframe mode: build examples/keyframes/story.json the same way to get keyframes.md too
 
 # 3. Make the references, generate the clips in Flow and the voices in ElevenLabs, then
 python3 scripts/fit_voice.py voice/ --lines out/lines.json -o voice_synced.wav

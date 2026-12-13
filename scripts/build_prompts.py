@@ -174,7 +174,7 @@ def build(spec, wps):
     voices = spec.get("voices", {})
     neg = spec.get("negative", DEFAULT_NEGATIVE)
     props = spec.get("props", {})
-    gen = spec.get("mode", "keyframes")
+    gen = spec.get("mode", "extend")
     sheets = spec.get("reference_sheets", False)  # default: no sheets, every prompt carries the full description
     if gen not in ("keyframes", "extend"):
         sys.exit("mode must be 'keyframes' or 'extend'")
@@ -190,7 +190,7 @@ def build(spec, wps):
                  "Save the clips as clip01.mp4, clip02.mp4 ... in story order.")
     out = [f"# {spec.get('title', 'Prompts')}", "", intro, ""]
     errors, state, n, all_lines = check_cast(chars), {}, 0, []
-    prev_last = []
+    prev_last, prev_ends = [], ""
     for vi, video in enumerate(spec["videos"], 1):
         seen = set()
         prev_last = []
@@ -294,7 +294,7 @@ def build(spec, wps):
                 if nm not in chars:
                     errors.append(f"{label}: unknown character {nm}")
                     continue
-                form = ("short" if sheets else "full") if gen == "keyframes" else ("full" if (first or nm not in seen) else "short")
+                form = "full" if not sheets or (gen == "extend" and (first or nm not in seen)) else "short"
                 seen.add(nm)
                 char_lines.append(f"{nm}: {chars[nm][form]}")
 
@@ -336,15 +336,20 @@ def build(spec, wps):
                         "The video opens exactly on the start frame and ends exactly on the end frame; people, faces, clothes, props and "
                         "light match both frames. " + ("Hard cuts between shots." if len(clip["shots"]) > 1 else "One continuous shot."))
             elif first and vi > 1:
-                if not clip.get("seed"):
-                    errors.append(f"{label}: new video needs a 'seed' (the opening frame)")
-                head += f"\nNEW VIDEO. Start frame: {clip.get('seed', '')}. Same story world, characters and look as the reference images."
+                seed = clip.get("seed") or prev_ends
+                if not seed:
+                    errors.append(f"{label}: new video needs a 'seed' (the opening frame) or an 'ends_on' on the clip before")
+                head += (f"\nNEW VIDEO. Opening frame: {seed.rstrip('.')}. Same story world, characters and look as "
+                         + ("the reference images." if sheets else "the previous video; every person, prop and place exactly as described below."))
             elif first:
                 head += ("\nNEW VIDEO. Match the attached reference images exactly: faces, costumes, proportions, set and colours." if sheets
                          else "\nNEW VIDEO. Draw every person, prop and place exactly as described below.")
+                if clip.get("opens_on"):
+                    head += f" Opening frame: {clip['opens_on'].rstrip('.')}."
             else:
-                if not clip.get("continue"):
-                    errors.append(f"{label}: extend clip needs 'continue'")
+                if not (clip.get("continue") or prev_ends):
+                    errors.append(f"{label}: extend clip needs 'continue' (or an 'ends_on' on the clip before)")
+                clip = dict(clip, **{"continue": clip.get("continue") or prev_ends})
                 who_txt = ("On screen in that frame: " + ", ".join(f"{nm} ({mini(chars[nm])})" for nm in prev_last if nm in chars) + ". "
                            if prev_last else "No people in that frame. ")
                 head += (f"\nCONTINUE directly from the last frame of the previous clip: {clip.get('continue', '').rstrip('.')}. "
@@ -401,6 +406,7 @@ def build(spec, wps):
             out.append(f"Ends on: {clip.get('ends_on', '')}")
             out += ["", "```", "\n".join(block), "```", ""]
             prev_last = last_who
+            prev_ends = clip.get("ends_on", "")
     for i, l in enumerate(all_lines, 1):
         l["id"] = f"L{i:03d}"
     return "\n".join(out), errors, all_lines, warnings, keyframes
@@ -644,7 +650,7 @@ def main():
     rows += [f'voice,{l["clip"]},{l["video"]},{l["id"]}_{l["speaker"].lower()}.mp3,{l["speaker"]},'
              f'{l["start"]:.2f},{l["start"] + l["est"]:.2f},"{l["text"]}"' for l in lines]
     open(os.path.join(a.out, "timeline.csv"), "w").write("\n".join(rows) + "\n")
-    write_shotlist(spec, a.out, spec.get("mode", "keyframes"))
+    write_shotlist(spec, a.out, spec.get("mode", "extend"))
     for e in errors:
         print("ERROR:", e)
     for w in warnings:

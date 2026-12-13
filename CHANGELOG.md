@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.0 (2026-12-14)
+
+- **No image generation by default.** Default mode is now extend: text-only Flow prompts, new video then extend, extend, extend. Every clip carries the full descriptions. `continue` and `seed` are optional: they come from the previous clip's `ends_on`. Keyframe mode stays available with `"mode": "keyframes"`.
+- Linter: 3 to 6 shots per extend clip. selftest: 28 cases.
+
 ## 1.7.0 (2026-12-14)
 
 - **No reference sheets by default.** The shotlist is just image + clip, image + clip, then voices. Every keyframe and clip prompt carries the full description of each person, prop and place; each keyframe after the first attaches only the previous keyframe. Sheets remain available with `"reference_sheets": true`.

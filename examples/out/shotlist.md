@@ -33,7 +33,7 @@ Vertical 9:16, 24 fps, 8 seconds, multi-shot cinematic sequence, hard cuts betwe
 CONTINUE directly from the last frame of the previous clip: KEEPER's wet boot on the first iron step, the bulb swinging above. On screen in that frame: KEEPER (old man). Same people with the same faces, same look, same light direction.
 
 STYLE: rough hand-inked 2D: scratchy uneven outlines, cross-hatching on skin and cloth, gouache brush texture and paper grain, angular caricature faces, bright saturated colour, coloured shadows; not clean vector, not 3D
-CHARACTERS: KEEPER: lean stooped old man of 58, very long face, huge crooked nose, grey stubble, damp swept-back grey hair, navy peacoat missing one button, cream roll-neck, bandaged left thumb
+CHARACTERS: KEEPER: lean stooped old man of 58, the lighthouse keeper, very long hollow face, huge crooked broken nose, heavy brow with two deep frown lines, salmon-pink skin with a hatched red blush on cheeks and nose tip, grey stubble drawn as short ink strokes, damp swept-back grey hair, small tired eyes; navy wool peacoat missing one button, salt-stained hem, cream roll-neck sweater, black rubber boots, white bandage on his left thumb; tired, wary
 CAST: exactly 1 person: KEEPER (old man). Nobody else.
 PROPORTIONS (never drawn as text): KEEPER is tall and stooped, his head just below the top of a door; each spiral step a boot's height; desk at hip height; the lens twice a man's height. Sizes never change.
 SCENE: the spiral iron staircase with one bare bulb / the round glass lamp room: huge brass lens, iron desk with the open logbook, rain on the windows.
@@ -59,7 +59,7 @@ Vertical 9:16, 24 fps, 8 seconds, multi-shot cinematic sequence, hard cuts betwe
 CONTINUE directly from the last frame of the previous clip: KEEPER's bandaged left hand above the open logbook. On screen in that frame: KEEPER (old man). Same people with the same faces, same look, same light direction.
 
 STYLE: rough hand-inked 2D: scratchy uneven outlines, cross-hatching on skin and cloth, gouache brush texture and paper grain, angular caricature faces, bright saturated colour, coloured shadows; not clean vector, not 3D
-CHARACTERS: KEEPER: lean stooped old man of 58, very long face, huge crooked nose, grey stubble, damp swept-back grey hair, navy peacoat missing one button, cream roll-neck, bandaged left thumb
+CHARACTERS: KEEPER: lean stooped old man of 58, the lighthouse keeper, very long hollow face, huge crooked broken nose, heavy brow with two deep frown lines, salmon-pink skin with a hatched red blush on cheeks and nose tip, grey stubble drawn as short ink strokes, damp swept-back grey hair, small tired eyes; navy wool peacoat missing one button, salt-stained hem, cream roll-neck sweater, black rubber boots, white bandage on his left thumb; tired, wary
 CAST: exactly 1 person: KEEPER (old man). Nobody else.
 PROPORTIONS (never drawn as text): KEEPER is tall and stooped, his head just below the top of a door; desk at hip height; the lens twice a man's height. Sizes never change.
 SCENE: the round glass lamp room: huge brass lens, iron desk with the open logbook, rain on the windows.
@@ -85,7 +85,7 @@ Vertical 9:16, 24 fps, 8 seconds, multi-shot cinematic sequence, hard cuts betwe
 CONTINUE directly from the last frame of the previous clip: KEEPER's face staring at the logbook page. On screen in that frame: KEEPER (old man). Same people with the same faces, same look, same light direction.
 
 STYLE: rough hand-inked 2D: scratchy uneven outlines, cross-hatching on skin and cloth, gouache brush texture and paper grain, angular caricature faces, bright saturated colour, coloured shadows; not clean vector, not 3D
-CHARACTERS: KEEPER: lean stooped old man of 58, very long face, huge crooked nose, grey stubble, damp swept-back grey hair, navy peacoat missing one button, cream roll-neck, bandaged left thumb
+CHARACTERS: KEEPER: lean stooped old man of 58, the lighthouse keeper, very long hollow face, huge crooked broken nose, heavy brow with two deep frown lines, salmon-pink skin with a hatched red blush on cheeks and nose tip, grey stubble drawn as short ink strokes, damp swept-back grey hair, small tired eyes; navy wool peacoat missing one button, salt-stained hem, cream roll-neck sweater, black rubber boots, white bandage on his left thumb; tired, wary
 CAST: exactly 1 person: KEEPER (old man). Nobody else.
 PROPORTIONS (never drawn as text): KEEPER is tall and stooped, his head just below the top of a door; desk at hip height; the lens twice a man's height; the tower door a little taller than a man. Sizes never change.
 SCENE: the round glass lamp room: huge brass lens, iron desk with the open logbook, rain on the windows / the lighthouse on black rocks in the storm.
@@ -106,7 +106,7 @@ NEGATIVE: no text, letters, numbers, subtitles, watermarks or film borders; not 
 **Clip 05** · Flow, new video
 ```
 Vertical 9:16, 24 fps, 8 seconds, multi-shot cinematic sequence, hard cuts between shots.
-NEW VIDEO. Start frame: the black storm sea far below the tower, lit by lightning, seen through rain-streaked lamp room glass. Same story world, characters and look as the reference images.
+NEW VIDEO. Opening frame: the black storm sea far below the tower, lit by lightning, seen through rain-streaked lamp room glass. Same story world, characters and look as the previous video; every person, prop and place exactly as described below.
 
 STYLE: hand-drawn 2D animated film with a rough hand-made finish: scratchy black ink outlines of uneven weight with dry-brush ends, cross-hatching and short ink strokes on skin, hair, cloth folds and shadows, flat colour with gouache brush texture and paper grain on every surface, angular caricature faces with huge noses and small eyes, salmon-pink skin with a hatched red blush, bright saturated colour, shadows blue or purple never black, loosely painted backgrounds, animated on twos; not 3D, not clean vector, not photoreal
 CHARACTERS: KEEPER: lean stooped old man of 58, the lighthouse keeper, very long hollow face, huge crooked broken nose, heavy brow with two deep frown lines, salmon-pink skin with a hatched red blush on cheeks and nose tip, grey stubble drawn as short ink strokes, damp swept-back grey hair, small tired eyes; navy wool peacoat missing one button, salt-stained hem, cream roll-neck sweater, black rubber boots, white bandage on his left thumb; tired, wary
@@ -134,7 +134,7 @@ Vertical 9:16, 24 fps, 8 seconds, multi-shot cinematic sequence, hard cuts betwe
 CONTINUE directly from the last frame of the previous clip: KEEPER's face with wide eyes, as the warm light starts to fail. On screen in that frame: KEEPER (old man). Same people with the same faces, same look, same light direction.
 
 STYLE: rough hand-inked 2D: scratchy uneven outlines, cross-hatching on skin and cloth, gouache brush texture and paper grain, angular caricature faces, bright saturated colour, coloured shadows; not clean vector, not 3D
-CHARACTERS: KEEPER: lean stooped old man of 58, very long face, huge crooked nose, grey stubble, damp swept-back grey hair, navy peacoat missing one button, cream roll-neck, bandaged left thumb
+CHARACTERS: KEEPER: lean stooped old man of 58, the lighthouse keeper, very long hollow face, huge crooked broken nose, heavy brow with two deep frown lines, salmon-pink skin with a hatched red blush on cheeks and nose tip, grey stubble drawn as short ink strokes, damp swept-back grey hair, small tired eyes; navy wool peacoat missing one button, salt-stained hem, cream roll-neck sweater, black rubber boots, white bandage on his left thumb; tired, wary
 CAST: exactly 1 person: KEEPER (old man). Nobody else.
 PROPORTIONS (never drawn as text): KEEPER is tall and stooped, his head just below the top of a door; desk at hip height; the floor hatch as wide as a man's shoulders. Sizes never change.
 SCENE: the dark lamp room: dead lens, rain on the windows, the floor hatch with its iron ring.
@@ -159,7 +159,7 @@ Vertical 9:16, 24 fps, 8 seconds, multi-shot cinematic sequence, hard cuts betwe
 CONTINUE directly from the last frame of the previous clip: KEEPER leaning toward the floor hatch in cold blue light, eyes wide. On screen in that frame: KEEPER (old man). Same people with the same faces, same look, same light direction.
 
 STYLE: rough hand-inked 2D: scratchy uneven outlines, cross-hatching on skin and cloth, gouache brush texture and paper grain, angular caricature faces, bright saturated colour, coloured shadows; not clean vector, not 3D
-CHARACTERS: KEEPER: lean stooped old man of 58, very long face, huge crooked nose, grey stubble, damp swept-back grey hair, navy peacoat missing one button, cream roll-neck, bandaged left thumb
+CHARACTERS: KEEPER: lean stooped old man of 58, the lighthouse keeper, very long hollow face, huge crooked broken nose, heavy brow with two deep frown lines, salmon-pink skin with a hatched red blush on cheeks and nose tip, grey stubble drawn as short ink strokes, damp swept-back grey hair, small tired eyes; navy wool peacoat missing one button, salt-stained hem, cream roll-neck sweater, black rubber boots, white bandage on his left thumb; tired, wary
 CAST: exactly 1 person: KEEPER (old man). Nobody else.
 PROPORTIONS (never drawn as text): KEEPER is tall and stooped, his head just below the top of a door; desk at hip height; the floor hatch as wide as a man's shoulders. Sizes never change.
 SCENE: the dark lamp room: dead lens, rain on the windows, the floor hatch with its iron ring.
@@ -185,7 +185,7 @@ Vertical 9:16, 24 fps, 8 seconds, multi-shot cinematic sequence, hard cuts betwe
 CONTINUE directly from the last frame of the previous clip: KEEPER's face lit from below by the match flame. On screen in that frame: KEEPER (old man). Same people with the same faces, same look, same light direction.
 
 STYLE: rough hand-inked 2D: scratchy uneven outlines, cross-hatching on skin and cloth, gouache brush texture and paper grain, angular caricature faces, bright saturated colour, coloured shadows; not clean vector, not 3D
-CHARACTERS: KEEPER: lean stooped old man of 58, very long face, huge crooked nose, grey stubble, damp swept-back grey hair, navy peacoat missing one button, cream roll-neck, bandaged left thumb | CAPTAIN: rescue boat captain, broad square middle-aged woman in her forties, wide square jaw, short black hair, a scar through the left eyebrow, brown skin with a hatched red flush on the cheeks, heavy brows, small steady eyes; yellow oilskin jacket with grey reflective stripes, hood always down, coiled rope over her right shoulder, grey waterproof trousers, black boots; calm, alert
+CHARACTERS: KEEPER: lean stooped old man of 58, the lighthouse keeper, very long hollow face, huge crooked broken nose, heavy brow with two deep frown lines, salmon-pink skin with a hatched red blush on cheeks and nose tip, grey stubble drawn as short ink strokes, damp swept-back grey hair, small tired eyes; navy wool peacoat missing one button, salt-stained hem, cream roll-neck sweater, black rubber boots, white bandage on his left thumb; tired, wary | CAPTAIN: rescue boat captain, broad square middle-aged woman in her forties, wide square jaw, short black hair, a scar through the left eyebrow, brown skin with a hatched red flush on the cheeks, heavy brows, small steady eyes; yellow oilskin jacket with grey reflective stripes, hood always down, coiled rope over her right shoulder, grey waterproof trousers, black boots; calm, alert
 CAST: exactly 2 different people: KEEPER (old man), CAPTAIN (middle-aged woman); never swap, merge or copy their faces. Nobody else.
 PROPORTIONS (never drawn as text): KEEPER is tall and stooped, his head just below the top of a door; CAPTAIN is a little shorter than a door, broad and square; desk at hip height; the floor hatch as wide as a man's shoulders; the rescue boat as long as three people lying down; desk at hip height. Sizes never change.
 SCENE: the dark lamp room: dead lens, rain on the windows, the floor hatch with its iron ring / the lighthouse and lamp room at dawn.

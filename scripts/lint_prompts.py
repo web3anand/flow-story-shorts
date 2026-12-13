@@ -109,7 +109,7 @@ def lint_clip(c, clip_len, locks, findings):
         add("ERROR", "extend clip must begin with a CONTINUE line")
     if c["mode"] == "FRAMES" and not ("start frame" in low and "end frame" in low):
         add("ERROR", "keyframe clip must name its START FRAME and END FRAME")
-    if c["mode"] == "NEW VIDEO" and c["video"] > 1 and "start frame" not in low:
+    if c["mode"] == "NEW VIDEO" and c["video"] > 1 and not ("start frame" in low or "opening frame" in low):
         add("WARN", "new video without a start frame description: add one so the seam feels intended")
 
     # lighting plan quality
@@ -179,9 +179,9 @@ def lint_clip(c, clip_len, locks, findings):
             add("WARN", f"shot {n} has no LIGHT cue (what the light does in this shot)")
     if abs(prev_end - clip_len) > 0.011:
         add("ERROR", f"shots end at {prev_end}s, clip is {clip_len:g}s")
-    lo, hi = (1, 4) if c["mode"] == "FRAMES" else (4, 6)
+    lo, hi = (1, 4) if c["mode"] == "FRAMES" else (3, 6)
     if not lo <= len(shots) <= hi:
-        add("WARN", f"{len(shots)} shots in one clip (4 to 6 per extend clip, 1 to 4 between two keyframes)")
+        add("WARN", f"{len(shots)} shots in one clip (3 to 6 per extend clip, 1 to 4 between two keyframes)")
 
     # camera variety
     statics = [m for m in re.findall(r"MOVE:\s*([^.]*)", "\n".join(x.group(0) for x in shots)) if re.match(r"\s*static\b", m.lower())]

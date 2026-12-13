@@ -190,6 +190,11 @@ def _(d):
     d["reference_sheets"] = True
 
 
+@case("extend clips continue from the previous clip's ends_on by default", "CONTINUE directly from the last frame", "text", base=KF)
+def _(d):
+    del d["mode"]
+
+
 @case("people changing between start and end frame are warned", "people differ between start frame", "warnings", base=KF)
 def _(d):
     clips(d)[2]["ends_on"] = "close-up of DRIVER's face, looking down at the brass key in his open right palm"
