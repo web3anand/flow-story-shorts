@@ -5,7 +5,7 @@ spending credits) and on the generated clips (before assembling).
 
 ## 1. The state ledger
 Every clip ends in a STATE: a list of facts that must stay true until a CHANGE says otherwise.
-Required keys: `time`, `weather`, `key_light`. Add the keys the story needs: `lamp`, `door`, `keeper_holds`,
+Required keys: `time`, `weather`, `key_light`. Add the keys the story needs: `lamp`, `door`, `<name>_holds`,
 `log`, `injury`, `vehicle_position`, `supernatural`. The builder carries the state forward, the linter errors
 when a key changes with no CHANGE note that names it. This catches vanishing props, flipping weather and
 light that jumps sides.
@@ -22,7 +22,7 @@ Mark deliberate impossibilities with `supernatural=yes` in STATE and make the ca
 | Weather and surfaces | dry ground in rain, wet floor after sunny cut | wet surfaces, dripping, streaked glass in LIGHT/action | "all surfaces wet, water beads on the glass, drips from the eaves" |
 | Fire and smoke | smoke sinks, flame ignores wind | smoke rises, flame leans with the draft, warm moving light | "smoke rises straight up in still air; the flame trembles" |
 | Fluids | liquid pours sideways, splash with no source | one simple liquid action, state direction | "ink sits still on the page; only the bead at the nib hangs and drops" |
-| Scale | tiny boat, giant person, props growing | anchor to fixed objects (doorframe, rail) | "the boat is small against huge swells; the keeper's head reaches the top of the door" |
+| Scale | tiny boat, giant person, props growing | anchor to fixed objects (doorframe, rail) | "the boat is small against huge swells; the man's head reaches the top of the door" |
 | Anatomy | extra fingers, a third hand, merged limbs | simple hand jobs; when one hand works, say where the other hand stays; 'only these two hands in frame' | "hands stay at his sides, five fingers each, no extra limbs" |
 | Face drift | different face after a cut or extension | full lock in clip 1 of a video, short lock after | "same man: crooked broken nose, grey stubble, navy peacoat missing a button" |
 | Costume and prop continuity | button reappears, bandage swaps hands | put the item in STATE, mention it in every shot it is seen | "bandaged LEFT thumb, never the right" |
@@ -33,11 +33,11 @@ Mark deliberate impossibilities with `supernatural=yes` in STATE and make the ca
 | Crowds | melted faces | 1 to 3 readable figures, crowds as far silhouettes | "only three figures, rest are distant silhouettes" |
 | Sound logic | thunder with flash, music in the clip | SFX per shot with timing, "no music" | "sound effects only, no music, no voices" |
 | Invented elements | extra hands, bolts, borders, flares, particles, a different window shape | STRICT line, name every visible thing, no vague words | "only the named objects; no hands in frame; tall rectangular windows, not round" |
-| Character swap at a seam | a different person (or a mix of two) in the first frames of an extension | end on a steady shot; no entrance in the last shot; CONTINUE names who is on screen | "on screen in that frame: POSTMAN the old man, alone in the lane" |
-| Face merging | two characters with the same face, hair or body | identity profiles that differ in 3+ ways, different main colours, CAST line, lineup reference | "MEENA the young woman and MOTHER the middle-aged woman have different faces; never copy one face onto the other" |
-| Sex swap | a man becomes a woman (or the reverse) mid-scene | sex word in every lock and shot, no pronouns for absent people | "POSTMAN the old man looks up toward the roof" (not "at her") |
-| Prop breaking | a bicycle grows a wheel, an envelope folds into paper, a bell doubles | `props` locks printed in every clip that uses them, prop sheets, object-integrity rule | "the bicycle has exactly two thin spoked wheels and one round bell in every frame" |
-| Lip timing | mouth moves when nobody speaks, or a speaker's mouth stays shut | dialogue lines with an `at` second; the builder adds the mouth movement to the right shot | "KEEPER's mouth moves as if speaking from 1.0 to 1.8 s of this shot; everyone else's mouth stays closed" |
+| Character swap at a seam | a different person (or a mix of two) in the first frames of an extension | end on a steady shot; no entrance in the last shot; CONTINUE names who is on screen | "On screen in that frame: GUARD (old man)" (the builder writes this) |
+| Face merging | two characters with the same face, hair or body | identity profiles that differ in 3+ ways, different main colours, CAST line, lineup reference | "CAST: exactly 2 different people: HERO (young woman), AUNT (middle-aged woman); never swap, merge or copy their faces" |
+| Sex swap | a man becomes a woman (or the reverse) mid-scene | sex word in every lock and shot, no pronouns for absent people | "GUARD (old man) looks up toward the window" (not "looks up at her" when she is not in the shot) |
+| Prop breaking | a bicycle grows a wheel, a letter folds into something else, a bell doubles | `props` locks printed in every clip that uses them, prop sheets, object-integrity rule | "the bicycle has exactly two thin spoked wheels and one round bell in every frame" |
+| Lip timing | mouth moves when nobody speaks, or a speaker's mouth stays shut | dialogue lines with an `at` second; the builder adds the mouth movement to the right shot | "HERO speaks silently from 1.0 to 1.8 s of this shot, lips and jaw moving; everyone else's mouth stays closed" |
 | Seams | extension changes place, light or pose | CONTINUE line states carry-over | "continue the same room, same light, same pose, same prop in the right hand" |
 
 ## 3. Before generating: prompt audit
@@ -63,7 +63,7 @@ The automatic thresholds are starting points (seam jump above 38 on a 0-255 scal
 - **Who knows what, when**: no character acts on information they have not seen yet.
 - **Cause before effect**: every consequence follows its trigger in time.
 - **Timeline**: clocks, dates and "at dawn" are consistent with the night before.
-- **Where everyone ends up**: after each shot, list where every character is. A Flow test left the deckhand on the dock because the prompt never put him in the boat.
+- **Where everyone ends up**: after each shot, list where every character is. A Flow test left one character on the dock because the prompt never put them in the boat.
 - **Physical possibility**: a hand-held lantern does not light a mile of sea; a one-man job does not need ten people; a boat does not travel upwind with no sail or engine unless the story says why.
 - **Rules of the strange**: if something supernatural happens, it follows one stated rule for the whole film.
 - **Visual coverage**: every fact in the narration can be shown, including the facts that carry the twist.

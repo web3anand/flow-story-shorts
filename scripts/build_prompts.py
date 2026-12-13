@@ -18,17 +18,17 @@ Spec shape (see examples/story.json):
   "dialogue_mode": "elevenlabs",          # or "flow": Flow speaks the dialogue itself
   "look": {"full": "...", "short": "..."},
   "voices": {"NARRATOR": {"description": "...", "settings": "...", "caption": "#FFD400"},
-             "KEEPER":   {"description": "...", "settings": "...", "caption": "#FFFFFF"}},
-  "characters": {"KEEPER": {"full": "...", "short": "...", "height": "in words",
+             "HERO":     {"description": "...", "settings": "...", "caption": "#FFFFFF"}},
+  "characters": {"HERO": {"full": "...", "short": "...", "height": "in words",
                             "sex": "male", "age": 58, "build": "...", "hair": "...", "colour": "navy",
-                            "tag": "lean stooped old man, huge crooked nose, navy peacoat"}},
-  "props": {"logbook": "thick leather-bound logbook, dark brown cover, cream pages"},
-  "scenes": {"lamp_room": {"place": "...", "short": "shorter place for extensions", "palette": "...",
+                            "tag": "lean stooped old man, huge crooked nose, navy coat"}},
+  "props": {"lantern": "small brass lantern, glass chimney, wire handle"},
+  "scenes": {"hall": {"place": "...", "short": "shorter place for extensions", "palette": "...",
                            "light": "...", "scale": "in words"}},
   "videos": [ {"clips": [ {
       "lines": [ {"speaker": "NARRATOR", "text": "..."},
-                 {"speaker": "KEEPER", "text": "Who's there?", "at": 5.8} ],   # "at" optional
-      "scene": "lamp_room", "characters": ["KEEPER"],
+                 {"speaker": "HERO", "text": "Who's there?", "at": 5.8} ],   # "at" optional
+      "scene": "hall", "characters": ["HERO"],
       "state": {...}, "change": "...", "continue": "...", "seed": "...", "ends_on": "...",
       "shots": [ {"dur": 1.5, "size": "WS", "angle": "low angle", "lens": "24mm",
                   "action": "...", "move": "...", "light": "...", "sfx": "..."} ]
@@ -245,7 +245,7 @@ def build(spec, wps):
                         errors.append(f"{label} shot {i + 1}: {nm} is on screen but not in this clip's characters")
                 if not who and re.search(r"\b(he|she|his|her|him|hers)\b", action.lower()):
                     errors.append(f"{label} shot {i + 1}: '{re.search(r'\b(he|she|his|her|him|hers)\b', action.lower()).group(0)}' "
-                                  "but no character is named in this shot. Name the person (\"POSTMAN's boot\", not \"his boot\") so "
+                                  "but no character is named in this shot. Name the person (\"NAME's boot\", not \"his boot\") so "
                                   "their identity is written into the shot and into the next clip's cut frame")
                 if len(who) == 1 and who[0] in chars:
                     female = str(chars[who[0]].get("sex", "")).lower() in FEMALE
@@ -440,7 +440,7 @@ def write_voice(spec, out, lines):
             speakers.append(l["speaker"])
     v = [f"# Voice for ElevenLabs: {spec.get('title', '')}", "",
          "ONE PASTE PER VOICE. For each voice below: choose the voice, set the settings, paste the whole block, "
-         "and download one file named as shown (narrator.mp3, keeper.mp3 ...). The pauses between lines let "
+         "and download one file named as shown (narrator.mp3, hero.mp3 ...). The pauses between lines let "
          "fit_voice.py cut the file back into lines and place every line at its exact second.",
          "Use an ElevenLabs model that supports break tags. If a model reads them aloud or ignores them, "
          "use the line-by-line files at the end instead.", ""]

@@ -139,7 +139,7 @@ For each clip, tick what holds. Write the fix prompt for anything that fails.
 | Cause and effect | The effect never appears before its cause (door opens after the knock, not before) |
 | Story logic | Matches the narration at that second. Nobody knows something they could not have seen |
 | Identity | Each person keeps the same face, sex, age, hair and clothes; no two people share a face; nobody is swapped at the first or last frame of a clip |
-| Prop integrity | Every prop keeps its parts and count (two wheels, one bell, one envelope) in every frame |
+| Prop integrity | Every prop keeps its parts and count (wheels, buttons, handles, how many of each) in every frame |
 | Lips and speakers | A speaker's mouth moves during their line and stays closed otherwise; nobody else's mouth moves |
 | Sound logic | Sounds match what is on screen and arrive in the right order. No music, no speech from the generator |
 | Text and symbols | No readable text, signs or numbers anywhere (they garble) |

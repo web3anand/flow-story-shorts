@@ -16,6 +16,9 @@ Format: plain text is the narrator; a line starting `NAME:` is dialogue (see voi
 | Turn | 6 to 7 | The thing that changes the meaning of what we saw |
 | Landing | 8 | One line that stays in the head. No moral lecture |
 
+## Setting
+Pick the place, era and culture that make the story's hook work best, and change it between films. A user's own location or nationality is not a default. Names, clothes, food and architecture follow from the chosen setting and stay consistent within the film.
+
 ## Rules
 - One sentence, one picture. If a sentence cannot be drawn, rewrite it or cut it.
 - Concrete nouns and verbs. Cut "very", "suddenly", "little did he know", all filler openers.
@@ -36,4 +39,4 @@ Format: plain text is the narrator; a line starting `NAME:` is dialogue (see voi
 7. Does any sentence need text on screen to make sense? (Remove it.)
 
 ## Voice-over note for the user
-Use voice.md: one paste per voice (narrator.mp3, keeper.mp3 ...), same voice and settings every time. If fit_voice.py says a line is too long, cut words from that line; do not raise the speed setting.
+Use voice.md: one paste per voice (narrator.mp3, hero.mp3 ...), same voice and settings every time. If fit_voice.py says a line is too long, cut words from that line; do not raise the speed setting.

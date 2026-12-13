@@ -33,7 +33,7 @@ story.json                 look, voices, characters, scenes, light plans, shots 
    ▼
 image tool   ──►  character sheets and location plates (refs.md)
 Google Flow  ──►  clip01.mp4 … clipNN.mp4
-ElevenLabs   ──►  narrator.mp3, keeper.mp3 … (one paste per voice)
+ElevenLabs   ──►  narrator.mp3, one file per character … (one paste per voice)
    │  fit_voice.py         every line at its exact second → voice_synced.wav · subs_synced.srt
    │  review_clips.py      contact sheets, seam jumps, frozen frames, checklist
    │  assemble.py          → final.mp4 (1080×1920, 24 fps, subtitles)

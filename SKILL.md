@@ -14,7 +14,7 @@ Ask for every approval with the AskUserQuestion popup when the tool is available
 
 | When | Question | Options |
 |---|---|---|
-| Intake, only for an idea with no settings given | Look, length, dialogue | look: v4 rough ink (Recommended) / another preset; length: about 60 s (Recommended) / about 50 s / about 70 s; dialogue: ElevenLabs voices (Recommended) / Flow speaks the lines / narrator only |
+| Intake, only for an idea with no settings given | Look, length, dialogue, setting | look: v4 rough ink (Recommended) / another preset; length: about 60 s (Recommended) / about 50 s / about 70 s; dialogue: ElevenLabs voices (Recommended) / Flow speaks the lines / narrator only; setting: best fit for the story (Recommended) / the user types a place and era |
 | After the script and split are shown | Approve the script? | Approve and build (Recommended) / Change the script / Shorter / More dialogue |
 | After a clip review with REGENERATE verdicts | Regenerate these clips? | Use the fix prompts (Recommended) / Keep them as they are |
 | Before assembly when fit_voice.py reports sped-up or too-long lines | How to fix the voice? | Shorten those lines and rebuild (Recommended) / Accept the speed-up |
@@ -60,6 +60,7 @@ Scripts (Python 3, ffmpeg with libass, opencv, numpy; all have `--help`):
 - **Finished script:** use it as written. Only fix lines that break the time budget or story logic, and say what changed.
 - **Idea, notice or topic:** write the script with `references/script-craft.md` (verify true stories; label fiction). Add character dialogue only where a character would really speak, at most two or three short lines. Show the script once in a code block with the split summary, then ask for approval with the popup.
 Defaults unless the user says otherwise: look v4, about 60 s, `dialogue_mode` elevenlabs.
+Setting (place, era, culture, names, clothes): use the user's if given. Otherwise choose the one that serves the story best, and vary it from film to film. Never default to the user's own country or to the setting of a previous film.
 
 ### 2. Split
 `python3 scripts/split_script.py script.txt -o clips.json`
@@ -86,7 +87,7 @@ Shot rules:
 - Lightning: flash first, thunder after; at most two or three flashes per clip.
 - Track where every character is after each shot.
 - Clip ends: end on a steady shot of at least 1.2 s; nobody enters in the last shot unless it is held 2.5 s or more.
-- Pronouns: in a shot naming one person, use only pronouns that fit them; name anyone else. A body part in frame is named ("POSTMAN's boot", never "his boot"), so the identity is written into the shot and into the next clip's cut frame.
+- Pronouns: in a shot naming one person, use only pronouns that fit them; name anyone else. A body part in frame is named ("NAME's boot", never "his boot"), so the identity is written into the shot and into the next clip's cut frame.
 - Name a prop by its `props` key so its lock is printed; give it one fixed hand or place.
 
 ### 4. Build and check
@@ -100,7 +101,7 @@ The builder errors on timing, speaker and lock problems; the linter on prompt pr
 Send `refs.md`, `prompts.md` and `voice.md` as files. In chat show clip 1's prompt and every voice block, each in its own code block; the rest stays in the files. Then, in one short list:
 1. Make the reference images in refs.md first (character sheets, cast lineup, prop sheets, location plates); keep only ones that match the look and show clearly different people.
 2. In Flow: clip 1 of each video is a new video with the listed references attached; extend clips 2 to 4 in order. Save as clip01.mp4, clip02.mp4 ...
-3. In ElevenLabs: paste each voice block once and save as the file name shown (narrator.mp3, keeper.mp3 ...).
+3. In ElevenLabs: paste each voice block once and save as the file name shown (narrator.mp3, then one file per character as named in voice.md).
 4. Send the clips and voice files back, or run fit_voice.py and edit yourself (`voice_synced.wav` at 0:00 under the clips, `subs_synced.srt` for captions, `timeline.csv` for every line's time).
 
 ### 6. Review clips

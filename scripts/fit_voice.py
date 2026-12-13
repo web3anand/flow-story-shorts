@@ -4,9 +4,9 @@
   fit_voice.py voice/ --lines out/lines.json -o voice_synced.wav
 
 voice/ can hold, for each speaker, EITHER
-  one file for all their lines  (narrator.mp3, keeper.mp3 ...)   made with the single-paste
+  one file for all their lines  (narrator.mp3, hero.mp3 ...)   made with the single-paste
                                  blocks in voice.md; it is cut at the pauses between lines
-  OR one file per line          (L001_narrator.mp3, L002_keeper.mp3 ...)
+  OR one file per line          (L001_narrator.mp3, L002_hero.mp3 ...)
 Each line starts at the second given in lines.json. A line longer than its room (until the next
 line or the end of its clip) is sped up gently with pitch kept, up to --max-speed; beyond that
 the tool stops and names the line to shorten.

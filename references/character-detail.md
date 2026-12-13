@@ -28,8 +28,8 @@ Flow tests showed three failures: two characters given the same face, a characte
 - Any two characters must differ in at least 3 of sex, age band, build, hair and main colour, and never share the main colour. The builder refuses near-copies.
 - Every lock (full, short, tag) says "man" or "woman" (or boy, girl). The builder refuses a lock that does not.
 - The age must agree with the words: 55 reads as middle-aged, so do not call that character "old".
-- The builder puts "(NAME the young woman)" in front of every shot that shows them, a CAST line ("exactly 2 different people: ...; never swap, merge or copy faces") in every clip, and "On screen in that frame: ..." in every extension.
-- Pronouns: in a shot where only one person is named, never use a pronoun for someone else ("POSTMAN looks up at her" turns the postman into a woman). Name the other person or the place. The builder refuses the mismatch.
+- The builder writes "NAME (young woman)" at the first mention in every shot that shows them, a CAST line ("exactly 2 different people: ...; never swap, merge or copy faces") in every clip, and "On screen in that frame: ..." in every extension.
+- Pronouns: in a shot where only one person is named, never use a pronoun for someone else ("GUARD looks up at her" can turn the man into a woman). Name the other person or the place. The builder refuses the mismatch.
 - refs.md adds a cast lineup image (everyone side by side at true heights) for clips with more than one person.
 
 ## Height and scale (required)

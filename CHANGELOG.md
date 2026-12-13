@@ -2,6 +2,9 @@
 
 ## 1.4.0 (2026-12-13)
 
+- Skill text is story-neutral: guides, messages and help use placeholders (HERO, GUARD) instead of sample characters.
+- Setting rule: the place, era and culture come from the user or from what serves the story, varied between films, never defaulting to the user's own country; added to the intake popup.
+
 - **Shorter prompts, same rules**: STRICT and NEGATIVE no longer overlap, identity tags are written inline ("MEENA (young woman)"), shorter CAST, PROPORTIONS, AUDIO and speaking notes, palette only in clip 1 of each Flow video. Across the two sample films the average prompt fell from 741 to 662 words and the longest from 850 to 775.
 - A shot that shows a body part with only a pronoun ("his boot") is refused: the person must be named, so the cut-frame cast in the next clip is correct.
 - selftest.py: 17 cases.

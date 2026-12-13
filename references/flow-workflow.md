@@ -68,7 +68,7 @@ Aim for 500 to 800 words per clip; prompts up to about 850 words played in full 
 4. Never extend from a bad last frame: save a good frame and start a new video from it.
 
 ## Naming and files
-Name clips `clip01.mp4` ... in story order (not generation order). Name voice files as voice.md shows (`narrator.mp3`, `keeper.mp3` ..., or `L001_narrator.mp3` ... line by line); `fit_voice.py` places every line at its exact second. `review_clips.py` and `assemble.py` read clips in name order.
+Name clips `clip01.mp4` ... in story order (not generation order). Name voice files as voice.md shows (`narrator.mp3`, `hero.mp3` ..., or `L001_narrator.mp3` ... line by line); `fit_voice.py` places every line at its exact second. `review_clips.py` and `assemble.py` read clips in name order.
 
 ## Audio
 Flow's own sound effects are useful: keep them quiet under the voice (`assemble.py --keep-clip-audio 0.5`). Prompts forbid speech and music from the generator so the voice-over and the music bed stay clean. The one exception is `flow` dialogue mode (see voice-and-dialogue.md), where Flow may speak only the dialogue written in the shots.

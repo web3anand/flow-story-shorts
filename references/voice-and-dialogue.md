@@ -15,7 +15,7 @@ captions all line up.
 ## Voices
 Give every speaker an entry in story.json `voices`:
 ```json
-"KEEPER": {"description": "tired, frightened man in his late fifties, low rough whisper",
+"HERO": {"description": "tired, frightened man in his late fifties, low rough whisper",
            "settings": "stability about 40, similarity about 75, style medium, speed 1.0",
            "caption": "#FFFFFF"}
 ```
@@ -24,7 +24,7 @@ Give every speaker an entry in story.json `voices`:
 
 ## ElevenLabs: one paste per voice
 `voice.md` has one block per voice with all of that voice's lines, separated by `<break time="1.5s" />`.
-Paste the block, generate once, download as `narrator.mp3`, `keeper.mp3` ... (the name shown in voice.md).
+Paste the block, generate once, download as `narrator.mp3`, `hero.mp3` ... (the name shown in voice.md).
 `fit_voice.py` finds the long pauses, cuts the file back into its lines in order, and places every line at its second.
 - Use a model that supports break tags. If a model ignores them or reads them aloud, generate the lines one by one instead (`L001_narrator.mp3` ..., listed at the end of voice.md). Both styles can be mixed per voice.
 - If fit_voice.py warns that the pauses between lines are not clearly longer than pauses inside lines, listen to the report order or switch that voice to line-by-line files.

@@ -7,7 +7,7 @@ Script format: plain text is the narrator. A line that starts with a character n
 capitals and a colon is dialogue, spoken by that character:
 
     Then the lamp died. In the dark, he heard knocking from the stairs below.
-    KEEPER: Who's there?
+    HERO: Who's there?
 
 Lines are packed into 8 s clips by estimated speaking time (words / --wps, plus a short gap
 between lines), never more than about 7.6 s per clip. Narration is cut at sentence or clause
